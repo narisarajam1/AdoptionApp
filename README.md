@@ -1,4 +1,6 @@
 <h1>Project : Pet Adoption  System</h1>
+<h2>Description of system</h2>
+<p>เป็นระบบที่ช่วยให้ User สามารถหาบ้านใหม่ให้สัตว์เลี้ยง หรือค้นหาสัตว์เลี้ยงที่ต้องการรับเลี้ยงได้อย่างสะดวก</p>
 <h2>รายการ feature / page ของ system</h2>
 <h3>User</h3>
 <ul>
