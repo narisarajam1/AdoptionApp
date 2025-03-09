@@ -3,9 +3,9 @@
 <template>
   <div class="login-container flex w-full h-screen">
     <form
-      class="self-center flex flex-col justify-center items-center w-[30%] h-96 mx-auto space-y-7 border border-white rounded-md shadow-2xl bg-white/[0.1] backdrop-blur-2xl font-mono"
+      class="self-center flex flex-col justify-center items-center w-[25%] h-96 mx-auto space-y-7 border border-white rounded-md shadow-2xl bg-white/[0.1] backdrop-blur-2xl font-mono"
     >
-      <h1 class="text-5xl font-extrabold hover:cursor-default">
+      <h1 class="text-5xl font-extrabold hover:cursor-default hover:space-x-6">
         <span>L</span>
         <span>o</span>
         <span>g</span>
@@ -16,12 +16,12 @@
         <input
           type="text"
           placeholder="Username"
-          class="w-96 px-3 py-1 border rounded-2xl"
+          class="w-72 px-3 py-1 border rounded-2xl"
         />
         <input
           type="text"
           placeholder="Password"
-          class="w-96 px-3 py-1 border rounded-2xl"
+          class="w-72 px-3 py-1 border rounded-2xl"
         />
       </div>
       <button
@@ -42,9 +42,10 @@
 <style scoped>
 .login-container {
   background-image: url("../assets/imgs/bg-login.png");
-  background-color: #9eebee;
+  background-color: rgba(231,170,194,255);
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center bottom;
 }
+
 </style>
