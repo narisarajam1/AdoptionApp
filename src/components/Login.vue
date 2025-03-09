@@ -1,0 +1,50 @@
+<script setup></script>
+
+<template>
+  <div class="login-container flex w-full h-screen">
+    <form
+      class="self-center flex flex-col justify-center items-center w-[30%] h-96 mx-auto space-y-7 border border-white rounded-md shadow-2xl bg-white/[0.1] backdrop-blur-2xl font-mono"
+    >
+      <h1 class="text-5xl font-extrabold hover:cursor-default">
+        <span>L</span>
+        <span>o</span>
+        <span>g</span>
+        <span>i</span>
+        <span>n</span>
+      </h1>
+      <div class="input-group flex flex-col items-center w-full space-y-6">
+        <input
+          type="text"
+          placeholder="Username"
+          class="w-96 px-3 py-1 border rounded-2xl"
+        />
+        <input
+          type="text"
+          placeholder="Password"
+          class="w-96 px-3 py-1 border rounded-2xl"
+        />
+      </div>
+      <button
+        class="w-40 py-0.5 border rounded-2xl shadow-2xs bg-white text-2xl transition-colors duration-200 hover:bg-[rgba(168,201,50,255)] hover:text-white hover:cursor-pointer"
+      >
+        Login
+      </button>
+      <p>
+        Don't have an account?
+        <span class="font-bold hover:text-white hover:cursor-pointer"
+          >Register</span
+        >
+      </p>
+    </form>
+  </div>
+</template>
+
+<style scoped>
+.login-container {
+  background-image: url("../assets/imgs/bg-login.png");
+  background-color: #9eebee;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+}
+</style>

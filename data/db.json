@@ -1,0 +1,153 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "john_doe",
+      "password": "123456",
+      "information": {
+        "firstname": "John",
+        "lastname": "Doe",
+        "nickname": "Johnny",
+        "gender": "Male",
+        "birthday": "1990-05-15",
+        "phone": "+1-555-1234",
+        "email": "johndoe@gmail.com",
+        "address": {
+          "street": "123 Main St",
+          "city": "Los Angeles",
+          "state": "California",
+          "zipcode": 90001,
+          "country": "USA"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "username": "jane_smith",
+      "password": "123456",
+      "information": {
+        "firstname": "Jane",
+        "lastname": "Smith",
+        "nickname": "Janie",
+        "gender": "Female",
+        "birthday": "1985-08-22",
+        "phone": "+1-555-5678",
+        "email": "janesmith@gmail.com",
+        "address": {
+          "street": "456 Oak St",
+          "city": "New York",
+          "state": "New York",
+          "zipcode": 10001,
+          "country": "USA"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "username": "michael_j",
+      "password": "123456",
+      "information": {
+        "firstname": "Michael",
+        "lastname": "Johnson",
+        "nickname": "Mike",
+        "gender": "Male",
+        "birthday": "1992-11-30",
+        "phone": "+1-555-8765",
+        "email": "michaelj@gmail.com",
+        "address": {
+          "street": "789 Pine St",
+          "city": "Chicago",
+          "state": "Illinois",
+          "zipcode": 60601,
+          "country": "USA"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "username": "emily_b",
+      "password": "123456",
+      "information": {
+        "firstname": "Emily",
+        "lastname": "Brown",
+        "nickname": "Em",
+        "gender": "Female",
+        "birthday": "1998-04-10",
+        "phone": "+1-555-2345",
+        "email": "emilyb@gmail.com",
+        "address": {
+          "street": "321 Birch St",
+          "city": "Houston",
+          "state": "Texas",
+          "zipcode": 77002,
+          "country": "USA"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "username": "will_t",
+      "password": "123456",
+      "information": {
+        "firstname": "William",
+        "lastname": "Taylor",
+        "nickname": "Will",
+        "gender": "Male",
+        "birthday": "1987-07-25",
+        "phone": "+1-555-6789",
+        "email": "willt@gmail.com",
+        "address": {
+          "street": "654 Cedar St",
+          "city": "San Francisco",
+          "state": "California",
+          "zipcode": 94103,
+          "country": "USA"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "username": "olivia_w",
+      "password": "123456",
+      "information": {
+        "firstname": "Olivia",
+        "lastname": "Wilson",
+        "nickname": "Liv",
+        "gender": "Female",
+        "birthday": "1995-09-18",
+        "phone": "+1-555-3456",
+        "email": "oliviaw@gmail.com",
+        "address": {
+          "street": "987 Spruce St",
+          "city": "Seattle",
+          "state": "Washington",
+          "zipcode": 98101,
+          "country": "USA"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "username": "david_m",
+      "password": "123456",
+      "information": {
+        "firstname": "David",
+        "lastname": "Martinez",
+        "nickname": "Dave",
+        "gender": "Male",
+        "birthday": "1993-12-05",
+        "phone": "+1-555-7890",
+        "email": "davidm@gmail.com",
+        "address": {
+          "street": "222 Maple St",
+          "city": "Denver",
+          "state": "Colorado",
+          "zipcode": 80202,
+          "country": "USA"
+        }
+      }
+    }
+  ],
+
+  "pets": []
+}
