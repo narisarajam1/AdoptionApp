@@ -8,6 +8,7 @@
   <li>create account user</li>
   <li>update information of account user ( ex: name, address, ... )</li>
   <li>delete account user</li>
+  <li>get all account user</li>
   <li>validate username / password of user before login to system</li>
   <li>search information of pet ( ex: search by category, breed, ... )</li>
 </ul>
