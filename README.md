@@ -80,6 +80,7 @@
     <td>
       <li>validate username / password of user before login to system</li>
       <li>search information of pet ( ex: search by category, breed, ... )</li>
+      <li>get all account user</li>
     </td>
     <td>
       <li>login page</li>
@@ -137,7 +138,7 @@
   <tr>
     <td>66130500051</td>
     <td>login page</td>
-    <td>validate username / password of account user before login to system</td>
+    <td> get all account user and validate username / password of account user before login to system</td>
     <td>home page</td>
     <td>search information of pet </td>
   </tr>
