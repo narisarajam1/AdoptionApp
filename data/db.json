@@ -8,6 +8,8 @@
         "firstname": "John",
         "lastname": "Doe",
         "nickname": "Johnny",
+        "age": 34,
+        "career": "Software Engineer",
         "gender": "Male",
         "birthday": "1990-05-15",
         "phone": "+1-555-1234",
@@ -29,6 +31,8 @@
         "firstname": "Jane",
         "lastname": "Smith",
         "nickname": "Janie",
+        "age": 39,
+        "career": "Graphic Designer",
         "gender": "Female",
         "birthday": "1985-08-22",
         "phone": "+1-555-5678",
@@ -50,6 +54,8 @@
         "firstname": "Michael",
         "lastname": "Johnson",
         "nickname": "Mike",
+        "age": 32,
+        "career": "Markerting Manager",
         "gender": "Male",
         "birthday": "1992-11-30",
         "phone": "+1-555-8765",
@@ -71,6 +77,8 @@
         "firstname": "Emily",
         "lastname": "Brown",
         "nickname": "Em",
+        "age": 27,
+        "career": "Nurse",
         "gender": "Female",
         "birthday": "1998-04-10",
         "phone": "+1-555-2345",
@@ -92,6 +100,8 @@
         "firstname": "William",
         "lastname": "Taylor",
         "nickname": "Will",
+        "age": 38,
+        "career": "Architect",
         "gender": "Male",
         "birthday": "1987-07-25",
         "phone": "+1-555-6789",
@@ -113,6 +123,8 @@
         "firstname": "Olivia",
         "lastname": "Wilson",
         "nickname": "Liv",
+        "age": 30,
+        "career": "Data Scientist",
         "gender": "Female",
         "birthday": "1995-09-18",
         "phone": "+1-555-3456",
@@ -134,6 +146,8 @@
         "firstname": "David",
         "lastname": "Martinez",
         "nickname": "Dave",
+        "age": 32,
+        "career": "Sales Executive",
         "gender": "Male",
         "birthday": "1993-12-05",
         "phone": "+1-555-7890",
@@ -149,5 +163,186 @@
     }
   ],
 
-  "pets": []
+  "pets": [
+    {
+      "id": 1,
+      "name": "Bella",
+      "species": "dog",
+      "breed": "Golden Retriever",
+      "age": "3 years",
+      "gender": "female",
+      "behavior": "friendly, playful",
+      "training": "basic commands, house-trained",
+      "status": "available",
+      "history": {
+        "health": "good",
+        "neutering": "yes",
+        "vaccination": "up to date",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Whiskers",
+      "species": "cat",
+      "breed": "Siamese",
+      "age": "2 years",
+      "gender": "male",
+      "behavior": "curious, independent",
+      "training": "litter-trained",
+      "status": "available",
+      "history": {
+        "health": "good",
+        "neutering": "yes",
+        "vaccination": "up to date",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Rocky",
+      "species": "dog",
+      "breed": "Bulldog",
+      "age": "4 years",
+      "gender": "male",
+      "behavior": "loyal, calm",
+      "training": "basic commands",
+      "status": "available",
+      "history": {
+        "health": "minor skin allergy",
+        "neutering": "no",
+        "vaccination": "up to date",
+        "surgical": "none",
+        "specialCare": "skin treatment"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Coco",
+      "species": "bird",
+      "breed": "Parrot",
+      "age": "1 years",
+      "gender": "female",
+      "behavior": "talkative, energetic",
+      "training": "basic tricks",
+      "status": "available",
+      "history": {
+        "health": "excellent",
+        "neutering": "not applicable",
+        "vaccination": "not required",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Nibbles",
+      "species": "rabbit",
+      "breed": "Netherland Dwarf",
+      "age": "6 months",
+      "gender": "male",
+      "behavior": "shy, gentle",
+      "training": "litter-trained",
+      "status": "available",
+      "history": {
+        "health": "good",
+        "neutering": "no",
+        "vaccination": "not required",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Slinky",
+      "species": "snake",
+      "breed": "Corn Snake",
+      "age": "2 years",
+      "gender": "female",
+      "behavior": "calm, non-aggressive",
+      "training": "handled regularly",
+      "status": "available",
+      "history": {
+        "health": "good",
+        "neutering": "not applicable",
+        "vaccination": "not required",
+        "surgical": "none",
+        "specialCare": "temperature-controlled habitat"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Chester",
+      "species": "rat",
+      "breed": "Dumbo Rat",
+      "age": "1 years",
+      "gender": "male",
+      "behavior": "intelligent, social",
+      "training": "litter-trained, basic tricks",
+      "status": "available",
+      "history": {
+        "health": "good",
+        "neutering": "no",
+        "vaccination": "not required",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": 8,
+      "name": "BunBun",
+      "species": "rabbit",
+      "breed": "Holland Lop",
+      "age": "1 years",
+      "gender": "female",
+      "behavior": "affectionate, playful",
+      "training": "litter-trained",
+      "status": "available",
+      "history": {
+        "health": "good",
+        "neutering": "yes",
+        "vaccination": "up to date",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Whiskers",
+      "species": "cat",
+      "breed": "Siamese",
+      "age": "2 years",
+      "gender": "male",
+      "behavior": "curious, independent",
+      "training": "litter-trained",
+      "status": "available",
+      "history": {
+        "health": "good",
+        "neutering": "yes",
+        "vaccination": "up to date",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Mittens",
+      "species": "cat",
+      "breed": "Maine Coon",
+      "age": "3 years",
+      "gender": "female",
+      "behavior": "gentle, affectionate",
+      "training": "litter-trained",
+      "status": "available",
+      "history": {
+        "health": "excellent",
+        "neutering": "yes",
+        "vaccination": "up to date",
+        "surgical": "none",
+        "specialCare": "requires regular grooming"
+      }
+    }
+  ]
 }
