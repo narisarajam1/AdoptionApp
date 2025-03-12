@@ -1,5 +1,4 @@
 <script setup>
-import Home from "./Home.vue";
 import { ref } from "vue";
 const username = ref();
 const password = ref();
@@ -63,11 +62,6 @@ const validateUser = async () => {
         </span>
       </p>
     </form>
-    <Home v-show="statePage === 'home'">
-      <template #default>
-        <slot></slot>
-      </template>
-    </Home>
   </div>
 </template>
 
