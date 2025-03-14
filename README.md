@@ -145,8 +145,8 @@
 
   <tr>
     <td>66130500060</td>
-    <td>-</td>
-    <td>-</td>
+    <td>Design UI</td>
+    <td>add Sign up page</td>
     <td>-</td>
     <td>-</td>
   </tr>
