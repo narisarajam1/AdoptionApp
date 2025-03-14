@@ -7,7 +7,7 @@ import Home from "./components/Home.vue";
 <template>
   <div class="system-container">
     <Login v-show="false" />
-    <Home />
+    <Home v-show="true"/>
   </div>
  
 </template>
