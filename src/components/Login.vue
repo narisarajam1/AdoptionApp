@@ -2,7 +2,6 @@
 import { ref } from "vue";
 const username = ref();
 const password = ref();
-const statePage = ref();
 const getAllUser = async () => {
   try {
     const response = await fetch("http://localhost:5000/users");
@@ -21,9 +20,6 @@ const validateUser = async () => {
   ).length !== 0
     ? true
     : false;  
-  if (pass) {
-    statePage.value = "home";
-  }
 };
 </script>
 
