@@ -129,8 +129,8 @@
   
   <tr>
     <td>66130500050</td>
-    <td>Add favorite page and some feature in page</td>
     <td>-</td>
+    <td>Add favorite page and some feature in pag</td>
     <td>-</td>
     <td>-</td>
   </tr>
