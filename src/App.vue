@@ -2,6 +2,7 @@
 import Login from "./components/Login.vue";
 import Signup from "./components/Signup.vue"
 import Home from "./components/Home.vue";
+import Favorite from "./components/Favorite.vue";
 </script>
 
 <template>
@@ -9,6 +10,7 @@ import Home from "./components/Home.vue";
     <Login v-show="false" />
     <Signup v-show="false"/>
     <Home v-show="true"/>
+   <Favorite v-show="false"/> 
   </div>
  
 </template>
