@@ -135,8 +135,8 @@
   <tr>
     <td>66130500050</td>
     <td>-</td>
-    <td>Add favorite page and some feature in pag</td>
-    <td>-</td>
+    <td>Add favorite page and some feature in page</td>
+    <td>Continue favorite page and do show pet that available in system</td>
     <td>-</td>
   </tr>
 
