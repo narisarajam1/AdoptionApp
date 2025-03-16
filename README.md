@@ -83,7 +83,7 @@
     <td>Naruedom Srirukkaew</td>
     <td>
       <li>validate username / password of user before login to system</li>
-      <li>search information of pet ( ex: search by category, breed, ... )</li>
+      <li>search information of pet</li>
       <li>get all account user</li>
       <li>hash password</li>
     </td>
