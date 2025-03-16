@@ -10,6 +10,8 @@
   <li>delete account user</li>
   <li>get all account user</li>
   <li>validate username / password of user before login to system</li>
+  <li>hash password</li>
+  <li>compare password</li>
   <li>search information of pet ( ex: search by category, breed, ... )</li>
 </ul>
 <h3>Pet</h3>
@@ -55,6 +57,7 @@
     </td>
     <td>
       <li>edit information page</li>
+       <li>detail pet page</li>
     </td>
     <td>-</td>
   </tr>
@@ -66,6 +69,7 @@
       <li>favorite pet ( add / remove)</li>
       <li>show pet that available in system</li>
       <li>update status of pet that already adopted</li>
+      <li>compare password</li>
     </td>
     <td>
       <li>favorite page</li>
@@ -79,8 +83,9 @@
     <td>Naruedom Srirukkaew</td>
     <td>
       <li>validate username / password of user before login to system</li>
-      <li>search information of pet ( ex: search by category, breed, ... )</li>
+      <li>search information of pet</li>
       <li>get all account user</li>
+      <li>hash password</li>
     </td>
     <td>
       <li>login page</li>
@@ -138,8 +143,8 @@
   <tr>
     <td>66130500051</td>
     <td>login page</td>
-    <td> get all account user and validate username / password of account user before login to system</td>
-    <td>home page</td>
+    <td>get all account user / validate username / password of account user before login to system / hash password / home page</td>
+    <td>home page ( cont. )</td>
     <td>search information of pet </td>
   </tr>
 

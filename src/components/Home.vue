@@ -23,15 +23,15 @@ const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
           />
         </div>
         <div
-          class="species flex justify-center items-center gap-x-8 h-20 border-b bg-[rgba(231,170,194,255)]"
+          class="species flex justify-center items-center gap-x-6 h-20 shadow-xl bg-[rgba(231,170,194,255)]"
         >
           <div
             v-for="(specie, index) in species"
             :key="index"
-            class="flex gap-x-2"
+            class="w-24 flex justify-center gap-x-2 opacity-40 hover:opacity-100 hover:scale-110 hover:cursor-pointer"
           >
-            <img src="" alt="icon-pet" />
-            <p>{{ specie }}</p>
+            <img src="../assets/imgs/icon-pet.png" alt="icon-pet" class="w-6 object-cover"/>
+            <p class="">{{ specie }}</p>
           </div>
         </div>
       </div>
