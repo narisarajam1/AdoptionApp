@@ -55,6 +55,7 @@
     </td>
     <td>
       <li>edit information page</li>
+       <li>detail pet page</li>
     </td>
     <td>-</td>
   </tr>
