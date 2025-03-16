@@ -44,4 +44,8 @@ const hashPassword = (password) => {
   });
   return hashPassword;
 };
+const comparePassword = (password, hashPass) => {
+  const pass = hashPassword(password) === hashPass ? true : false;
+  return pass;
+ };
 
