@@ -1,7 +1,7 @@
 <script setup></script>
 
 <template>
-  <div class="header-container flex bg-[rgba(231,170,194,255)] shadow-xl">
+  <div class="header-container flex bg-[rgba(231,170,194,255)] shadow-2xl">
     <div class="header-icon w-16 my-2 mx-6">
       <img src="../assets/imgs/logo-pet.png" alt="logo" class="w-full object-cover" />
     </div>
