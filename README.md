@@ -127,7 +127,7 @@
   <tr>
     <td>66130500007</td>
     <td>-</td>
-    <td>add pet into system for adoption by user / update information of pet by user / delete information of pet by user</td>
+    <td>add pet into system for adoption by user / update information of pet by user / delete information of pet by user /edit information page</td>
     <td>edit information page</td>
     <td>-</td>
   </tr>
