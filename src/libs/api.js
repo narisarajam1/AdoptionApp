@@ -16,3 +16,29 @@ const updateSomeData = async (endPoint, id, newData) => {
   }
 };
 
+// baimon
+const updateAllData = async (endPoint, id, newData) => {
+  try {
+    const response = await fetch(`http://localhost:5000/${endPoint}/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-type": "application/json",
+      },
+      body: JSON.stringify({ ...newData }),
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const getDataById = async (endPoint, id) => {
+  try {
+    const response = await fetch(`http://localhost:5000/${endPoint}/${id}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.log(error);
+  }
+};
