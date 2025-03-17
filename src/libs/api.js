@@ -64,3 +64,20 @@ const getAllData = async (endPoint) => {
     console.log(error);
   }
 };
+
+//Aum
+const createData = async (endPoint, newData) => {
+  try {
+    const response = await fetch(`http://localhost:5000/${endPoint}`, {
+      method: "POST",
+      headers: {
+        "Content-type": "application/json; charset=UTF-8",
+      },
+      body: JSON.stringify({ ...newData }),
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.log(error);
+  }
+};
