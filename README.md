@@ -31,7 +31,22 @@
   <li>account of user page</li>
   <li>edit information of account user page</li>
   <li>edit information of pet page</li>
-   <li>favorite pet page</li>
+  <li>favorite pet page</li>
+</ul>
+<h3>Libs</h3>
+<h4>app.js</h4>
+<ul>
+  <li>hash password</li>
+  <li>compare password</li>
+</ul>
+<h4>api.js</h4>
+<ul>
+  <li>get all data</li>
+  <li>get data by id</li>
+  <li>create data</li>
+  <li>update some data</li>
+  <li>update all data</li>
+  <li>delete data</li>
 </ul>
 <hr>
 <h2>สมาชิก</h2>
@@ -54,10 +69,12 @@
       <li>add pet into system for adoption by user</li>
       <li>update information of pet by user</li>
       <li>delete information of pet by user</li>
+      <li>get all data</li>
+      <li>deleate data</li>
     </td>
     <td>
       <li>edit information page</li>
-       <li>detail pet page</li>
+      <li>detail pet page</li>
     </td>
     <td>-</td>
   </tr>
@@ -70,6 +87,7 @@
       <li>show pet that available in system</li>
       <li>update status of pet that already adopted</li>
       <li>compare password</li>
+      <li>create data</li>
     </td>
     <td>
       <li>favorite page</li>
@@ -86,6 +104,7 @@
       <li>search information of pet</li>
       <li>get all account user</li>
       <li>hash password</li>
+      <li>update some data</li>
     </td>
     <td>
       <li>login page</li>
@@ -101,6 +120,8 @@
       <li>create account user</li>
       <li>update information of account user</li>
       <li>delete account user</li>
+      <li>get data by id</li>
+      <li>update all data</li>
     </td>
     <td>
       <li>sign up page</li>
