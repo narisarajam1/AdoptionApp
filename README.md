@@ -164,7 +164,7 @@
   <tr>
     <td>66130500051</td>
     <td>login page</td>
-    <td>get all account user / validate username / password of account user before login to system / hash password / home page</td>
+    <td>get all account user / validate username / password of account user before login to system / hash password ( libs ) / home page</td>
     <td>home page ( cont. ) / update some data ( libs )</td>
     <td>search information of pet </td>
   </tr>
