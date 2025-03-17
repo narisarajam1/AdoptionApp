@@ -42,3 +42,25 @@ const getDataById = async (endPoint, id) => {
     console.log(error);
   }
 };
+//view
+const deleteData = async (endPoint, id) => {
+  try {
+    const response = await fetch(`http://localhost:5000/${endPoint}/${id}`, {
+      method: "DELETE",
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const getAllData = async (endPoint) => {
+  try {
+    const response = await fetch(`http://localhost:5000/${endPoint}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.log(error);
+  }
+};
