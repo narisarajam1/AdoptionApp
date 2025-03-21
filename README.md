@@ -10,8 +10,6 @@
   <li>delete account user</li>
   <li>get all account user</li>
   <li>validate username / password of user before login to system</li>
-  <li>hash password</li>
-  <li>compare password</li>
   <li>search information of pet ( ex: search by category, breed, ... )</li>
 </ul>
 <h3>Pet</h3>
