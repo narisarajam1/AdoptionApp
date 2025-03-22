@@ -10,9 +10,9 @@ import EditInfo from "./components/EditInfo.vue";
   <div class="system-container">
     <Login v-show="false" />
     <Signup v-show="false" />
-    <Favorite v-show="true" />
+    <Favorite v-show="false" />
     <Home v-show="false" />
-    <EditInfo v-show="false" />
+    <EditInfo v-show="true" />
   </div>
 </template>
 
