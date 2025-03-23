@@ -12,7 +12,7 @@ import EditInfo from "./components/EditInfo.vue";
     <Signup v-show="false" />
     <Favorite v-show="false" />
     <Home v-show="true" />
-    <EditInfo v-show="true" />
+    <EditInfo v-show="false" />
   </div>
 </template>
 

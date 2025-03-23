@@ -5,7 +5,7 @@ const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
 </script>
 
 <template>
-  <div class="home-container h-[10000px] font-mono">
+  <div class="home-container h-[10000px] bg-pink-100 font-mono ">
     <header>
       <Header />
     </header>
