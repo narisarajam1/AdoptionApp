@@ -1,7 +1,5 @@
 <script setup>
-const goToFavorite = () => {
-  window.location.href = "/favorite";
-};
+
 </script>
 
 <template>
@@ -14,7 +12,6 @@ const goToFavorite = () => {
     >
       <div class="nav-content h-full flex justify-center text-xl">
         <p tabindex="0" class="flex justify-center items-center w-32 hover:inset-shadow-sm focus:inset-shadow-sm">Home</p>
-        <p @click="goToFavorite" class="nav-item flex justify-center items-center w-32 hover:inset-shadow-sm focus:inset-shadow-sm">Favorite</p>
         <p tabindex="0" class="flex justify-center items-center w-32 hover:inset-shadow-sm focus:inset-shadow-sm">Pet</p>
         <p tabindex="0" class="flex justify-center items-center w-32 hover:inset-shadow-sm focus:inset-shadow-sm">Account</p>
       </div>
