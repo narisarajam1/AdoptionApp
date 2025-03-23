@@ -10,6 +10,8 @@ const closeSignup = () => {
     emit('close');
 }
 
+
+
 </script>
 
 <template>

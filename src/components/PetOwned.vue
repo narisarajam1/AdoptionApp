@@ -2,15 +2,11 @@
 import Header from "./Header.vue";
 import { ref } from "vue";
 
-const favoritePets = ref([
-  { id: 1, name: "Luna", species: "Cat", image: "../assets/imgs/cat1.jpg" },
-  { id: 2, name: "Max", species: "Dog", image: "../assets/imgs/dog1.jpg" },
-  { id: 3, name: "Milo", species: "Rabbit", image: "../assets/imgs/rabbit1.jpg" },
-]);
+
 </script>
 
 <template>
-  <div class="favorite-container font-mono">
+  <div class="favorite-container font-mono bg-pink-100">
     <Header />
     <main class="flex flex-col items-center py-10">
       <h1 class="text-4xl font-bold text-gray-700 mb-6">Favorite Pets</h1>
@@ -32,6 +28,5 @@ const favoritePets = ref([
 <style scoped>
 .favorite-container {
   min-height: 100vh;
-  background-color: rgba(231, 170, 194, 255);
 }
 </style>

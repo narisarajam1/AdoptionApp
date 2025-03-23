@@ -15,14 +15,14 @@ const pets = ref([]);
 const ageInput = ref("");
 const isEditing = ref(false);
 const currentPetId = ref(null);
-const formContainer = ref(null); // Ref for the form container
+const ageUnit = ref("");
 
 // Dropdown Lists
-const speciesList = ["dog", "cat", "snake", "turtle", "rabbit", "rat"];
+const speciesList = ["dog", "cat", "snake", "bird", "rabbit", "rat"];
 const genderList = ["male", "female"];
 const vaccinationList = ["up to date", "not required"];
 const statusList = ["available", "not available"];
-
+const ageChoice = ["days", "months", "years"];
 // New pet form data reference
 const newPet = ref({
   name: "",
@@ -80,27 +80,27 @@ const fetchPets = async () => {
 const editPet = (id) => {
   const petToEdit = pets.value.find((pet) => pet.id === id);
   newPet.value = { ...petToEdit };
-  ageInput.value = petToEdit.age ? parseInt(petToEdit.age) : "";
   isEditing.value = true;
   currentPetId.value = id;
 
-  // Scroll to the form container
-  if (formContainer.value) {
-    formContainer.value.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 };
 
 // Add or update pet
 const addPet = async () => {
   try {
     // Change input from user age: number -> string
-    newPet.value.age = ageInput.value
-      ? `${parseInt(ageInput.value)} years`
-      : "";
-
+    if (ageInput.value && ageUnit.value) {
+      newPet.value.age = `${parseInt(ageInput.value)} ${ageUnit.value}`;
+    } else {
+      newPet.value.age = "";
+    }
     if (isEditing.value) {
       // Update existing pet
-      const updatedPet = await updateSomeData("pets", currentPetId.value, newPet.value);
+      const updatedPet = await updateSomeData(
+        "pets",
+        currentPetId.value,
+        newPet.value
+      );
       console.log("Pet updated:", updatedPet);
       alert("Pet has been updated successfully!");
     } else {
@@ -112,7 +112,7 @@ const addPet = async () => {
 
     // Reset form
     resetForm();
-    fetchPets(); 
+    fetchPets();
   } catch (error) {
     console.error("Error saving pet:", error);
   }
@@ -219,13 +219,24 @@ onMounted(() => {
           <!-- Age -->
           <div>
             <label class="block font-medium">Age:</label>
-            <input
-              type="number"
-              v-model="ageInput"
-              required
-              class="w-full border rounded p-2"
-              placeholder="e.g., 2"
-            />
+            <div class="flex space-x-2">
+              <input
+                type="number"
+                v-model="ageInput"
+                required
+                class="w-1/2 border rounded p-2"
+              />
+              <select
+                v-model="ageUnit"
+                required
+                class="w-1/2 border rounded p-2"
+              >
+                <option value="" disabled>Choose one</option>
+                <option v-for="age in ageChoice" :key="age" :value="age">
+                  {{ age }}
+                </option>
+              </select>
+            </div>
           </div>
           <!-- Training -->
           <div>
@@ -324,37 +335,6 @@ onMounted(() => {
             </button>
           </div>
         </form>
-      </div>
-    </div>
-    <!-- List of Pets -->
-    <div class="w-full max-w-3xl mt-6">
-      <h2 class="text-xl font-bold text-center mb-4">List of Pets</h2>
-      <div
-        v-for="(p, index) in pets"
-        :key="index"
-        class="bg-white shadow-md rounded-lg p-4 mb-4"
-      >
-        <p><strong>Name:</strong> {{ p.name }}</p>
-        <p><strong>Species:</strong> {{ p.species }}</p>
-        <p><strong>Age:</strong> {{ p.age }}</p>
-        <p><strong>Gender:</strong> {{ p.gender }}</p>
-        <p><strong>Breed:</strong> {{ p.breed }}</p>
-        <p><strong>Status:</strong> {{ p.status }}</p>
-        <p><strong>Behavior:</strong> {{ p.behavior }}</p>
-        <div class="flex gap-2 mt-2">
-          <button
-            @click="editPet(p.id)"
-            class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
-          >
-            Edit
-          </button>
-          <button
-            @click="deletePet(p.id)"
-            class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
-          >
-            Delete
-          </button>
-        </div>
       </div>
     </div>
   </div>

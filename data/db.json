@@ -1,7 +1,7 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "username": "john_doe",
       "password": "123456",
       "information": {
@@ -24,7 +24,7 @@
       }
     },
     {
-      "id": 2,
+      "id": "2",
       "username": "jane_smith",
       "password": "123456",
       "information": {
@@ -47,9 +47,9 @@
       }
     },
     {
-      "id": 3,
+      "id": "3",
       "username": "michael_j",
-      "password": "123456",
+      "password": "123456", 
       "information": {
         "firstname": "Michael",
         "lastname": "Johnson",
@@ -70,7 +70,7 @@
       }
     },
     {
-      "id": 4,
+      "id": "4",
       "username": "emily_b",
       "password": "123456",
       "information": {
@@ -93,7 +93,7 @@
       }
     },
     {
-      "id": 5,
+      "id": "5",
       "username": "will_t",
       "password": "123456",
       "information": {
@@ -116,7 +116,7 @@
       }
     },
     {
-      "id": 6,
+      "id": "6",
       "username": "olivia_w",
       "password": "123456",
       "information": {
@@ -139,7 +139,7 @@
       }
     },
     {
-      "id": 7,
+      "id": "7",
       "username": "david_m",
       "password": "123456",
       "information": {
@@ -162,10 +162,10 @@
       }
     }
   ],
-
+  
   "pets": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Bella",
       "species": "dog",
       "breed": "Golden Retriever",
@@ -183,7 +183,7 @@
       }
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Whiskers",
       "species": "cat",
       "breed": "Siamese",
@@ -201,7 +201,7 @@
       }
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Rocky",
       "species": "dog",
       "breed": "Bulldog",
@@ -219,7 +219,7 @@
       }
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Coco",
       "species": "bird",
       "breed": "Parrot",
@@ -237,7 +237,7 @@
       }
     },
     {
-      "id": 5,
+      "id": "5",
       "name": "Nibbles",
       "species": "rabbit",
       "breed": "Netherland Dwarf",
@@ -255,7 +255,7 @@
       }
     },
     {
-      "id": 6,
+      "id": "6",
       "name": "Slinky",
       "species": "snake",
       "breed": "Corn Snake",
@@ -273,7 +273,7 @@
       }
     },
     {
-      "id": 7,
+      "id": "7",
       "name": "Chester",
       "species": "rat",
       "breed": "Dumbo Rat",
@@ -291,7 +291,7 @@
       }
     },
     {
-      "id": 8,
+      "id": "8",
       "name": "BunBun",
       "species": "rabbit",
       "breed": "Holland Lop",
@@ -309,7 +309,7 @@
       }
     },
     {
-      "id": 9,
+      "id": "9",
       "name": "Whiskers",
       "species": "cat",
       "breed": "Siamese",
@@ -327,7 +327,7 @@
       }
     },
     {
-      "id": 10,
+      "id": "10",
       "name": "Mittens",
       "species": "cat",
       "breed": "Maine Coon",
@@ -342,6 +342,24 @@
         "vaccination": "up to date",
         "surgical": "none",
         "specialCare": "requires regular grooming"
+      }
+    },
+    {
+      "id": "ab3e",
+      "name": "qwarasd",
+      "species": "dog",
+      "breed": "sadasdas",
+      "age": "123 months",
+      "gender": "male",
+      "behavior": "sadsa",
+      "training": "adasd",
+      "status": "available",
+      "history": {
+        "health": "aasdsa",
+        "neutering": "qwawsd",
+        "vaccination": "up to date",
+        "surgical": "asd",
+        "specialCare": "sadasd"
       }
     }
   ]
