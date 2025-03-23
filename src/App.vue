@@ -11,8 +11,8 @@ import EditInfo from "./components/EditInfo.vue";
     <Login v-show="false" />
     <Signup v-show="false" />
     <Favorite v-show="false" />
-    <Home v-show="true" />
-    <EditInfo v-show="false" />
+    <Home v-show="false" />
+    <EditInfo v-show="true" />
   </div>
 </template>
 
