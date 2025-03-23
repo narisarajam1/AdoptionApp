@@ -81,4 +81,11 @@ const createData = async (endPoint, newData) => {
     console.log(error);
   }
 };
-export{updateSomeData,updateAllData,getDataById,deleteData,getAllData,createData}
+export {
+  updateSomeData,
+  updateAllData,
+  getDataById,
+  deleteData,
+  getAllData,
+  createData,
+};

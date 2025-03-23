@@ -1,5 +1,6 @@
 <script setup>
 import Header from "./Header.vue";
+import PetList from "./PetList.vue";
 const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
 </script>
 
@@ -34,6 +35,7 @@ const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
             <p class="">{{ specie }}</p>
           </div>
         </div>
+        <PetList />
       </div>
     </main>
   </div>
