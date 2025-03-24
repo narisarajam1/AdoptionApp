@@ -8,8 +8,8 @@ import EditInfo from "./components/EditInfo.vue";
 
 <template>
   <div class="system-container">
-    <Login v-show="false" />
-    <Signup v-show="false" />
+    <Login v-show="true" />
+    <Signup v-show="true" />
     <PetOwned v-show="true" />
     <Home v-show="false" />
     <EditInfo v-show="true" />
