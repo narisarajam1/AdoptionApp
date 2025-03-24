@@ -46,6 +46,10 @@
   <li>update all data</li>
   <li>delete data</li>
 </ul>
+<h3>Others</h3>
+<ul>
+  <li>router</li>
+</ul>
 <hr>
 <h2>สมาชิก</h2>
 <table>
@@ -69,6 +73,7 @@
       <li>delete information of pet by user</li>
       <li>get all data</li>
       <li>deleate data</li>
+      <li>router</li>
     </td>
     <td>
       <li>edit information page</li>
@@ -148,7 +153,7 @@
     <td>-</td>
     <td>add pet into system for adoption by user / update information of pet by user / delete information of pet by user /edit information page</td>
     <td>edit information page / deleteData , getAllData , [Update] Add/Update/Delete pets</td>
-    <td>-</td>
+    <td>router</td>
   </tr>
   
   <tr>
