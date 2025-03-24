@@ -8,12 +8,12 @@ import EditInfo from "./components/EditInfo.vue";
 
 <template>
   <div class="system-container">
-    <Signup v-show="false" />
+    <Login v-show="false" />
+    <Signup v-show="true" />
     <PetOwned v-show="false" />
     <Home v-show="false" />
-    <EditInfo v-show="false" /> 
+    <EditInfo v-show="true" />
   </div>
-  <RouterView />
 </template>
 
 <style scoped></style>
