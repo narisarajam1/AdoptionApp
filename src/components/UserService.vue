@@ -14,23 +14,26 @@ const getAllAccountUser = async () => {
 };
 
 const validateUser = async (userLogin) => {
-  const users = await getAllAccountUser();
-  const pass =
-    users.filter(
-      (user) =>
-        user.username === userLogin.username &&
-        user.password === userLogin.password
-    ).length !== 0
-      ? true
-      : false;
-  console.log(pass);
+  try {
+    const users = await getAllAccountUser();
+    const pass =
+      users.filter(
+        (user) =>
+          user.username === userLogin.username &&
+          user.password === userLogin.password
+      ).length !== 0
+        ? true
+        : false;
+  } catch (error) {
+    console.log(error);
+  }
 };
 </script>
 
 <template>
   <div>
     <Login @validate-user="validateUser" />
-    <Home />
+    <!-- <Home /> -->
   </div>
 </template>
 
