@@ -2,36 +2,16 @@
 import { ref } from "vue";
 const username = ref();
 const password = ref();
-const getAllUser = async () => {
-  try {
-    const response = await fetch("http://localhost:5000/users");
-    const users = await response.json();
-    return users;
-  } catch (error) {
-    console.log(error.message);
-  }
-};
-
-const validateUser = async () => {
-  const users = await getAllUser();
-  const pass = users.filter(
-    (user) =>
-      user.username === username.value && user.password === password.value
-  ).length !== 0
-    ? true
-    : false;  
-};
+const emits = defineEmits(["validateUser"]);
 </script>
 
 <template>
   <div class="login-container flex w-full h-screen">
     <form
-      @submit.prevent="validateUser"
+      @submit.prevent="$emit('validateUser', { username, password })"
       class="self-center flex flex-col justify-center items-center w-[25%] h-96 mx-auto space-y-7 border border-white rounded-md shadow-2xl bg-white/[0.1] backdrop-blur-2xl font-mono"
     >
-      <h1 class="text-5xl font-extrabold hover:cursor-default">
-        Login
-      </h1>
+      <h1 class="text-5xl font-extrabold hover:cursor-default">Login</h1>
       <div class="input-group flex flex-col items-center w-full space-y-6">
         <input
           v-model="username"

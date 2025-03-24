@@ -1,4 +1,3 @@
-// ochi
 const updateSomeData = async (endPoint, id, newData) => {
   try {
     const response = await fetch(`http://localhost:5000/${endPoint}/${id}`, {
@@ -16,7 +15,6 @@ const updateSomeData = async (endPoint, id, newData) => {
   }
 };
 
-// baimon
 const updateAllData = async (endPoint, id, newData) => {
   try {
     const response = await fetch(`http://localhost:5000/${endPoint}/${id}`, {
@@ -42,7 +40,7 @@ const getDataById = async (endPoint, id) => {
     console.log(error);
   }
 };
-//view
+
 const deleteData = async (endPoint, id) => {
   try {
     const response = await fetch(`http://localhost:5000/${endPoint}/${id}`, {
@@ -65,7 +63,7 @@ const getAllData = async (endPoint) => {
   }
 };
 
-//Aum
+
 const createData = async (endPoint, newData) => {
   try {
     const response = await fetch(`http://localhost:5000/${endPoint}`, {
