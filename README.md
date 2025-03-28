@@ -108,6 +108,7 @@
       <li>get all account user</li>
       <li>hash password</li>
       <li>update some data</li>
+      <li>filter species</li>
     </td>
     <td>
       <li>login page</li>
@@ -169,7 +170,7 @@
     <td>login page</td>
     <td>get all account user / validate username / password of account user before login to system / hash password ( libs ) / home page</td>
     <td>home page ( cont. ) / update some data ( libs )</td>
-    <td>search information of pet </td>
+    <td>search information of pet / filter species </td>
   </tr>
 
   <tr>

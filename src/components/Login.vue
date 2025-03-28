@@ -27,10 +27,12 @@ const emits = defineEmits(["validateUser"]);
         />
       </div>
       <button
+        type="submit"
         class="w-40 py-0.5 border rounded-2xl shadow-2xs bg-white text-2xl transition-colors duration-200 hover:bg-[rgba(168,201,50,255)] hover:text-white hover:cursor-pointer"
       >
         Login
       </button>
+
       <p>
         Don't have an account?
         <span class="font-bold hover:text-white hover:cursor-pointer"

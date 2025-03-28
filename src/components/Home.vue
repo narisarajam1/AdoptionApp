@@ -1,11 +1,56 @@
 <script setup>
 import Header from "./Header.vue";
 import PetList from "./PetList.vue";
+import { ref } from "vue";
+import { useRoute } from "vue-router";
+const {
+  params: { userId },
+} = useRoute();
+const props = defineProps({
+  pets: {
+    type: Array,
+    required: true,
+  },
+});
+console.log(props.pets);
+console.log(userId); // id user param
 const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
+const searchContent = ref();
+let searchPets = props.pets;
+const currentPets = ref(props.pets);
+const selectSpecies = ref("all");
+
+const search = () => {
+  if (searchContent.value === undefined) {
+    currentPets.value = props.pets;
+    searchPets = props.pets;
+  } else {
+    searchPets = props.pets.filter(
+      (pet) =>
+        pet.name.toLowerCase().includes(searchContent.value.toLowerCase()) ||
+        pet.age.toLowerCase().includes(searchContent.value.toLowerCase()) ||
+        pet.gender.toLowerCase().includes(searchContent.value.toLowerCase()) ||
+        pet.breed.toLowerCase().includes(searchContent.value.toLowerCase())
+    );
+    currentPets.value = searchPets;
+  }
+};
+
+const filterSpecies = () => {
+  if (selectSpecies.value.toLowerCase() === "all") {
+    currentPets.value = searchPets;
+  } else {
+    currentPets.value = searchPets.filter(
+      (pet) => pet.species === selectSpecies.value.toLowerCase()
+    );
+  }
+
+  console.log(currentPets.value);
+};
 </script>
 
 <template>
-  <div class="home-container h-[10000px] bg-pink-100 font-mono ">
+  <div class="home-container font-mono bg-pink-100">
     <header>
       <Header />
     </header>
@@ -17,25 +62,42 @@ const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
         <div
           class="search-bar flex justify-center items-center w-full h-20 border-b bg-[rgba(231,170,194,255)]"
         >
-          <input
-            type="text"
-            class="w-xl py-1 px-4 rounded-2xl bg-white focus:bg-[rgba(243,199,177,255)]"
-            placeholder="Search for breed "
-          />
+          <div
+            class="flex w-xl rounded-2xl bg-white focus:bg-[rgba(243,199,177,255)]"
+          >
+            <input
+              @change="search"
+              type="text"
+              placeholder="Search for someting"
+              class="flex-1 px-4 focus:outline-0"
+              v-model="searchContent"
+            />
+            <button
+              @click="search"
+              class="py-1 px-4 rounded-r-2xl bg-red-500 hover:bg-red-600 hover:cursor-pointer"
+            >
+              Search
+            </button>
+          </div>
         </div>
         <div
           class="species flex justify-center items-center gap-x-6 h-20 shadow-xl bg-[rgba(231,170,194,255)]"
         >
           <div
+            @click="(selectSpecies = specie), filterSpecies()"
             v-for="(specie, index) in species"
             :key="index"
             class="w-24 flex justify-center gap-x-2 opacity-40 hover:opacity-100 hover:scale-110 hover:cursor-pointer"
           >
-            <img src="../assets/imgs/icon-pet.png" alt="icon-pet" class="w-6 object-cover"/>
-            <p class="">{{ specie }}</p>
+            <img
+              src="../assets/imgs/icon-pet.png"
+              alt="icon-pet"
+              class="w-6 object-cover"
+            />
+            <p>{{ specie }}</p>
           </div>
         </div>
-        <PetList />
+        <PetList :pets="currentPets" />
       </div>
     </main>
   </div>
