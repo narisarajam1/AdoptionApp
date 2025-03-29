@@ -7,8 +7,9 @@ import UserService from "./components/UserService.vue";
 
 <template>
   <div class="system-container ">
-    <Signup v-show="false" />
-    <EditInfo v-show="false" />
+    <Signup v-show="true" />
+    <EditInfo v-show="true" />
+    <PetOwned v-show="true" />
     <UserService />
   </div>
 
