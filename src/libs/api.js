@@ -1,7 +1,6 @@
 const updateSomeData = async (endPoint, id, newData) => {
   try {
     const response = await fetch(`http://localhost:5000/${endPoint}/${id}`, {
-      // เพิ่มต่อท้าย property ที่มีอยู่เดิม หรือแก้ property เดิม
       method: "PATCH",
       headers: {
         "Content-type": "application/json",
@@ -62,7 +61,6 @@ const getAllData = async (endPoint) => {
     console.log(error);
   }
 };
-
 
 const createData = async (endPoint, newData) => {
   try {

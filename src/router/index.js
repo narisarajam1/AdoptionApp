@@ -29,12 +29,12 @@ const routes = [
     props: { pets: await getAllData("pets") },
   },
   {
-    path: "/pet",
+    path: "/pet/:userId",
     name: "PetOwned",
     component: PetOwned,
   },
   {
-    path: "/account",
+    path: "/account/:userId",
     name: "AccountDetail",
     component: UserService,
   },

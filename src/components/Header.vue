@@ -12,18 +12,18 @@
     <div class="nav-container flex-1">
       <div class="nav-content h-full flex justify-center text-xl">
         <RouterLink
-          :to="{ name: 'Home', params: { userId: 1 } }"
+          :to="{ name: 'Home', params: { userId: '1' } }"
           class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
           >Home</RouterLink
         >
 
         <RouterLink
-          :to="{ name: 'PetOwned' }"
+          :to="{ name: 'PetOwned', params: { userId: '1' } }"
           class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
           >Pet</RouterLink
         >
         <RouterLink
-          :to="{ name: 'AccountDetail' }"
+          :to="{ name: 'AccountDetail', params: { userId: '1' } }"
           class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
           >Account</RouterLink
         >

@@ -12,8 +12,7 @@ const props = defineProps({
     required: true,
   },
 });
-console.log(props.pets);
-console.log(userId); // id user param
+
 const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
 const searchContent = ref();
 let searchPets = props.pets;
@@ -44,8 +43,6 @@ const filterSpecies = () => {
       (pet) => pet.species === selectSpecies.value.toLowerCase()
     );
   }
-
-  console.log(currentPets.value);
 };
 </script>
 
