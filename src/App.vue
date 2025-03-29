@@ -3,6 +3,8 @@ import Signup from "./components/Signup.vue";
 import PetOwned from "./components/PetOwned.vue";
 import EditInfo from "./components/EditInfo.vue";
 import UserService from "./components/UserService.vue";
+import AccountDetail from "./components/AccountDetail.vue";
+import Login from "./components/Login.vue";
 </script>
 
 <template>
