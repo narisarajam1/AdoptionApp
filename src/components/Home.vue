@@ -36,11 +36,11 @@ const search = () => {
 };
 
 const filterSpecies = () => {
-  if (selectSpecies.value.toLowerCase() === "all") {
+  if (selectSpecies.value === "all") {
     currentPets.value = searchPets;
   } else {
     currentPets.value = searchPets.filter(
-      (pet) => pet.species === selectSpecies.value.toLowerCase()
+      (pet) => pet.species === selectSpecies.value
     );
   }
 };
@@ -81,10 +81,15 @@ const filterSpecies = () => {
           class="species flex justify-center items-center gap-x-6 h-20 shadow-xl bg-[rgba(231,170,194,255)]"
         >
           <div
-            @click="(selectSpecies = specie), filterSpecies()"
+            @click="(selectSpecies = specie.toLowerCase()), filterSpecies()"
             v-for="(specie, index) in species"
             :key="index"
-            class="w-24 flex justify-center gap-x-2 opacity-40 hover:opacity-100 hover:scale-110 hover:cursor-pointer"
+            class="w-24 flex justify-center gap-x-2 hover:opacity-100 hover:scale-110 hover:cursor-pointer"
+            :class="
+              selectSpecies === specie.toLowerCase()
+                ? 'opacity-100'
+                : 'opacity-35'
+            "
           >
             <img
               src="../assets/imgs/icon-pet.png"
