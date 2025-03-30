@@ -3,17 +3,15 @@ import Header from './Header.vue';
 </script>
 
 <template>
-    <div class="account-detail w-full mx-auto bg-pink-100 shadow-lg rounded-lg">
+    <div class="account-detail w-full mx-auto bg-pink-100 shadow-lg rounded-lg  p-8 flex flex-col items-center">
         <Header />
-        <div class="">
-            <!-- Title Section with shadow effect -->
-            <h1 class="text-4xl font-extrabold text-center text-white mb-8 text-shadow-md">
+        <div class="w-full max-w-4xl bg-white p-8 rounded-lg shadow-md">
+            <h1 class="text-5xl font-extrabold text-center text-gray-800 mb-8">
                 User Profile
             </h1>
 
-            <!-- Information Section -->
             <div class="space-y-6">
-                <div class="max-w-2/4 bg-white grid grid-cols-2 gap-6">
+                <div class="bg-gray-50 grid grid-cols-2 gap-6 p-6 rounded-lg shadow-sm">
                     <div class="font-semibold text-pink-600">First Name:</div>
                     <div class="text-gray-900 text-lg font-medium">{{ user.firstName }}</div>
 
@@ -43,23 +41,23 @@ import Header from './Header.vue';
                 </div>
             </div>
 
-            <!-- Address Section -->
-            <div v-show="user.address" class=" max-w-2/4 mt-8 space-y-6 bg-white p-6 rounded-lg shadow-md">
-                <h3 class="text-3xl font-semibold text-blue-600 mb-4">Address</h3>
+        
+            <div v-show="user.address" class="mt-8 space-y-6 bg-gray-50 p-6 rounded-lg shadow-sm">
+                <h3 class="text-3xl font-semibold text-pink-600 mb-4">Address</h3>
                 <div class="grid grid-cols-2 gap-6">
-                    <div class="font-semibold text-blue-500">Street:</div>
+                    <div class="font-semibold text-pink-500">Street:</div>
                     <div class="text-gray-900 text-lg font-medium">{{ user.address.street }}</div>
 
-                    <div class="font-semibold text-blue-500">City:</div>
+                    <div class="font-semibold text-pink-500">City:</div>
                     <div class="text-gray-900 text-lg font-medium">{{ user.address.city }}</div>
 
-                    <div class="font-semibold text-blue-500">State:</div>
+                    <div class="font-semibold text-pink-500">State:</div>
                     <div class="text-gray-900 text-lg font-medium">{{ user.address.state }}</div>
 
-                    <div class="font-semibold text-blue-500">Zipcode:</div>
+                    <div class="font-semibold text-pink-500">Zipcode:</div>
                     <div class="text-gray-900 text-lg font-medium">{{ user.address.zipcode }}</div>
 
-                    <div class="font-semibold text-blue-500">Country:</div>
+                    <div class="font-semibold text-pink-500">Country:</div>
                     <div class="text-gray-900 text-lg font-medium">{{ user.address.country }}</div>
                 </div>
             </div>
