@@ -1,5 +1,6 @@
 <script setup>
 import { RouterLink } from "vue-router";
+import { ref } from "vue";
 
 const props = defineProps({
   pets: {
@@ -7,6 +8,16 @@ const props = defineProps({
     required: true,
   },
 });
+
+const favoritePets = ref(new Set());
+const toggleFavorite = (petId) => {
+  if (favoritePets.value.has(petId)) {
+    favoritePets.value.delete(petId);
+  } else {
+    favoritePets.value.add(petId);
+  }
+};
+const isFavorite = (petId) => favoritePets.value.has(petId);
 </script>
 
 <template>
@@ -45,12 +56,13 @@ const props = defineProps({
             class="self-center w-36 py-2 rounded-2xl bg-amber-200 hover:bg-amber-500 hover:cursor-pointer transition duration-150"
           >
             More Detail
-          </button></RouterLink
-        >
+          </button></RouterLink>
         <button
-          class="self-center w-36 py-2 rounded-2xl bg-green-300 hover:bg-green-600 hover:cursor-pointer transition duration-150"
+        @click="toggleFavorite(pet.id)"
+          class="self-center w-36 py-2 rounded-2xl transition duration-150"
+          :class="isFavorite(pet.id) ? 'bg-red-400 hover:bg-red-600' : 'bg-green-300 hover:bg-green-600'"
         >
-          Add Favorite
+        {{ isFavorite(pet.id) ? "Remove Favorite" : "Add Favorite" }}
         </button>
       </div>
     </div>
