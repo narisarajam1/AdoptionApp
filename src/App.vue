@@ -12,7 +12,6 @@ import Login from "./components/Login.vue";
     <Signup v-show="true" />
     <EditInfo v-show="true" />
     <PetOwned v-show="true" />
-    <AccountDetail v-show="true" />
     <UserService />
   </div>
 
