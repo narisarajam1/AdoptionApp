@@ -4,6 +4,7 @@ import PetOwned from "@/components/PetOwned.vue";
 import UserService from "@/components/UserService.vue";
 import Login from "@/components/Login.vue";
 import Home from "@/components/Home.vue";
+import PetDetail from "@/components/PetDetail.vue";
 import { getAllData } from "@/libs/api";
 
 const history = createWebHistory();
@@ -32,6 +33,11 @@ const routes = [
     path: "/pet/:userId",
     name: "PetOwned",
     component: PetOwned,
+  },
+  {
+    path:"/pet/:petId",
+    name:'petDetail',
+    component: PetDetail
   },
   {
     path: "/account/:userId",
