@@ -1,4 +1,6 @@
 <script setup>
+import { RouterLink } from "vue-router";
+
 const props = defineProps({
   pets: {
     type: Object,
@@ -8,9 +10,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <div
-    class="pet-list-contaiiner flex justify-around flex-wrap gap-y-10  py-7"
-  >
+  <div class="pet-list-contaiiner flex justify-around flex-wrap gap-y-10 py-7">
     <div
       v-for="(pet, index) in pets"
       :key="index"
@@ -40,11 +40,13 @@ const props = defineProps({
         </h1>
       </div>
       <div class="btn-pet flex justify-around mb-4">
-        <button
-          class="self-center w-36 py-2 rounded-2xl bg-amber-200 hover:bg-amber-500 hover:cursor-pointer transition duration-150"
+        <RouterLink :to="{name:'petDetail',params:{petId:pet.id}}">
+          <button
+            class="self-center w-36 py-2 rounded-2xl bg-amber-200 hover:bg-amber-500 hover:cursor-pointer transition duration-150"
+          >
+            More Detail
+          </button></RouterLink
         >
-          More Detail
-        </button>
         <button
           class="self-center w-36 py-2 rounded-2xl bg-green-300 hover:bg-green-600 hover:cursor-pointer transition duration-150"
         >

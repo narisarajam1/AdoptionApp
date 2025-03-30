@@ -5,13 +5,15 @@ import EditInfo from "./components/EditInfo.vue";
 import UserService from "./components/UserService.vue";
 import AccountDetail from "./components/AccountDetail.vue";
 import Login from "./components/Login.vue";
+import PetDetail from "./components/PetDetail.vue";
 </script>
 
 <template>
   <div class="system-container ">
-    <Signup v-show="true" />
-    <EditInfo v-show="true" />
-    <PetOwned v-show="true" />
+    <Signup v-show="false" />
+    <EditInfo v-show="false" />
+    <PetOwned v-show="false" />
+    <PetDetail v-show="false"/>
     <UserService />
   </div>
 

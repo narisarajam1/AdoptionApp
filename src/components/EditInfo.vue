@@ -3,8 +3,6 @@ import { ref, onMounted } from "vue";
 import Header from "./Header.vue";
 import {
   updateSomeData,
-  updateAllData,
-  getDataById,
   deleteData,
   getAllData,
   createData,
