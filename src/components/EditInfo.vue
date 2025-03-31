@@ -19,7 +19,6 @@ const ageUnit = ref("");
 const speciesList = ["dog", "cat", "snake", "bird", "rabbit", "rat"];
 const genderList = ["male", "female"];
 const vaccinationList = ["up to date", "not required"];
-const statusList = ["available", "not available"];
 const ageChoice = ["days", "months", "years"];
 // New pet form data reference
 const newPet = ref({
@@ -30,7 +29,6 @@ const newPet = ref({
   gender: "",
   behavior: "",
   training: "",
-  status: "",
   history: {
     health: "",
     neutering: "",
@@ -50,7 +48,6 @@ const resetForm = () => {
     gender: "",
     behavior: "",
     training: "",
-    status: "",
     history: {
       health: "",
       neutering: "",
@@ -244,20 +241,6 @@ onMounted(() => {
               placeholder="e.g., basic commands"
               class="w-full border rounded p-2"
             />
-          </div>
-          <!-- Status -->
-          <div>
-            <label class="block font-medium">Status:</label>
-            <select v-model="newPet.status" class="w-full border rounded p-2">
-              <option value="" disabled selected>Choose one</option>
-              <option
-                v-for="status in statusList"
-                :key="status"
-                :value="status"
-              >
-                {{ status }}
-              </option>
-            </select>
           </div>
           <!-- Health History -->
           <div>
