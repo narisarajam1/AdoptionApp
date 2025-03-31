@@ -154,7 +154,7 @@
     <td>-</td>
     <td>add pet into system for adoption by user / update information of pet by user / delete information of pet by user /edit information page</td>
     <td>edit information page / deleteData , getAllData , [Update] Add/Update/Delete pets</td>
-    <td>router</td>
+    <td>router / petDetail page</td>
   </tr>
   
   <tr>
