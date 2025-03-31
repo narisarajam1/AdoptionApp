@@ -1,14 +1,9 @@
 <script setup>
-import Signup from "./components/Signup.vue";
-import EditInfo from "./components/EditInfo.vue";
 import UserService from "./components/UserService.vue";
-
 </script>
 
 <template>
   <div class="system-container ">
-    <!-- <Signup v-show="true" /> -->
-    <!-- <EditInfo v-show="false" /> -->
     <UserService />
   </div>
 

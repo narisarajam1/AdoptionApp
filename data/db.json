@@ -178,7 +178,10 @@
       "gender": "female",
       "behavior": "friendly, playful",
       "training": "basic commands, house-trained",
-      "status": "available",
+      "status": {
+        "isAdopted": false,
+        "isFavorite": false
+      },
       "history": {
         "health": "good",
         "neutering": "yes",
@@ -196,7 +199,10 @@
       "gender": "male",
       "behavior": "curious, independent",
       "training": "litter-trained",
-      "status": "available",
+      "status": {
+        "isAdopted": false,
+        "isFavorite": false
+      },
       "history": {
         "health": "good",
         "neutering": "yes",
@@ -214,7 +220,10 @@
       "gender": "male",
       "behavior": "loyal, calm",
       "training": "basic commands",
-      "status": "available",
+      "status": {
+        "isAdopted": false,
+        "isFavorite": false
+      },
       "history": {
         "health": "minor skin allergy",
         "neutering": "no",
@@ -232,7 +241,10 @@
       "gender": "female",
       "behavior": "talkative, energetic",
       "training": "basic tricks",
-      "status": "available",
+      "status": {
+        "isAdopted": false,
+        "isFavorite": false
+      },
       "history": {
         "health": "excellent",
         "neutering": "not applicable",
@@ -250,7 +262,10 @@
       "gender": "male",
       "behavior": "shy, gentle",
       "training": "litter-trained",
-      "status": "available",
+      "status": {
+        "isAdopted": false,
+        "isFavorite": false
+      },
       "history": {
         "health": "good",
         "neutering": "no",
@@ -268,103 +283,16 @@
       "gender": "female",
       "behavior": "calm, non-aggressive",
       "training": "handled regularly",
-      "status": "available",
+      "status": {
+        "isAdopted": false,
+        "isFavorite": false
+      },
       "history": {
         "health": "good",
         "neutering": "not applicable",
         "vaccination": "not required",
         "surgical": "none",
         "specialCare": "temperature-controlled habitat"
-      }
-    },
-    {
-      "id": "7",
-      "name": "Chester",
-      "species": "rat",
-      "breed": "Dumbo Rat",
-      "age": "1 years",
-      "gender": "male",
-      "behavior": "intelligent, social",
-      "training": "litter-trained, basic tricks",
-      "status": "available",
-      "history": {
-        "health": "good",
-        "neutering": "no",
-        "vaccination": "not required",
-        "surgical": "none",
-        "specialCare": "none"
-      }
-    },
-    {
-      "id": "8",
-      "name": "BunBun",
-      "species": "rabbit",
-      "breed": "Holland Lop",
-      "age": "1 years",
-      "gender": "female",
-      "behavior": "affectionate, playful",
-      "training": "litter-trained",
-      "status": "available",
-      "history": {
-        "health": "good",
-        "neutering": "yes",
-        "vaccination": "up to date",
-        "surgical": "none",
-        "specialCare": "none"
-      }
-    },
-    {
-      "id": "9",
-      "name": "Whiskers",
-      "species": "cat",
-      "breed": "Siamese",
-      "age": "2 years",
-      "gender": "male",
-      "behavior": "curious, independent",
-      "training": "litter-trained",
-      "status": "available",
-      "history": {
-        "health": "good",
-        "neutering": "yes",
-        "vaccination": "up to date",
-        "surgical": "none",
-        "specialCare": "none"
-      }
-    },
-    {
-      "id": "10",
-      "name": "Mittens",
-      "species": "cat",
-      "breed": "Maine Coon",
-      "age": "3 years",
-      "gender": "female",
-      "behavior": "gentle, affectionate",
-      "training": "litter-trained",
-      "status": "available",
-      "history": {
-        "health": "excellent",
-        "neutering": "yes",
-        "vaccination": "up to date",
-        "surgical": "none",
-        "specialCare": "requires regular grooming"
-      }
-    },
-    {
-      "id": "ab3e",
-      "name": "qwarasd",
-      "species": "dog",
-      "breed": "sadasdas",
-      "age": "123 months",
-      "gender": "male",
-      "behavior": "sadsa",
-      "training": "adasd",
-      "status": "available",
-      "history": {
-        "health": "aasdsa",
-        "neutering": "qwawsd",
-        "vaccination": "up to date",
-        "surgical": "asd",
-        "specialCare": "sadasd"
       }
     }
   ]

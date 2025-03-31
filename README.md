@@ -162,7 +162,7 @@
     <td>-</td>
     <td>Add favorite page and some feature in page</td>
     <td>Continue favorite page and do show pet that available in system , create data function</td>
-    <td>Add account user page</td>
+    <td>Add account user page / favorite pet ( add / remove)</td>
   </tr>
 
   <tr>
@@ -177,7 +177,9 @@
     <td>66130500060</td>
     <td>Design UI</td>
     <td>add Sign up page / get data by id and update all data function</td>
-    <td>edit information of account user page / create account user</td>
-    <td>update information of account user / delete account user</td>
+    <td>edit information of account user page / create account user / clearFirstStepForm / clearSecondStepForm / clearThirdStepForm / closeForm / nextStep / prevStep </td>
+    <td>update information of account user / delete account user / isFormValid / validateForm / validateEmail / togglePasswordVisibility / toggleConfirmPasswordVisibility
+        / saveUser
+    </td>
   </tr>
 </table>
