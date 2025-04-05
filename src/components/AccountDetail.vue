@@ -62,8 +62,20 @@ import Header from './Header.vue';
                 </div>
             </div>
 
+            <div class="mt-10 flex justify-center space-x-4 border-t border-pink-200 pt-6">
+                <button class="bg-pink-400 hover:bg-pink-600 text-white font-semibold py-2 px-6 rounded-lg shadow">
+                    Edit
+                </button>
+                <button class="bg-white hover:bg-pink-200 text-pink-600 font-semibold py-2 px-6 rounded-lg border border-pink-400 shadow">
+                    Update
+                </button>
+                <button class="bg-red-400 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg shadow">
+                    Delete
+                </button>
+            </div>
         </div>
     </div>
+
 </template>
 
 <script>
