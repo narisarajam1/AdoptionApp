@@ -1,4 +1,10 @@
-<script setup></script>
+<script setup>
+const props = defineProps({
+  userId: {
+    type: String,
+  },
+});
+</script>
 
 <template>
   <div class="header-container flex bg-[rgba(231,170,194,255)] shadow-2xl">
@@ -12,18 +18,18 @@
     <div class="nav-container flex-1">
       <div class="nav-content h-full flex justify-center text-xl">
         <RouterLink
-          :to="{ name: 'Home', params: { userId: '1' } }"
+          :to="{ name: 'Home', params: { userId: userId } }"
           class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
           >Home</RouterLink
         >
 
         <RouterLink
-          :to="{ name: 'PetOwned', params: { userId: '1' } }"
+          :to="{ name: 'PetOwned', params: { userId: userId } }"
           class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
           >Pet</RouterLink
         >
         <RouterLink
-          :to="{ name: 'AccountDetail', params: { userId: '1' } }"
+          :to="{ name: 'AccountDetail', params: { userId: userId } }"
           class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
           >Account</RouterLink
         >

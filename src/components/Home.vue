@@ -99,7 +99,7 @@ const filterSpecies = () => {
             <p>{{ specie }}</p>
           </div>
         </div>
-        <PetList :pets="currentPets" />
+        <PetList :pets="currentPets" :user-id="userId" />
       </div>
     </main>
   </div>

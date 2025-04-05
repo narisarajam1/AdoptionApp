@@ -1,23 +1,38 @@
 <script setup>
 import { RouterLink } from "vue-router";
-import { ref } from "vue";
+import { onMounted } from "vue";
+import { getDataById } from "@/libs/api";
 
 const props = defineProps({
   pets: {
     type: Object,
     required: true,
   },
+  userId: {
+    type: String,
+  },
 });
 
-const favoritePets = ref(new Set());
 const toggleFavorite = (petId) => {
-  if (favoritePets.value.has(petId)) {
-    favoritePets.value.delete(petId);
-  } else {
-    favoritePets.value.add(petId);
+  props.pets.map((pet) =>
+    pet.id === petId
+      ? (pet.status.isFavorite = !pet.status.isFavorite)
+      : (pet.status.isFavorite = pet.status.isFavorite)
+  );
+};
+
+const checkFavorite = async () => {
+  try {
+    const user = await getDataById("users", props.userId);
+    props.pets.forEach((pet) => {
+      pet.status.isFavorite = user.pets.favorite.includes(pet.id);
+    });
+  } catch (error) {
+    console.log(error);
   }
 };
-const isFavorite = (petId) => favoritePets.value.has(petId);
+
+onMounted(() => checkFavorite());
 </script>
 
 <template>
@@ -48,26 +63,24 @@ const isFavorite = (petId) => favoritePets.value.has(petId);
           >
         </h1>
       </div>
-      <div class="btn-pet flex justify-around mb-4">
-        <RouterLink :to="{ name: 'petDetail', params: { petId: pet.id } }">
-          <button
-            class="self-center w-36 py-2 rounded-2xl bg-amber-200 hover:bg-amber-500 hover:cursor-pointer transition duration-150"
-          >
-            More Detail
-          </button></RouterLink
+      <div class="btn-pet flex justify-around ">
+        <RouterLink
+          :to="{ name: 'petDetail', params: { petId: pet.id } }"
+          class="self-center w-36 py-2 rounded-2xl bg-amber-200 text-center hover:scale-95 hover:cursor-pointer transition duration-150"
         >
+          More Detail
+        </RouterLink>
         <button
           @click="toggleFavorite(pet.id)"
-          class="self-center w-36 py-2 rounded-2xl transition duration-150"
-          :class="
-            isFavorite(pet.id)
-              ? 'bg-red-400 hover:bg-red-600'
-              : 'bg-green-300 hover:bg-green-600'
-          "
+          class="self-center w-36 py-2 rounded-2xl hover:scale-95 hover:cursor-pointer transition duration-150"
+          :class="pet.status.isFavorite ? 'bg-red-300' : 'bg-green-300'"
         >
-          {{ isFavorite(pet.id) ? "Remove Favorite" : "Add Favorite" }}
+          {{ pet.status.isFavorite ? "Remove Favorite" : "Add Favorite" }}
         </button>
       </div>
+      <button class="self-center w-full py-2 rounded-b-2xl bg-black text-white hover:cursor-pointer transition duration-150">
+          Adoption
+      </button>
     </div>
   </div>
 </template>

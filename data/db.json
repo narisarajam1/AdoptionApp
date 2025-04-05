@@ -179,8 +179,7 @@
       "behavior": "friendly, playful",
       "training": "basic commands, house-trained",
       "status": {
-        "isAdopted": false,
-        "isFavorite": false
+        "isAdopted": false
       },
       "history": {
         "health": "good",
@@ -200,8 +199,7 @@
       "behavior": "curious, independent",
       "training": "litter-trained",
       "status": {
-        "isAdopted": false,
-        "isFavorite": false
+        "isAdopted": false
       },
       "history": {
         "health": "good",
@@ -221,8 +219,7 @@
       "behavior": "loyal, calm",
       "training": "basic commands",
       "status": {
-        "isAdopted": false,
-        "isFavorite": false
+        "isAdopted": false
       },
       "history": {
         "health": "minor skin allergy",
@@ -242,8 +239,7 @@
       "behavior": "talkative, energetic",
       "training": "basic tricks",
       "status": {
-        "isAdopted": false,
-        "isFavorite": false
+        "isAdopted": false
       },
       "history": {
         "health": "excellent",
@@ -263,8 +259,7 @@
       "behavior": "shy, gentle",
       "training": "litter-trained",
       "status": {
-        "isAdopted": false,
-        "isFavorite": false
+        "isAdopted": false
       },
       "history": {
         "health": "good",
@@ -284,8 +279,7 @@
       "behavior": "calm, non-aggressive",
       "training": "handled regularly",
       "status": {
-        "isAdopted": false,
-        "isFavorite": false
+        "isAdopted": false
       },
       "history": {
         "health": "good",

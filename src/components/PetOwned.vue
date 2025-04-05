@@ -1,6 +1,6 @@
 <script setup>
 import Header from "./Header.vue";
-import { ref,onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import { getAllData, getDataById } from "@/libs/api";
 import PetList from "./PetList.vue";
@@ -12,42 +12,46 @@ const petAdoption = ref({});
 const petFavorite = ref({});
 
 const getPetOfUser = async () => {
-  const currentUser = await getDataById("users", userId);
-  const allPet = await getAllData("pets");
-  petOwned.value = allPet.filter((pet) =>
-    currentUser.pets.owned.includes(pet.id)
-  );
-  petAdoption.value = allPet.filter((pet) =>
-    currentUser.pets.adoption.includes(pet.id)
-  );
-  petFavorite.value = allPet.filter((pet) =>
-    currentUser.pets.favorite.includes(pet.id)
-  );
+  try {
+    const currentUser = await getDataById("users", userId);
+    const allPet = await getAllData("pets");
+    petOwned.value = allPet.filter((pet) =>
+      currentUser.pets.owned.includes(pet.id)
+    );
+    petAdoption.value = allPet.filter((pet) =>
+      currentUser.pets.adoption.includes(pet.id)
+    );
+    petFavorite.value = allPet.filter((pet) =>
+      currentUser.pets.favorite.includes(pet.id)
+    );
+  } catch (error) {
+    console.log(error);
+  }
 };
 onMounted(() => getPetOfUser());
 </script>
 
 <template>
   <div class="favorite-container font-mono bg-pink-100">
-    <Header />
+    <Header :user-id="userId" />
     <main class="flex flex-col items-center py-10 gap-y-10">
       <div class="w-full">
         <h1 class="w-fit mb-6 mx-auto text-4xl font-bold text-gray-700">
           Owned Pets
         </h1>
-        <PetList :pets="petOwned" />
+        <PetList :pets="petOwned" :user-id="userId" />
       </div>
       <div class="w-full">
         <h1 class="w-fit mb-6 mx-auto text-4xl font-bold text-gray-700">
           Adoption Pets
         </h1>
-        <PetList :pets="petAdoption" />
+        <PetList :pets="petAdoption" :user-id="userId" />
       </div>
       <div class="w-full">
         <h1 class="w-fit mb-6 mx-auto text-4xl font-bold text-gray-700">
           Favorite Pets
         </h1>
-        <PetList :pets="petFavorite" />
+        <PetList :pets="petFavorite" :user-id="userId" />
       </div>
     </main>
   </div>
