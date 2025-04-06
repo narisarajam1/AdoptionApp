@@ -5,6 +5,7 @@ import UserService from "@/components/UserService.vue";
 import Login from "@/components/Login.vue";
 import Home from "@/components/Home.vue";
 import PetDetail from "@/components/PetDetail.vue";
+import EditInfo from "@/components/EditInfo.vue";
 import { getAllData } from "@/libs/api";
 import AccountDetail from "@/components/AccountDetail.vue";
 
@@ -39,6 +40,10 @@ const routes = [
     path: "/pet/detail/:userId/:petId",
     name: "PetDetail",
     component: PetDetail,
+  },{
+    path: "/pet/edit/:userId/:petId",
+    name: "editPet",
+    component: EditInfo
   },
   {
     path: "/account/:userId",

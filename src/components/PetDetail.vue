@@ -19,19 +19,13 @@ const fetchPets = async () => {
   }
 };
 
-// Edit pet data
-const editPet = (id) => {
-  const petToEdit = pet.value.find((pet) => pet.id === id);
-  petData.value = { ...petToEdit };
-};
-
 // Delete pet
 const deletePet = async (id) => {
   if (confirm("Are you sure you want to delete this pet?")) {
     try {
       await deleteData("pets", id);
       pet.value = pet.value.filter((pet) => pet.id !== id);
-      if (petData.value?.id === id) petData.value = null; // Deselect pet if deleted
+      if (petData.value?.id === id) petData.value = null; 
       alert("Pet deleted successfully!");
     } catch (error) {
       console.error("Error deleting pet:", error);
@@ -80,12 +74,13 @@ onMounted(() => {
             <p><strong>Special Care:</strong> {{ pet.history?.specialCare }}</p>
 
             <div class="flex gap-2 mt-2">
-              <button
-                @click="editPet(pet.id)"
-                class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+              <RouterLink :to="{ name: 'editPet', params: {userId: userId,petId: pet.id } }">
+                <button
+                  class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+                >
+                  Edit
+                </button></RouterLink
               >
-                Edit
-              </button>
             </div>
           </div>
         </div>
