@@ -2,14 +2,21 @@
 import Header from './Header.vue';
 import { ref, onMounted } from 'vue';
 import { getDataById } from "@/libs/api";
+import { useRoute } from 'vue-router';
 const user = ref({});
-const userId = localStorage.getItem('userId');
+const {
+  params: {userId},
+} = useRoute();
+const fetchUsers = async () => {
+  try {
+    user.value = await getDataById("users", userId);
+  } catch (error) {
+    console.error("Error fetching pets:", error);
+  }
+};
 onMounted(async () => {
- if (userId) {
-   const userData = await getDataById('users', userId);
-   user.value = userData;
- }
-});
+    fetchUsers();
+    });
 </script>
 
 <template>
@@ -52,7 +59,7 @@ onMounted(async () => {
             </div>
 
         
-            <div v-show="user.value?.information?.address" class="mt-8 space-y-6 bg-gray-50 p-6 rounded-lg shadow-sm">
+            <div class="mt-8 space-y-6 bg-gray-50 p-6 rounded-lg shadow-sm">
                 <h3 class="text-3xl font-semibold text-pink-600 mb-4">Address</h3>
                 <div class="grid grid-cols-2 gap-6">
                     <div class="font-semibold text-pink-500">Street:</div>
