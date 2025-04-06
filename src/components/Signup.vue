@@ -30,7 +30,6 @@ const confirmPassword = ref("");
 const telephone = ref("");
 const email = ref("");
 
-const showForm = ref(true);
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
 
@@ -232,11 +231,6 @@ const clearThirdStepForm = () => {
   email.value = "";
 };
 
-const closeForm = () => {
-  showForm.value = false;
-  router.push("/login");
-};
-
 const nextStep = () => {
   step.value++;
 };
@@ -310,51 +304,51 @@ const saveUser = async () => {
       class="flex w-full h-full overflow-hidden rounded-lg bg-white shadow-lg relative"
     >
       <button
-        @click="closeForm"
-        class="text-xl fixed top-4 right-4 z-50 bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-300 transition-colors hover:scale-110"
+        @click="$router.push('/Login')"
+        class="fixed top-4 right-4 z-50 bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-300 transition-colors hover:scale-110"
       >
         ✕ Close
       </button>
       <div
-        class="pic-sign w-2/4 bg-[rgba(231,170,194,255)] p-6 flex flex-col items-center text-center rounded-l-lg"
+        class="pic-sign w-2/3 bg-[rgba(231,170,194,255)] p-6 flex flex-col items-center text-center rounded-l-lg"
       ></div>
 
-      <div class="w-3/5 pl-60 pr-60 flex flex-col justify-center">
-        <div class="text-center mb-10">
-          <h1 class="text-6xl">Welcome to MEPET!</h1>
-          <h3 class="text-3xl pt-7 text-pink-600">create your account</h3>
+      <div class="w-2/3 px-4 md:px-8 lg:px-12 xl:px-16 flex flex-col justify-center">
+        <div class="text-center mb-4 md:mb-6">
+          <h1 class="text-2xl md:text-3xl lg:text-4xl">Welcome to MEPET!</h1>
+          <h3 class="text-lg md:text-xl lg:text-2xl pt-2 md:pt-3 text-pink-600">create your account</h3>
         </div>
 
-        <div class="flex justify-center items-center mb-20">
-          <div class="flex items-center space-x-4">
+        <div class="flex justify-center items-center mb-6 md:mb-8">
+          <div class="flex items-center space-x-2">
             <div
-              :class="`w-10 h-10 rounded-full ${
+              :class="`w-6 h-6 md:w-8 md:h-8 rounded-full ${
                 step === 1
                   ? 'bg-pink-600 text-white'
                   : 'bg-gray-300 text-gray-600'
-              } flex items-center justify-center cursor-pointer hover:bg-pink-400 transition-colors`"
+              } flex items-center justify-center cursor-pointer hover:bg-pink-400 transition-colors text-sm md:text-base`"
               @click="step = 1"
             >
               1
             </div>
-            <div class="w-20 h-1 bg-gray-300"></div>
+            <div class="w-10 md:w-12 h-1 bg-gray-300"></div>
             <div
-              :class="`w-10 h-10 rounded-full ${
+              :class="`w-6 h-6 md:w-8 md:h-8 rounded-full ${
                 step === 2
                   ? 'bg-pink-600 text-white'
                   : 'bg-gray-300 text-gray-600'
-              } flex items-center justify-center cursor-pointer hover:bg-pink-400 transition-colors`"
+              } flex items-center justify-center cursor-pointer hover:bg-pink-400 transition-colors text-sm md:text-base`"
               @click="step = 2"
             >
               2
             </div>
-            <div class="w-20 h-1 bg-gray-300"></div>
+            <div class="w-10 md:w-12 h-1 bg-gray-300"></div>
             <div
-              :class="`w-10 h-10 rounded-full ${
+              :class="`w-6 h-6 md:w-8 md:h-8 rounded-full ${
                 step === 3
                   ? 'bg-pink-600 text-white'
                   : 'bg-gray-300 text-gray-600'
-              } flex items-center justify-center cursor-pointer hover:bg-pink-400 transition-colors`"
+              } flex items-center justify-center cursor-pointer hover:bg-pink-400 transition-colors text-sm md:text-base`"
               @click="step = 3"
             >
               3
@@ -366,119 +360,118 @@ const saveUser = async () => {
           <button
             v-if="step === 1"
             @click.prevent="clearFirstStepForm"
-            class="absolute -top-14 right-0 w-20 h-10 rounded-lg text-2xl text-gray-600 bg-gray-300 duration-200 ease-in hover:cursor-pointer hover:bg-red-500 hover:text-white hover:font-medium"
+            class="absolute -top-10 right-0 w-16 h-8 rounded-lg text-sm text-gray-600 bg-gray-300 duration-200 ease-in hover:cursor-pointer hover:bg-red-500 hover:text-white hover:font-medium"
           >
             Clear
           </button>
         </div>
 
         <!-- Form1 -->
-        <form v-if="step === 1" class="text-2xl space-y-8">
-          <div class="flex items-center space-x-4">
-            <label class="w-45 block text-gray-600">First Name</label>
+        <form v-if="step === 1" class="text-sm md:text-base space-y-3 md:space-y-4">
+          <div class="flex items-center space-x-3">
+            <label class="w-40 block text-gray-600">First Name</label>
             <div class="flex-1 flex flex-col">
               <input
                 v-model="firstname"
                 type="text"
-                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
+                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-pink-200"
               />
-              <span v-if="errors.firstname" class="text-red-500 text-sm mt-1">{{
+              <span v-if="errors.firstname" class="text-red-500 text-xs mt-1">{{
                 errors.firstname
               }}</span>
             </div>
           </div>
 
-          <div class="flex items-center space-x-4">
-            <label class="w-45 block text-gray-600">Last Name</label>
+          <div class="flex items-center space-x-3">
+            <label class="w-40 block text-gray-600">Last Name</label>
             <div class="flex-1 flex flex-col">
               <input
                 v-model="lastname"
                 type="text"
-                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
+                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-pink-200"
               />
-              <span v-if="errors.lastname" class="text-red-500 text-sm mt-1">{{
+              <span v-if="errors.lastname" class="text-red-500 text-xs mt-1">{{
                 errors.lastname
               }}</span>
             </div>
           </div>
 
-          <div class="flex items-center space-x-4">
-            <label class="w-45 block text-gray-600">Nickname</label>
+          <div class="flex items-center space-x-3">
+            <label class="w-40 block text-gray-600">Nickname</label>
             <div class="flex-1 flex flex-col">
               <input
                 v-model="nickname"
                 type="text"
-                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
+                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-pink-200"
               />
-              <span v-if="errors.nickname" class="text-red-500 text-sm mt-1">{{
+              <span v-if="errors.nickname" class="text-red-500 text-xs mt-1">{{
                 errors.nickname
               }}</span>
             </div>
           </div>
 
-          <div class="flex items-center space-x-4">
-            <label class="w-45 block text-gray-600">Date of Birth</label>
+          <div class="flex items-center space-x-3">
+            <label class="w-40 block text-gray-600">Date of Birth</label>
             <div class="flex-1 flex flex-col">
               <input
                 v-model="dob"
                 type="date"
                 data-date=""
                 data-date-format="DD/MMMM/YYYY"
-                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
-                placeholder="DD/MM/YYYY"
+                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-pink-200"
+                placeholder="วว/ดด/ปปปป"
               />
-              <span v-if="errors.dob" class="text-red-500 text-sm mt-1">{{
+              <span v-if="errors.dob" class="text-red-500 text-xs mt-1">{{
                 errors.dob
               }}</span>
             </div>
           </div>
 
-          <div class="flex items-center space-x-4">
-            <label class="w-45 block text-gray-600">Career</label>
+          <div class="flex items-center space-x-3">
+            <label class="w-40 block text-gray-600">Career</label>
             <div class="flex-1 flex flex-col">
               <input
                 v-model="career"
                 type="text"
-                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
+                class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-pink-200"
               />
-              <span v-if="errors.career" class="text-red-500 text-sm mt-1">{{
+              <span v-if="errors.career" class="text-red-500 text-xs mt-1">{{
                 errors.career
               }}</span>
             </div>
           </div>
 
-          <div class="flex items-center space-x-4">
-            <label class="w-45 block text-gray-600">Gender</label>
+          <div class="flex items-center space-x-3">
+            <label class="w-40 block text-gray-600">Gender</label>
             <div class="flex-1">
-              <div class="flex space-x-8">
-                <label class="flex items-center space-x-2">
+              <div class="flex space-x-6">
+                <label class="flex items-center space-x-1">
                   <input
                     v-model="gender"
                     type="radio"
                     value="Male"
-                    class="form-radio"
+                    class="form-radio w-4 h-4"
                   />
-                  <span class="ml-2">Male</span>
+                  <span class="ml-1 text-sm">Male</span>
                 </label>
-                <label class="flex items-center space-x-2">
+                <label class="flex items-center space-x-1">
                   <input
                     v-model="gender"
                     type="radio"
                     value="Female"
-                    class="form-radio"
+                    class="form-radio w-4 h-4"
                   />
-                  <span class="ml-2">Female</span>
+                  <span class="ml-1 text-sm">Female</span>
                 </label>
               </div>
-              <span v-if="errors.gender" class="text-red-500 text-sm mt-1">{{
+              <span v-if="errors.gender" class="text-red-500 text-xs mt-1">{{
                 errors.gender
               }}</span>
             </div>
           </div>
-
           <button
             @click.prevent="nextStep"
-            :class="`mt-4 w-full py-2 rounded-full duration-200 ease-in hover:cursor-pointer bg-[#ec81ac] text-white hover:bg-pink-500 hover:text-black`"
+            :class="`mt-3 w-full py-2 rounded-full duration-200 ease-in hover:cursor-pointer bg-[#ec81ac] text-white hover:bg-pink-500 hover:text-black`"
           >
             Next
           </button>
@@ -489,13 +482,13 @@ const saveUser = async () => {
           <button
             v-if="step === 2"
             @click.prevent="clearSecondStepForm"
-            class="absolute -top-14 right-0 w-20 h-10 rounded-lg text-2xl text-gray-600 bg-gray-300 duration-200 ease-in hover:cursor-pointer hover:bg-red-500 hover:text-white hover:font-medium"
+            class="absolute -top-10 right-0 w-16 h-8 rounded-lg text-sm text-gray-600 bg-gray-300 duration-200 ease-in hover:cursor-pointer hover:bg-red-500 hover:text-white hover:font-medium"
           >
             Clear
           </button>
         </div>
-        <form v-if="step === 2" class="text-2xl space-y-8">
-          <div class="flex items-center space-x-4">
+        <form v-if="step === 2" class="text-sm md:text-base space-y-3 md:space-y-4">
+          <div class="flex items-center space-x-3">
             <label class="w-40 block text-gray-600">Street</label>
             <div class="flex-1 flex flex-col">
               <input
@@ -556,7 +549,7 @@ const saveUser = async () => {
             <div class="flex-1 flex flex-col">
               <input
                 v-model="postCode"
-                type="number"
+                type="text"
                 class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
               />
               <span v-if="errors.postCode" class="text-red-500 text-sm mt-1">{{
@@ -565,16 +558,16 @@ const saveUser = async () => {
             </div>
           </div>
 
-          <div class="mt-6 flex justify-between">
+          <div class="mt-4 flex justify-between">
             <button
               @click.prevent="prevStep"
-              class="bg-orange-400 text-white px-4 py-2 rounded duration-200 ease-in hover:cursor-pointer hover:bg-orange-500 hover:text-black"
+              class="bg-orange-400 text-white px-3 py-1 rounded text-sm duration-200 ease-in hover:cursor-pointer hover:bg-orange-500 hover:text-black"
             >
               Back
             </button>
             <button
               @click.prevent="nextStep"
-              class="bg-[#ec81ac] text-white px-4 py-2 rounded duration-200 ease-in hover:cursor-pointer hover:bg-pink-500 hover:text-black"
+              class="bg-[#ec81ac] text-white px-3 py-1 rounded text-sm duration-200 ease-in hover:cursor-pointer hover:bg-pink-500 hover:text-black"
             >
               Next
             </button>
@@ -586,12 +579,12 @@ const saveUser = async () => {
           <button
             v-if="step === 3"
             @click.prevent="clearThirdStepForm"
-            class="absolute -top-14 right-0 w-20 h-10 rounded-lg text-2xl text-gray-600 bg-gray-300 duration-200 ease-in hover:cursor-pointer hover:bg-red-500 hover:text-white hover:font-medium"
+            class="absolute -top-10 right-0 w-16 h-8 rounded-lg text-sm text-gray-600 bg-gray-300 duration-200 ease-in hover:cursor-pointer hover:bg-red-500 hover:text-white hover:font-medium"
           >
             Clear
           </button>
         </div>
-        <form v-if="step === 3" class="text-2xl space-y-8">
+        <form v-if="step === 3" class="text-sm md:text-base space-y-3 md:space-y-4">
           <div class="flex items-center space-x-4">
             <label class="w-40 block text-gray-600">Username</label>
             <div class="flex-1 flex flex-col">
@@ -609,19 +602,54 @@ const saveUser = async () => {
           <div class="flex items-center space-x-4">
             <label class="w-40 block text-gray-600">Password</label>
             <div class="flex-1 flex flex-col">
-              <div class="relative w-full">
-                <input
-                  v-model="password"
-                  :type="showPassword ? 'text' : 'password'"
-                  class="bg-pink-100 focus:bg-white w-full px-3 py-2 pr-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
-                />
-                <button
-                  @click.prevent="togglePasswordVisibility"
-                  type="button"
-                  class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
+              <div class="relative flex-1">
+              <input
+                v-model="Password"
+                :type="showPassword ? 'text' : 'password'"
+                class="bg-pink-100 focus:bg-white w-full px-3 py-2 pr-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
+              />
+              <button
+                @click.prevent="togglePasswordVisibility"
+                type="button"
+                class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
+              >
+                <svg
+                  v-if="showPassword"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
                 >
-                  <!-- SVG code remains the same -->
-                </button>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  />
+                </svg>
+                <svg
+                  v-else
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
+                  />
+                </svg>
+              </button>
               </div>
               <span v-if="errors.password" class="text-red-500 text-sm mt-1">{{
                 errors.password
@@ -639,12 +667,47 @@ const saveUser = async () => {
                   class="bg-pink-100 focus:bg-white w-full px-3 py-2 pr-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
                 />
                 <button
-                  @click.prevent="toggleConfirmPasswordVisibility"
-                  type="button"
-                  class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
+                @click.prevent="toggleConfirmPasswordVisibility"
+                type="button"
+                class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
+              >
+                <svg
+                  v-if="showConfirmPassword"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
                 >
-                  <!-- SVG code remains the same -->
-                </button>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  />
+                </svg>
+                <svg
+                  v-else
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
+                  />
+                </svg>
+              </button>
               </div>
               <span
                 v-if="errors.confirmPassword"
@@ -682,16 +745,16 @@ const saveUser = async () => {
             </div>
           </div>
 
-          <div class="mt-6 flex justify-between">
+          <div class="mt-4 flex justify-between">
             <button
               @click.prevent="prevStep"
-              class="bg-orange-400 text-white px-4 py-2 rounded duration-200 ease-in hover:cursor-pointer hover:bg-orange-500 hover:text-black"
+              class="bg-orange-400 text-white px-3 py-1 rounded text-sm duration-200 ease-in hover:cursor-pointer hover:bg-orange-500 hover:text-black"
             >
               Back
             </button>
             <button
               @click.prevent="saveUser"
-              class="bg-[#ec81ac] text-white px-4 py-2 rounded duration-200 ease-in hover:cursor-pointer hover:bg-pink-500 hover:text-black"
+              class="bg-[#ec81ac] text-white px-3 py-1 rounded text-sm duration-200 ease-in hover:cursor-pointer hover:bg-pink-500 hover:text-black"
             >
               Save
             </button>

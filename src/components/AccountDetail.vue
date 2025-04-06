@@ -1,9 +1,12 @@
 <script setup>
 import Header from './Header.vue';
 import { ref, onMounted } from 'vue';
-import { getDataById } from "@/libs/api";
-import { useRoute } from 'vue-router';
+import { getDataById, deleteData } from "@/libs/api";
+import { useRoute, useRouter } from 'vue-router';
+
 const user = ref({});
+const router = useRouter();
+
 const {
   params: {userId},
 } = useRoute();
@@ -17,16 +20,33 @@ const fetchUsers = async () => {
 onMounted(async () => {
     fetchUsers();
     });
+
+const deleteAccount = async () => {
+  if (confirm("Do you confirm to delete Account?")) {
+    try {
+      await deleteData("users", userId);
+      alert("Account deleted successfully!");
+      router.push('/login');
+    } catch (error) {
+      console.error("Error deleting Account:", error);
+      alert("Error deleting Account Please try again");
+    }
+  }
+};
 </script>
 
 <template>
-    <Header />
+    <Header/>
     <div class="account-detail w-full mx-auto bg-pink-100 shadow-lg rounded-lg  p-8 flex flex-col items-center">
         <div class="w-full max-w-4xl bg-white p-8 rounded-lg shadow-md">
             <h1 class="text-5xl font-extrabold text-center text-gray-800 mb-8">
                 User Profile
             </h1>
-
+            <div class="flex justify-center">
+            <button @click="$router.push('/login')" class="bg-white hover:bg-pink-400 hover:text-white text-pink-600 font-semibold py-2 px-6 mb-5 rounded-lg border border-pink-400 shadow">
+                    Sign Out
+            </button>
+            </div>
             <div class="space-y-6">
                 <div class="bg-gray-50 grid grid-cols-2 gap-6 p-6 rounded-lg shadow-sm">
                     <div class="font-semibold text-pink-600">First Name:</div>
@@ -80,19 +100,15 @@ onMounted(async () => {
             </div>
 
             <div class="mt-10 flex justify-center space-x-4 border-t border-pink-200 pt-6">
-                <button class="bg-pink-400 hover:bg-pink-600 text-white font-semibold py-2 px-6 rounded-lg shadow">
+                <button @click="$router.push('/Signup')" class="bg-pink-400 hover:bg-pink-600 text-white font-semibold py-2 px-6 rounded-lg shadow">
                     Edit
                 </button>
-                <button class="bg-white hover:bg-pink-200 text-pink-600 font-semibold py-2 px-6 rounded-lg border border-pink-400 shadow">
-                    Update
-                </button>
-                <button class="bg-red-400 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg shadow">
+                <button @click="deleteAccount" class="bg-red-400 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg shadow">
                     Delete
                 </button>
             </div>
         </div>
     </div>
-
 </template>
 
 <style scoped>
