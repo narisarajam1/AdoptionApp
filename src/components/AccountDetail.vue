@@ -20,8 +20,8 @@ onMounted(async () => {
 </script>
 
 <template>
+<Header />
     <div class="account-detail w-full mx-auto bg-pink-100 shadow-lg rounded-lg  p-8 flex flex-col items-center">
-        <Header />
         <div class="w-full max-w-4xl bg-white p-8 rounded-lg shadow-md">
             <h1 class="text-5xl font-extrabold text-center text-gray-800 mb-8">
                 User Profile

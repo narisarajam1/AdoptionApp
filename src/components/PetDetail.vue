@@ -1,14 +1,13 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import Header from "./Header.vue";
-import { deleteData, getDataById } from "../libs/api";
+import { deleteData, getDataById, updateDataById } from "../libs/api";
 import { useRoute } from "vue-router";
 
 const {
   params: { userId, petId },
 } = useRoute();
 const pet = ref({});
-
 const fetchPets = async () => {
   try {
     pet.value = await getDataById("pets", petId);
@@ -21,8 +20,14 @@ const deletePet = async () => {
   if (confirm("Are you sure you want to delete this pet?")) {
     try {
       await deleteData("pets", petId);
-      pet.value = pet.value.filter((pet) => pet.id !== petId);
-      if (petData.value?.id === petId) petData.value = null;
+      const userData = await getDataById("users", userId);
+      const { pets, ...rest } = userData;
+      const updatedPets = { ...pets };
+      delete updatedPets.owned;
+      await updateDataById("users", userId, {
+        ...rest,
+        pets: updatedPets,
+      });
       alert("Pet deleted successfully!");
     } catch (error) {
       console.error("Error deleting pet:", error);
@@ -43,44 +48,115 @@ onMounted(() => {
         ref="container"
         class="w-full max-w-3xl bg-white shadow-lg rounded-xl p-6"
       >
-        <h2 class="text-xl font-bold text-center mb-4">Pet Details</h2>
-        <div class="w-full max-w-3xl mt-6">
-          <div class="bg-white shadow-md rounded-lg p-4 mb-4">
-            <img src="" alt="" class="border" />
-            <p><strong>Name:</strong> {{ pet.name }}</p>
-            <p><strong>Species:</strong> {{ pet.species }}</p>
-            <p><strong>Age:</strong> {{ pet.age }}</p>
-            <p><strong>Gender:</strong> {{ pet.gender }}</p>
-            <p><strong>Breed:</strong> {{ pet.breed }}</p>
-            <p>
-              <strong>Status:</strong>
-              {{ pet.status?.isAdopted ? "adopted" : "available" }}
-            </p>
-            <p><strong>Behavior:</strong> {{ pet.behavior }}</p>
-            <p><strong>Training:</strong> {{ pet.training }}</p>
-            <p><strong>Health History:</strong> {{ pet.history?.health }}</p>
-            <p><strong>Neutering:</strong> {{ pet.history?.neutering }}</p>
-            <p>
-              <strong>Vaccination Status:</strong>
-              {{ pet.history?.vaccination }}
-            </p>
-            <p>
-              <strong>Surgical History:</strong> {{ pet.history?.surgical }}
-            </p>
-            <p><strong>Special Care:</strong> {{ pet.history?.specialCare }}</p>
+        <h1 class="text-5xl font-extrabold text-center text-gray-800 mb-8">
+          Pet Details
+        </h1>
+        <img
+          src=""
+          alt="pet-img"
+          class="w-500 h-fit object-cover rounded-lg border"
+        />
+        <div class="w-full max-w-3xl mt-6 space-y-6">
+          <div
+            class="mt-8 space-y-6 bg-gray-50 p-6 rounded-lg shadow-sm"
+          >
+            <h3 class="text-3xl font-semibold text-pink-600 mb-4"></h3>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="font-semibold text-pink-600">Name:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.name }}
+              </div>
 
-            <div class="flex gap-2 mt-2">
-              <RouterLink
-                :to="{
-                  name: 'EditPet',
-                  params: { userId: userId, petId: pet.id },
-                }"
-                class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
-              >
-                Edit
-              </RouterLink>
+              <div class="font-semibold text-pink-600">Species:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.species }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Age:</div>
+              <div class="text-gray-900 text-lg font-medium">{{ pet.age }}</div>
+
+              <div class="font-semibold text-pink-600">Gender:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.gender }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Breed:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.breed }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Status:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{
+                  pet.status?.isAdopted
+                    ? deletePet
+                      ? "adopted"
+                      : "available"
+                    : null
+                }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Behavior:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.behavior }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Training:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.training }}
+              </div>
             </div>
           </div>
+
+          <div class="mt-8 space-y-6 bg-gray-50 p-6 rounded-lg shadow-sm">
+            <h3 class="text-3xl font-semibold text-pink-600 mb-4">History</h3>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="font-semibold text-pink-600">Health History:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.history?.health }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Neutering:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.history?.neutering }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Vaccination Status:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.history?.vaccination }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Surgical History:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.history?.surgical }}
+              </div>
+
+              <div class="font-semibold text-pink-600">Special Care:</div>
+              <div class="text-gray-900 text-lg font-medium">
+                {{ pet.history?.specialCare }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center pt-7">
+          <RouterLink
+            :to="{
+              name: 'EditPet',
+              params: { userId: userId, petId: pet.id },
+            }"
+          >
+            <button
+              class="bg-blue-500 text-white px-4 py-2 rounded-md shadow hover:bg-blue-600"
+            >
+              Edit
+            </button></RouterLink
+          >
+          <button
+            @click="deletePet"
+            class="bg-red-500 text-white px-4 py-2 rounded-md shadow hover:bg-red-800"
+          >
+            Delete
+          </button>
         </div>
       </div>
     </div>
