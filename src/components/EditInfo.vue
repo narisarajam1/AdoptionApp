@@ -1,18 +1,20 @@
 <script setup>
 import { ref, onMounted } from "vue";
+import { useRoute } from "vue-router";
 import Header from "./Header.vue";
 import {
   updateSomeData,
   deleteData,
   getAllData,
-  createData,
+  createData,getDataById
 } from "../libs/api";
 
 // Pet data reference
-const pets = ref([]);
+const route = useRoute();
+const id = route.params.petId;
+const pet = ref({});
 const ageInput = ref("");
-const isEditing = ref(false);
-const currentPetId = ref(null);
+const isEditing = ref(true);
 const ageUnit = ref("");
 
 // Dropdown Lists
@@ -64,8 +66,8 @@ const resetForm = () => {
 // Fetch all pets
 const fetchPets = async () => {
   try {
-    const data = await getAllData("pets");
-    pets.value = data;
+    const petData = await getDataById("pets", id);
+    pet.value = petData;
   } catch (error) {
     console.error("Error fetching pets:", error);
   }
@@ -73,7 +75,7 @@ const fetchPets = async () => {
 
 // Edit pet data
 const editPet = (id) => {
-  const petToEdit = pets.value.find((pet) => pet.id === id);
+  const petToEdit = pet.value.find((petId) => petId.id === id);
   newPet.value = { ...petToEdit };
   isEditing.value = true;
   currentPetId.value = id;
@@ -118,7 +120,7 @@ const deletePet = async (id) => {
   if (confirm("Are you sure you want to delete this pet?")) {
     try {
       await deleteData("pets", id);
-      pets.value = pets.value.filter((pet) => pet.id !== id);
+      pet.value = pet.value.filter((petId) => petId.id !== id);
       alert("Pet deleted successfully!");
     } catch (error) {
       console.error("Error deleting pet:", error);
