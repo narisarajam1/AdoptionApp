@@ -1,5 +1,15 @@
 <script setup>
 import Header from './Header.vue';
+import { ref, onMounted } from 'vue';
+import { getDataById } from "@/libs/api";
+const user = ref({});
+const userId = localStorage.getItem('userId');
+onMounted(async () => {
+ if (userId) {
+   const userData = await getDataById('users', userId);
+   user.value = userData;
+ }
+});
 </script>
 
 <template>
@@ -13,31 +23,31 @@ import Header from './Header.vue';
             <div class="space-y-6">
                 <div class="bg-gray-50 grid grid-cols-2 gap-6 p-6 rounded-lg shadow-sm">
                     <div class="font-semibold text-pink-600">First Name:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.firstname }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.firstname }}</div>
 
                     <div class="font-semibold text-pink-600">Last Name:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.lastname }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.lastname }}</div>
 
                     <div class="font-semibold text-pink-600">Nickname:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.nickname }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.nickname }}</div>
 
                     <div class="font-semibold text-pink-600">Age:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.age }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.age }}</div>
 
                     <div class="font-semibold text-pink-600">Career:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.career }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.career }}</div>
 
                     <div class="font-semibold text-pink-600">Gender:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.gender }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.gender }}</div>
 
                     <div class="font-semibold text-pink-600">Birthday:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.birthday }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.birthday }}</div>
 
                     <div class="font-semibold text-pink-600">Phone:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{  user.value?.information?.phone }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{  user.information?.phone }}</div>
 
                     <div class="font-semibold text-pink-600">Email:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.email }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.email }}</div>
                 </div>
             </div>
 
@@ -46,19 +56,19 @@ import Header from './Header.vue';
                 <h3 class="text-3xl font-semibold text-pink-600 mb-4">Address</h3>
                 <div class="grid grid-cols-2 gap-6">
                     <div class="font-semibold text-pink-500">Street:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.address?.street }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.address?.street }}</div>
 
                     <div class="font-semibold text-pink-500">City:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.address?.city }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.address?.city }}</div>
 
                     <div class="font-semibold text-pink-500">State:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.address?.state }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.address?.state }}</div>
 
                     <div class="font-semibold text-pink-500">Zipcode:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{  user.value?.information?.address?.zipcode }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{  user.information?.address?.zipcode }}</div>
 
                     <div class="font-semibold text-pink-500">Country:</div>
-                    <div class="text-gray-900 text-lg font-medium">{{ user.value?.information?.address?.country }}</div>
+                    <div class="text-gray-900 text-lg font-medium">{{ user.information?.address?.country }}</div>
                 </div>
             </div>
 
@@ -77,12 +87,6 @@ import Header from './Header.vue';
     </div>
 
 </template>
-
-<script>
-export default {
-   
-};
-</script>
 
 <style scoped>
 .text-shadow-md {
