@@ -1,15 +1,19 @@
 <script setup>
 import Header from "./Header.vue";
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
 import { useRoute } from "vue-router";
 import { getAllData, getDataById } from "@/libs/api";
 import PetList from "./PetList.vue";
 const {
   params: { userId },
 } = useRoute();
-const petOwned = ref({});
-const petAdoption = ref({});
-const petFavorite = ref({});
+const props = defineProps({
+  message: Function,
+});
+
+const petOwned = ref([]);
+const petAdoption = ref([]);
+const petFavorite = ref([]);
 
 const getPetOfUser = async () => {
   try {
@@ -28,7 +32,8 @@ const getPetOfUser = async () => {
     console.log(error);
   }
 };
-onMounted(() => getPetOfUser());
+
+getPetOfUser();
 </script>
 
 <template>
@@ -51,7 +56,7 @@ onMounted(() => getPetOfUser());
         <h1 class="w-fit mb-6 mx-auto text-4xl font-bold text-gray-700">
           Favorite Pets
         </h1>
-        <PetList :pets="petFavorite" :user-id="userId" />
+        <PetList :pets="petFavorite" :user-id="userId" :message="message" />
       </div>
     </main>
   </div>

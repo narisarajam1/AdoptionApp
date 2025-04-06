@@ -19,18 +19,18 @@ const props = defineProps({
       <div class="nav-content h-full flex justify-center text-xl">
         <RouterLink
           :to="{ name: 'Home', params: { userId: userId } }"
-          class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
+          class="link-hover flex justify-center items-center w-32 "
           >Home</RouterLink
         >
 
         <RouterLink
           :to="{ name: 'PetOwned', params: { userId: userId } }"
-          class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
+          class="link-hover flex justify-center items-center w-32 "
           >Pet</RouterLink
         >
         <RouterLink
           :to="{ name: 'AccountDetail', params: { userId: userId } }"
-          class="link-hover flex justify-center items-center w-32 hover:inset-shadow-sm"
+          class="link-hover flex justify-center items-center w-32 "
           >Account</RouterLink
         >
       </div>

@@ -1,24 +1,43 @@
 <script setup>
 import { RouterLink } from "vue-router";
 import { onMounted } from "vue";
-import { getDataById } from "@/libs/api";
+import { getDataById, updateSomeData } from "@/libs/api";
 
 const props = defineProps({
-  pets: {
-    type: Object,
-    required: true,
-  },
-  userId: {
-    type: String,
-  },
+  pets: Object,
+  userId: String,
+  message: Function,
 });
 
-const toggleFavorite = (petId) => {
-  props.pets.map((pet) =>
-    pet.id === petId
-      ? (pet.status.isFavorite = !pet.status.isFavorite)
-      : (pet.status.isFavorite = pet.status.isFavorite)
-  );
+const emits = defineEmits(["getMessage"]);
+const toggleFavorite = async (petId) => {
+  props.pets.forEach((pet) => {
+    if (pet.id === petId) pet.status.isFavorite = !pet.status.isFavorite;
+  });
+  try {
+    const user = await getDataById("users", props.userId);
+    let newFavorite = [];
+    if (user.pets.favorite.includes(petId)) {
+      // remove from favorite pet of user
+      newFavorite = user.pets.favorite.filter((id) => {
+        const pet = props.pets.find((pet) => pet.id === id);
+        return pet.status.isFavorite;
+      });
+    } else {
+      // add to favorite pet of user
+      newFavorite = user.pets.favorite;
+      newFavorite.push(petId);
+    }
+    updateSomeData("users", props.userId, {
+      pets: {
+        favorite: newFavorite,
+        adoption: user.pets.adoption,
+        owned: user.pets.owned,
+      },
+    });
+  } catch (error) {
+    console.log(error);
+  }
 };
 
 const checkFavorite = async () => {
@@ -40,10 +59,10 @@ onMounted(() => checkFavorite());
     <div
       v-for="(pet, index) in pets"
       :key="index"
-      class="flex flex-col gap-4 w-96 border rounded-3xl shadow-xl bg-white"
+      class="flex flex-col w-96 border rounded-3xl shadow-xl bg-white"
     >
       <img src="" alt="pet-img" class="w-fit self-center border" />
-      <div class="pet-content flex flex-col gap-3 mx-3 text-gray-500">
+      <div class="pet-content flex flex-col gap-3 m-3 text-gray-500">
         <h1><span class="text-black font-bold">Name:</span>{{ pet.name }}</h1>
         <h1><span class="text-black font-bold">Age:</span>{{ pet.age }}</h1>
         <h1>
@@ -63,23 +82,36 @@ onMounted(() => checkFavorite());
           >
         </h1>
       </div>
-      <div class="btn-pet flex justify-around ">
+      <div class="btn-pet flex">
         <RouterLink
-          :to="{ name: 'petDetail', params: { petId: pet.id } }"
-          class="self-center w-36 py-2 rounded-2xl bg-amber-200 text-center hover:scale-95 hover:cursor-pointer transition duration-150"
+          :to="{ name: 'PetDetail', params: { petId: pet.id, userId: userId } }"
+          class="self-center w-full py-2 bg-amber-200 text-center hover:cursor-pointer transition duration-150"
         >
-          More Detail
+          <span class="hover:text-[15px] hover:font-black">More Detail</span>
         </RouterLink>
         <button
+          v-if="pet.status.ownedBy !== userId"
           @click="toggleFavorite(pet.id)"
-          class="self-center w-36 py-2 rounded-2xl hover:scale-95 hover:cursor-pointer transition duration-150"
+          class="self-center w-full py-2 hover:cursor-pointer transition duration-150"
           :class="pet.status.isFavorite ? 'bg-red-300' : 'bg-green-300'"
+          type="button"
         >
-          {{ pet.status.isFavorite ? "Remove Favorite" : "Add Favorite" }}
+          <span class="hover:text-[15px] hover:font-black">{{
+            pet.status.isFavorite ? "Remove Favorite" : "Add Favorite"
+          }}</span>
         </button>
       </div>
-      <button class="self-center w-full py-2 rounded-b-2xl bg-black text-white hover:cursor-pointer transition duration-150">
-          Adoption
+      <button
+        v-if="pet.status.ownedBy !== userId"
+        class="self-center w-full py-2 rounded-b-3xl bg-black text-white hover:cursor-pointer transition duration-150"
+      >
+        Adoption
+      </button>
+      <button
+        v-else
+        class="self-center w-full py-2 rounded-b-3xl bg-black text-white hover:cursor-pointer transition duration-150"
+      >
+        Owned
       </button>
     </div>
   </div>

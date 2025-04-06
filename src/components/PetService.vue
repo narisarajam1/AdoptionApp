@@ -4,7 +4,7 @@
  
 <template>
 <div>
-    <RouterView></RouterView>
+    <RouterView @getMessage="getMessage"></RouterView>
 </div>
 </template>
  

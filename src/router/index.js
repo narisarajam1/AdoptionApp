@@ -6,6 +6,7 @@ import Login from "@/components/Login.vue";
 import Home from "@/components/Home.vue";
 import PetDetail from "@/components/PetDetail.vue";
 import { getAllData } from "@/libs/api";
+import AccountDetail from "@/components/AccountDetail.vue";
 
 const history = createWebHistory();
 const routes = [
@@ -30,19 +31,19 @@ const routes = [
     props: { pets: await getAllData("pets") },
   },
   {
-    path: "/pet/:userId",
+    path: "/pet/own/:userId",
     name: "PetOwned",
     component: PetOwned,
   },
   {
-    path:"/pet/:petId",
-    name:'petDetail',
-    component: PetDetail
+    path: "/pet/detail/:userId/:petId",
+    name: "PetDetail",
+    component: PetDetail,
   },
   {
     path: "/account/:userId",
     name: "AccountDetail",
-    component: UserService,
+    component: AccountDetail,
   },
 ];
 
@@ -50,7 +51,7 @@ const router = createRouter({
   history,
   routes,
   linkActiveClass:
-    "bg-[rgba(243,199,177,1)] transition-colors duration-200 text-xl font-medium text-white cursor-pointer",
+    "bg-[rgba(243,199,177,1)] transition-colors duration-200 text-xl font-medium text-white cursor-pointer border border-white ",
 });
 
 export default router;

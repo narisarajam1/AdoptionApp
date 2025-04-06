@@ -36,12 +36,15 @@ const validateUser = async (userLogin) => {
     console.log(error);
   }
 };
+const getMessage = () => {
+  console.log("Monkey Hello !!!!");
+};
 onMounted(async () => await getAllPet());
 </script>
 
 <template>
   <div>
-    <RouterView @validateUser="validateUser"></RouterView>
+    <RouterView @validateUser="validateUser" :message="getMessage"></RouterView>
   </div>
 </template>
 

@@ -7,10 +7,7 @@ const {
   params: { userId },
 } = useRoute();
 const props = defineProps({
-  pets: {
-    type: Array,
-    required: true,
-  },
+  pets: Array,
 });
 
 const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
@@ -49,7 +46,7 @@ const filterSpecies = () => {
 <template>
   <div class="home-container font-mono bg-pink-100">
     <header>
-      <Header />
+      <Header :user-id="userId" />
     </header>
     <main>
       <video autoplay loop class="video w-full h-[700px] shadow-xl">
@@ -71,7 +68,7 @@ const filterSpecies = () => {
             />
             <button
               @click="search"
-              class="py-1 px-4 rounded-r-2xl bg-red-500 hover:bg-red-600 hover:cursor-pointer"
+              class="py-1 px-4 rounded-r-2xl bg-red-400 hover:bg-red-500 hover:cursor-pointer"
             >
               Search
             </button>

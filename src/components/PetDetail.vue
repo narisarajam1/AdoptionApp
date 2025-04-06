@@ -6,6 +6,7 @@ import { useRoute } from "vue-router";
 
 const route = useRoute();
 const id = route.params.petId;
+const userId = route.params.userId;
 const pet = ref({});
 
 // Fetch all pets
@@ -46,7 +47,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <Header />
+    <Header :user-id="userId" />
     <div class="min-h-screen bg-pink-100 flex flex-col items-center py-10">
       <div
         ref="container"

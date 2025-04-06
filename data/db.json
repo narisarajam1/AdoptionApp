@@ -23,9 +23,11 @@
         }
       },
       "pets": {
-        "favorite": ["1", "2"],
-        "adoption": ["3"],
-        "owned": ["6"]
+        "favorite": [],
+        "adoption": [],
+        "owned": [
+          "6"
+        ]
       }
     },
     {
@@ -49,6 +51,14 @@
           "zipcode": 10001,
           "country": "USA"
         }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": [
+          "4",
+          "5"
+        ]
       }
     },
     {
@@ -72,6 +82,13 @@
           "zipcode": 60601,
           "country": "USA"
         }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": [
+          "1"
+        ]
       }
     },
     {
@@ -95,6 +112,13 @@
           "zipcode": 77002,
           "country": "USA"
         }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": [
+          "2"
+        ]
       }
     },
     {
@@ -118,6 +142,13 @@
           "zipcode": 94103,
           "country": "USA"
         }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": [
+          "3"
+        ]
       }
     },
     {
@@ -141,33 +172,14 @@
           "zipcode": 98101,
           "country": "USA"
         }
-      }
-    },
-    {
-      "id": "7",
-      "username": "david_m",
-      "password": "123456",
-      "information": {
-        "firstname": "David",
-        "lastname": "Martinez",
-        "nickname": "Dave",
-        "age": 32,
-        "career": "Sales Executive",
-        "gender": "Male",
-        "birthday": "1993-12-05",
-        "phone": "+1-555-7890",
-        "email": "davidm@gmail.com",
-        "address": {
-          "street": "222 Maple St",
-          "city": "Denver",
-          "state": "Colorado",
-          "zipcode": 80202,
-          "country": "USA"
-        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
       }
     }
   ],
-
   "pets": [
     {
       "id": "1",
@@ -179,7 +191,8 @@
       "behavior": "friendly, playful",
       "training": "basic commands, house-trained",
       "status": {
-        "isAdopted": false
+        "isAdopted": false,
+        "ownedBy": "3"
       },
       "history": {
         "health": "good",
@@ -199,7 +212,8 @@
       "behavior": "curious, independent",
       "training": "litter-trained",
       "status": {
-        "isAdopted": false
+        "isAdopted": false,
+        "ownedBy": "4"
       },
       "history": {
         "health": "good",
@@ -219,7 +233,8 @@
       "behavior": "loyal, calm",
       "training": "basic commands",
       "status": {
-        "isAdopted": false
+        "isAdopted": false,
+        "ownedBy": "5"
       },
       "history": {
         "health": "minor skin allergy",
@@ -239,7 +254,8 @@
       "behavior": "talkative, energetic",
       "training": "basic tricks",
       "status": {
-        "isAdopted": false
+        "isAdopted": false,
+        "ownedBy": "2"
       },
       "history": {
         "health": "excellent",
@@ -259,7 +275,8 @@
       "behavior": "shy, gentle",
       "training": "litter-trained",
       "status": {
-        "isAdopted": false
+        "isAdopted": false,
+        "ownedBy": "2"
       },
       "history": {
         "health": "good",
@@ -279,7 +296,8 @@
       "behavior": "calm, non-aggressive",
       "training": "handled regularly",
       "status": {
-        "isAdopted": false
+        "isAdopted": false,
+        "ownedBy": "1"
       },
       "history": {
         "health": "good",
