@@ -1,7 +1,7 @@
 <script setup>
 import { RouterLink } from "vue-router";
 import { onMounted } from "vue";
-import { getDataById, updateSomeData } from "@/libs/api";
+import { getDataById, updateSomeData , updateDataById } from "@/libs/api";
 
 const props = defineProps({
   pets: Object,
@@ -50,6 +50,21 @@ const checkFavorite = async () => {
   }
 };
 
+const adoptPet = async (petId) => {
+  try {
+    const petToUpdate = props.pets.find((pet) => pet.id === petId);
+    if (!petToUpdate || petToUpdate.status.isAdopted) return;
+    await updateDataById("pets", petId, {
+      status: {
+        ...petToUpdate.status,
+        isAdopted: true,
+      },
+    });
+    petToUpdate.status.isAdopted = true;
+  } catch (error) {
+    console.error("Failed to adopt pet:", error);
+  }
+};
 onMounted(() => checkFavorite());
 </script>
 
@@ -101,10 +116,12 @@ onMounted(() => checkFavorite());
         </button>
       </div>
       <button
+      @click="adoptPet(pet.id)"
         v-if="pet.status.ownedBy !== userId"
         class="self-center w-full py-2 rounded-b-3xl bg-black text-white hover:cursor-pointer transition duration-150"
-      >
-        Adoption
+        :disabled="pet.status.isAdopted"
+        >
+        {{ pet.status.isAdopted ? "Already Adopted" : "Adoption" }}
       </button>
       <button
         v-else
