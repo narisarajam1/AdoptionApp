@@ -72,7 +72,7 @@
       <li>update information of pet by user</li>
       <li>delete information of pet by user</li>
       <li>get all data</li>
-      <li>deleate data</li>
+      <li>delete data</li>
       <li>router</li>
     </td>
     <td>
