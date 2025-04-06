@@ -1,12 +1,10 @@
 <script setup>
-import PetService from "./components/PetService.vue";
-import UserService from "./components/UserService.vue";
+import Service from "./components/Service.vue";
 </script>
 
 <template>
   <div class="system-container">
-    <UserService />
-    <!-- <PetService /> -->
+    <Service />
   </div>
 </template>
 

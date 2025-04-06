@@ -1,29 +1,26 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import Header from "./Header.vue";
-import {
-  updateSomeData,
-  deleteData,
-  getAllData,
-  createData,getDataById
-} from "../libs/api";
+import { updateSomeData, createData, getDataById } from "../libs/api";
 
-// Pet data reference
-const route = useRoute();
-const id = route.params.petId;
-const pet = ref({});
-const ageInput = ref("");
-const isEditing = ref(true);
-const ageUnit = ref("");
+const props = defineProps({
+  isEditing: Boolean,
+});
 
-// Dropdown Lists
+const {
+  params: { petId, userId },
+} = useRoute();
+const router = useRouter();
+
+const ageInput = ref();
+const ageUnit = ref();
 const speciesList = ["dog", "cat", "snake", "bird", "rabbit", "rat"];
 const genderList = ["male", "female"];
 const vaccinationList = ["up to date", "not required"];
 const ageChoice = ["days", "months", "years"];
-// New pet form data reference
-const newPet = ref({
+
+const pet = ref({
   name: "",
   species: "",
   breed: "",
@@ -40,9 +37,8 @@ const newPet = ref({
   },
 });
 
-// Reset form
 const resetForm = () => {
-  newPet.value = {
+  pet.value = {
     name: "",
     species: "",
     breed: "",
@@ -58,85 +54,54 @@ const resetForm = () => {
       specialCare: "",
     },
   };
-  ageInput.value = ""; // Reset age input
-  isEditing.value = false;
-  currentPetId.value = null;
+  ageInput.value = undefined;
+  ageUnit.value = undefined;
 };
 
-// Fetch all pets
-const fetchPets = async () => {
-  try {
-    const petData = await getDataById("pets", id);
-    pet.value = petData;
-  } catch (error) {
-    console.error("Error fetching pets:", error);
+const isEditingPet = async () => {
+  resetForm();
+  if (props.isEditing) {
+    try {
+      pet.value = await getDataById("pets", petId);
+      ageInput.value = parseInt(pet.value.age.split(" ")[0]);
+      ageUnit.value = pet.value.age.split(" ")[1];
+    } catch (error) {
+      console.error("Error fetching pets:", error);
+    }
   }
 };
 
-// Edit pet data
-const editPet = (id) => {
-  const petToEdit = pet.value.find((petId) => petId.id === id);
-  newPet.value = { ...petToEdit };
-  isEditing.value = true;
-  currentPetId.value = id;
-
-};
-
-// Add or update pet
-const addPet = async () => {
+const addEditPet = async () => {
   try {
-    // Change input from user age: number -> string
-    if (ageInput.value && ageUnit.value) {
-      newPet.value.age = `${parseInt(ageInput.value)} ${ageUnit.value}`;
-    } else {
-      newPet.value.age = "";
-    }
-    if (isEditing.value) {
-      // Update existing pet
-      const updatedPet = await updateSomeData(
-        "pets",
-        currentPetId.value,
-        newPet.value
-      );
-      console.log("Pet updated:", updatedPet);
+    pet.value.age = `${ageInput.value} ${ageUnit.value}`;
+    if (props.isEditing) {
+      updateSomeData("pets", petId, pet.value);
       alert("Pet has been updated successfully!");
+      router.push({
+        name: "PetDetail",
+        params: { userId: userId, petId: petId },
+      });
     } else {
-      // Create new pet
-      const createdPet = await createData("pets", newPet.value);
+      pet.value.status = { isAdopted: false, ownedBy: userId };
+      const createdPet = await createData("pets", pet.value);
       console.log("Pet added:", createdPet);
       alert("Pet has been added successfully!");
+      router.push({
+        name: "PetOwned",
+        params: { userId: userId },
+      });
     }
-
-    // Reset form
-    resetForm();
-    fetchPets();
   } catch (error) {
     console.error("Error saving pet:", error);
   }
 };
 
-// Delete pet
-const deletePet = async (id) => {
-  if (confirm("Are you sure you want to delete this pet?")) {
-    try {
-      await deleteData("pets", id);
-      pet.value = pet.value.filter((petId) => petId.id !== id);
-      alert("Pet deleted successfully!");
-    } catch (error) {
-      console.error("Error deleting pet:", error);
-    }
-  }
-};
-
-// Fetch pets when component is mounted
-onMounted(() => {
-  fetchPets();
-});
+onMounted(() => isEditingPet());
 </script>
 
 <template>
   <div>
-    <Header />
+    <Header :user-id="userId" />
     <div class="min-h-screen bg-pink-100 flex flex-col items-center py-10">
       <div
         ref="formContainer"
@@ -145,30 +110,29 @@ onMounted(() => {
         <h2 class="text-xl font-bold text-center mb-4">
           {{ isEditing ? "Edit Pet Information" : "Add Pet Information" }}
         </h2>
-        <form @submit.prevent="addPet" class="space-y-4">
-          <!-- Form fields here -->
+        <form @submit.prevent="addEditPet" class="space-y-4">
           <div>
             <label class="block font-medium">Pet Name:</label>
             <input
-              v-model="newPet.name"
+              v-model="pet.name"
               required
               class="w-full border rounded p-2"
             />
           </div>
-          <!-- Species -->
+
           <div class="mb-6">
             <label for="pet-species" class="block text-lg font-medium mb-2"
               >Species:</label
             >
             <select
               id="pet-species"
-              v-model="newPet.species"
+              v-model="pet.species"
               class="w-full border rounded p-2"
               required
               name="species"
               placeholder="Choose one"
             >
-              <option value="" disabled selected>Choose one</option>
+              <option disabled selected>Choose one</option>
               <option
                 v-for="species in speciesList"
                 :key="species"
@@ -178,20 +142,20 @@ onMounted(() => {
               </option>
             </select>
           </div>
-          <!-- Breed -->
+
           <div>
             <label class="block font-medium">Breed:</label>
             <input
-              v-model="newPet.breed"
+              v-model="pet.breed"
               required
               class="w-full border rounded p-2"
               placeholder="e.g.,Siamese"
             />
           </div>
-          <!-- Gender -->
+
           <div>
             <label class="block font-medium">Gender:</label>
-            <select v-model="newPet.gender" class="w-full border rounded p-2">
+            <select v-model="pet.gender" class="w-full border rounded p-2">
               <option value="" disabled selected>Choose one</option>
               <option
                 v-for="gender in genderList"
@@ -202,18 +166,18 @@ onMounted(() => {
               </option>
             </select>
           </div>
-          <!-- Behavior -->
+
           <div>
             <label class="block font-medium">Behavior:</label>
             <textarea
-              v-model="newPet.behavior"
+              v-model="pet.behavior"
               placeholder="e.g., loyal, calm"
               class="w-full border rounded p-2"
               rows="4"
               cols="50"
             />
           </div>
-          <!-- Age -->
+
           <div>
             <label class="block font-medium">Age:</label>
             <div class="flex space-x-2">
@@ -228,45 +192,45 @@ onMounted(() => {
                 required
                 class="w-1/2 border rounded p-2"
               >
-                <option value="" disabled>Choose one</option>
+                <option disabled>Choose one</option>
                 <option v-for="age in ageChoice" :key="age" :value="age">
                   {{ age }}
                 </option>
               </select>
             </div>
           </div>
-          <!-- Training -->
+
           <div>
             <label class="block font-medium">Training:</label>
             <input
-              v-model="newPet.training"
+              v-model="pet.training"
               placeholder="e.g., basic commands"
               class="w-full border rounded p-2"
             />
           </div>
-          <!-- Health History -->
+
           <div>
             <label class="block font-medium">Health History:</label>
             <input
-              v-model="newPet.history.health"
+              v-model="pet.history.health"
               placeholder="e.g., minor skin allergy"
               class="w-full border rounded p-2"
             />
           </div>
-          <!-- Neutering -->
+
           <div>
             <label class="block font-medium">Neutering:</label>
             <input
-              v-model="newPet.history.neutering"
+              v-model="pet.history.neutering"
               placeholder="e.g., no"
               class="w-full border rounded p-2"
             />
           </div>
-          <!-- Vaccination -->
+
           <div>
             <label class="block font-medium">Vaccination Status:</label>
             <select
-              v-model="newPet.history.vaccination"
+              v-model="pet.history.vaccination"
               class="w-full border rounded p-2"
             >
               <option value="" disabled selected>Choose one</option>
@@ -279,42 +243,41 @@ onMounted(() => {
               </option>
             </select>
           </div>
-          <!-- Surgical -->
+
           <div>
             <label class="block font-medium">Surgical History:</label>
             <textarea
-              v-model="newPet.history.surgical"
+              v-model="pet.history.surgical"
               placeholder="e.g., loyal, calm"
               class="w-full border rounded p-2"
               rows="4"
               cols="50"
             />
           </div>
-          <!-- Special Care -->
+
           <div>
             <label class="block font-medium">Special Care:</label>
             <textarea
-              v-model="newPet.history.specialCare"
+              v-model="pet.history.specialCare"
               placeholder="e.g., skin treatment"
               class="w-full border rounded p-2"
               rows="4"
               cols="50"
             />
           </div>
-          <!-- Buttons -->
           <div class="flex justify-between">
-            <button
-              type="submit"
-              class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
-            >
-              {{ isEditing ? "Update Pet" : "Add Pet" }}
-            </button>
             <button
               type="button"
               @click="resetForm"
               class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
             >
               Cancel
+            </button>
+            <button
+              type="submit"
+              class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+            >
+              {{ isEditing ? "Update Pet" : "Add Pet" }}
             </button>
           </div>
         </form>

@@ -32,7 +32,6 @@ const getPetOfUser = async () => {
     console.log(error);
   }
 };
-
 getPetOfUser();
 </script>
 
@@ -58,6 +57,12 @@ getPetOfUser();
         </h1>
         <PetList :pets="petFavorite" :user-id="userId" :message="message" />
       </div>
+      <RouterLink
+        :to="{ name: 'AddPet', params: { userId: userId } }"
+        class="w-44 py-6 text-2xl text-center border bg-white transition-all hover:bg-green-300 hover:scale-110 rounded-2xl"
+      >
+        Add Pet
+      </RouterLink>
     </main>
   </div>
 </template>

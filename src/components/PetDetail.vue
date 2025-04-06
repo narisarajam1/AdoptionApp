@@ -4,28 +4,25 @@ import Header from "./Header.vue";
 import { deleteData, getDataById } from "../libs/api";
 import { useRoute } from "vue-router";
 
-const route = useRoute();
-const id = route.params.petId;
-const userId = route.params.userId;
+const {
+  params: { userId, petId },
+} = useRoute();
 const pet = ref({});
 
-// Fetch all pets
 const fetchPets = async () => {
   try {
-    const petData = await getDataById("pets", id);
-    pet.value = petData;
+    pet.value = await getDataById("pets", petId);
   } catch (error) {
     console.error("Error fetching pets:", error);
   }
 };
 
-// Delete pet
-const deletePet = async (id) => {
+const deletePet = async () => {
   if (confirm("Are you sure you want to delete this pet?")) {
     try {
-      await deleteData("pets", id);
-      pet.value = pet.value.filter((pet) => pet.id !== id);
-      if (petData.value?.id === id) petData.value = null; 
+      await deleteData("pets", petId);
+      pet.value = pet.value.filter((pet) => pet.id !== petId);
+      if (petData.value?.id === petId) petData.value = null;
       alert("Pet deleted successfully!");
     } catch (error) {
       console.error("Error deleting pet:", error);
@@ -33,7 +30,6 @@ const deletePet = async (id) => {
   }
 };
 
-// Fetch pets when component is mounted
 onMounted(() => {
   fetchPets();
 });
@@ -74,13 +70,15 @@ onMounted(() => {
             <p><strong>Special Care:</strong> {{ pet.history?.specialCare }}</p>
 
             <div class="flex gap-2 mt-2">
-              <RouterLink :to="{ name: 'editPet', params: {userId: userId,petId: pet.id } }">
-                <button
-                  class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
-                >
-                  Edit
-                </button></RouterLink
+              <RouterLink
+                :to="{
+                  name: 'EditPet',
+                  params: { userId: userId, petId: pet.id },
+                }"
+                class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
               >
+                Edit
+              </RouterLink>
             </div>
           </div>
         </div>

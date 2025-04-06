@@ -1,13 +1,12 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Signup from "@/components/Signup.vue";
 import PetOwned from "@/components/PetOwned.vue";
-import UserService from "@/components/UserService.vue";
 import Login from "@/components/Login.vue";
 import Home from "@/components/Home.vue";
 import PetDetail from "@/components/PetDetail.vue";
-import EditInfo from "@/components/EditInfo.vue";
 import { getAllData } from "@/libs/api";
 import AccountDetail from "@/components/AccountDetail.vue";
+import AddEditPet from "@/components/AddEditPet.vue";
 
 const history = createWebHistory();
 const routes = [
@@ -40,10 +39,18 @@ const routes = [
     path: "/pet/detail/:userId/:petId",
     name: "PetDetail",
     component: PetDetail,
-  },{
+  },
+  {
     path: "/pet/edit/:userId/:petId",
-    name: "editPet",
-    component: EditInfo
+    name: "EditPet",
+    component: AddEditPet,
+    props: { isEditing: true },
+  },
+  {
+    path: "/pet/add/:userId",
+    name: "AddPet",
+    component: AddEditPet,
+    props: { isEditing: false },
   },
   {
     path: "/account/:userId",

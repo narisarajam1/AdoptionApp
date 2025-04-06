@@ -9,7 +9,6 @@ const props = defineProps({
   message: Function,
 });
 
-const emits = defineEmits(["getMessage"]);
 const toggleFavorite = async (petId) => {
   props.pets.forEach((pet) => {
     if (pet.id === petId) pet.status.isFavorite = !pet.status.isFavorite;

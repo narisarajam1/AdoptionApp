@@ -288,7 +288,7 @@
     },
     {
       "id": "6",
-      "name": "Slinky",
+      "name": "Snuffy",
       "species": "snake",
       "breed": "Corn Snake",
       "age": "2 years",
@@ -300,7 +300,7 @@
         "ownedBy": "1"
       },
       "history": {
-        "health": "good",
+        "health": "bad",
         "neutering": "not applicable",
         "vaccination": "not required",
         "surgical": "none",
