@@ -1,39 +1,6 @@
 {
   "users": [
     {
-      "id": "1",
-      "username": "john_doe",
-      "password": "123456",
-      "information": {
-        "firstname": "John",
-        "lastname": "Doe",
-        "nickname": "Johnny",
-        "age": 34,
-        "career": "Software Engineer",
-        "gender": "Male",
-        "birthday": "1990-05-15",
-        "phone": "+1-555-1234",
-        "email": "johndoe@gmail.com",
-        "address": {
-          "street": "123 Main St",
-          "city": "Los Angeles",
-          "state": "California",
-          "zipcode": 90001,
-          "country": "USA"
-        }
-      },
-      "pets": {
-        "favorite": [
-          "2",
-          "1"
-        ],
-        "adoption": [],
-        "owned": [
-          "6"
-        ]
-      }
-    },
-    {
       "id": "2",
       "username": "jane_smith",
       "password": "123456",
@@ -183,33 +150,6 @@
       }
     },
     {
-      "id": "b4f0",
-      "username": "BPAVEE",
-      "password": "5p6a4v5e5e5p6a1t123",
-      "information": {
-        "firstname": "PA",
-        "lastname": "THA",
-        "nickname": "BAI",
-        "dob": "2005-04-21",
-        "career": "student",
-        "gender": "Female",
-        "telephone": "0967394422",
-        "email": "paveepat.33@gmail.com",
-        "address": {
-          "street": "218/375 อาคารเจนีวา1",
-          "city": "ปากเกร็ด",
-          "state": "นนทบุรี",
-          "country": "ไทย",
-          "postCode": "11120"
-        }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": []
-      }
-    },
-    {
       "id": "e852",
       "username": "vivee",
       "password": "4v2i5e6w123456789",
@@ -229,11 +169,6 @@
           "country": "Gana",
           "postCode": "89845"
         }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": []
       }
     }
   ],
@@ -249,8 +184,7 @@
       "training": "basic commands, house-trained",
       "status": {
         "isAdopted": true,
-        "ownedBy": "3",
-        "isFavorite": false
+        "ownedBy": "3"
       },
       "history": {
         "health": "good",
@@ -271,8 +205,7 @@
       "training": "litter-trained",
       "status": {
         "isAdopted": true,
-        "ownedBy": "4",
-        "isFavorite": true
+        "ownedBy": "4"
       },
       "history": {
         "health": "good",
@@ -293,8 +226,7 @@
       "training": "basic commands",
       "status": {
         "isAdopted": true,
-        "ownedBy": "5",
-        "isFavorite": false
+        "ownedBy": "5"
       },
       "history": {
         "health": "minor skin allergy",
@@ -314,9 +246,8 @@
       "behavior": "talkative, energetic",
       "training": "basic tricks",
       "status": {
-        "isAdopted": true,
-        "ownedBy": "2",
-        "isFavorite": false
+        "isAdopted": false,
+        "ownedBy": "2"
       },
       "history": {
         "health": "excellent",
@@ -336,9 +267,8 @@
       "behavior": "shy, gentle",
       "training": "litter-trained",
       "status": {
-        "isAdopted": true,
-        "ownedBy": "2",
-        "isFavorite": false
+        "isAdopted": false,
+        "ownedBy": "2"
       },
       "history": {
         "health": "good",
@@ -346,27 +276,6 @@
         "vaccination": "not required",
         "surgical": "none",
         "specialCare": "none"
-      }
-    },
-    {
-      "id": "6",
-      "name": "Snuffy",
-      "species": "snake",
-      "breed": "Corn Snake",
-      "age": "2 years",
-      "gender": "female",
-      "behavior": "calm, non-aggressive",
-      "training": "handled regularly",
-      "status": {
-        "isAdopted": false,
-        "ownedBy": "1"
-      },
-      "history": {
-        "health": "bad",
-        "neutering": "not applicable",
-        "vaccination": "not required",
-        "surgical": "none",
-        "specialCare": "temperature-controlled habitat"
       }
     }
   ]

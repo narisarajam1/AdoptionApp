@@ -4,10 +4,12 @@ import PetList from "./PetList.vue";
 import { ref } from "vue";
 import { useRoute } from "vue-router";
 const {
-  params: { userId },
+  params: { username },
 } = useRoute();
+
 const props = defineProps({
   pets: Array,
+  user: Object
 });
 
 const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
@@ -46,7 +48,7 @@ const filterSpecies = () => {
 <template>
   <div class="home-container font-mono bg-pink-100">
     <header>
-      <Header :user-id="userId" />
+      <Header :username="username" />
     </header>
     <main>
       <video autoplay loop class="video w-full h-[700px] shadow-xl">
@@ -96,7 +98,7 @@ const filterSpecies = () => {
             <p>{{ specie }}</p>
           </div>
         </div>
-        <PetList :pets="currentPets" :user-id="userId" />
+        <PetList :pets="currentPets" :user="user" />
       </div>
     </main>
   </div>

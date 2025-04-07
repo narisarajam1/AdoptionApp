@@ -4,7 +4,6 @@ import PetOwned from "@/components/PetOwned.vue";
 import Login from "@/components/Login.vue";
 import Home from "@/components/Home.vue";
 import PetDetail from "@/components/PetDetail.vue";
-import { getAllData } from "@/libs/api";
 import AccountDetail from "@/components/AccountDetail.vue";
 import AddEditPet from "@/components/AddEditPet.vue";
 
@@ -15,45 +14,49 @@ const routes = [
     redirect: { name: "Login" },
   },
   {
-    path: "/login",
+    path: "/logins",
     name: "Login",
     component: Login,
   },
   {
-    path: "/signup",
+    path: "/signups",
     name: "Signup",
     component: Signup,
   },
   {
-    path: "/home/:userId",
-    name: "Home",
-    component: Home,
-    props: { pets: await getAllData("pets") },
+    path: "/:username/account/edit",
+    name: "EditUser",
+    component: Signup,
   },
   {
-    path: "/pet/own/:userId",
+    path: "/:username/homes",
+    name: "Home",
+    component: Home,
+  },
+  {
+    path: "/:username/pets/owns",
     name: "PetOwned",
     component: PetOwned,
   },
   {
-    path: "/pet/detail/:userId/:petId",
+    path: "/:username/pets/details/:petId",
     name: "PetDetail",
     component: PetDetail,
   },
   {
-    path: "/pet/edit/:userId/:petId",
+    path: "/:username/pets/edits/:petId",
     name: "EditPet",
     component: AddEditPet,
     props: { isEditing: true },
   },
   {
-    path: "/pet/add/:userId",
+    path: "/:username/pets/adds",
     name: "AddPet",
     component: AddEditPet,
     props: { isEditing: false },
   },
   {
-    path: "/account/:userId",
+    path: "/:username/accounts",
     name: "AccountDetail",
     component: AccountDetail,
   },

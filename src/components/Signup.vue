@@ -62,11 +62,9 @@ const errors = reactive({
 });
 
 onMounted(async () => {
-  // ตรวจสอบว่ามี userId ส่งมาจาก route หรือไม่
   if (route.query.userId) {
     userId.value = route.query.userId;
     isEditMode.value = true;
-    // เรียกข้อมูลผู้ใช้มาแสดง
     await fetchUserData();
   }
 });
@@ -74,9 +72,6 @@ onMounted(async () => {
 const fetchUserData = async () => {
   try {
     const userData = await getDataById("users", userId.value);
-
-    // กรอกข้อมูลในฟอร์ม
-    // ข้อมูลส่วนตัว
     firstname.value = userData.information.firstname || "";
     lastname.value = userData.information.lastname || "";
     nickname.value = userData.information.nickname || "";
@@ -84,19 +79,16 @@ const fetchUserData = async () => {
     career.value = userData.information.career || "";
     gender.value = userData.information.gender || "";
 
-    // ข้อมูลที่อยู่
     street.value = userData.information.address.street || "";
     city.value = userData.information.address.city || "";
     state.value = userData.information.address.state || "";
     country.value = userData.information.address.country || "";
     postCode.value = userData.information.address.postCode || "";
 
-    // ข้อมูลบัญชี
     username.value = userData.username || "";
     telephone.value = userData.information.telephone || "";
     email.value = userData.information.email || "";
 
-    // ไม่ต้องใส่ password เพราะเราไม่ควรแสดงข้อมูลรหัสผ่านเดิม
     password.value = "";
     confirmPassword.value = "";
   } catch (error) {
@@ -104,7 +96,6 @@ const fetchUserData = async () => {
   }
 };
 
-// Check if form fields are valid
 const isFormValid = computed(() => {
   // Form 1 validation
   if (step.value === 1) {
@@ -131,10 +122,8 @@ const isFormValid = computed(() => {
 
   // Form 3 validation
   if (step.value === 3) {
-    // ในโหมดแก้ไข ไม่จำเป็นต้องกรอกรหัสผ่านถ้าไม่ต้องการเปลี่ยน
     if (isEditMode.value) {
       if (password.value.trim() !== "" || confirmPassword.value.trim() !== "") {
-        // ถ้ามีการกรอกรหัสผ่าน ต้องตรวจสอบว่ารหัสผ่านตรงกัน
         return (
           username.value.trim() !== "" &&
           telephone.value.trim() !== "" &&
@@ -142,7 +131,6 @@ const isFormValid = computed(() => {
           password.value === confirmPassword.value
         );
       } else {
-        // ถ้าไม่กรอกรหัสผ่าน ไม่ต้องตรวจสอบ
         return (
           username.value.trim() !== "" &&
           telephone.value.trim() !== "" &&
@@ -150,7 +138,6 @@ const isFormValid = computed(() => {
         );
       }
     } else {
-      // ในโหมดสร้างใหม่ ต้องกรอกรหัสผ่าน
       return (
         username.value.trim() !== "" &&
         password.value.trim() !== "" &&
@@ -235,7 +222,6 @@ const validateForm = () => {
     valid = false;
   }
 
-  // ตรวจสอบ password เฉพาะเมื่อไม่ได้อยู่ในโหมดแก้ไข หรือเมื่อมีการกรอกรหัสผ่านใหม่
   if (!isEditMode.value || password.value.trim() !== "") {
     if (password.value.trim() === "" && !isEditMode.value) {
       errors.password = "Password is required";
@@ -381,7 +367,6 @@ const saveUser = async () => {
   }
 };
 
-// เพิ่มฟังก์ชันสำหรับอัปเดตข้อมูลผู้ใช้
 const updateUser = async () => {
   if (!validateForm()) {
     if (
@@ -409,7 +394,6 @@ const updateUser = async () => {
     }
   }
   try {
-    // สร้างข้อมูลสำหรับอัปเดต
     const userData = {
       username: username.value,
       information: {
@@ -431,15 +415,11 @@ const updateUser = async () => {
       },
     };
 
-    // ถ้ามีการกรอกรหัสผ่านใหม่ ให้อัปเดตรหัสผ่านด้วย
     if (password.value.trim() !== "") {
       userData.password = hashPassword(password.value);
     }
-
-    // เรียกใช้ API อัปเดตข้อมูล
     const result = await updateAllData("users", userId.value, userData);
     console.log("User updated:", result);
-    // กลับไปที่หน้าแสดงรายละเอียดผู้ใช้
     router.push(`/account/${userId.value}`);
   } catch (error) {
     console.error("Error updating user:", error);

@@ -1,13 +1,20 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import Header from "./Header.vue";
-import { deleteData, getDataById, updateDataById } from "../libs/api";
-import { useRoute } from "vue-router";
+import { deleteData, getDataById, updateSomeData } from "../libs/api";
+import { useRoute, useRouter } from "vue-router";
 
 const {
-  params: { userId, petId },
+  params: { username, petId },
 } = useRoute();
+const props = defineProps({
+  pets: Array,
+  user: Object,
+});
+
+const router = useRouter();
 const pet = ref({});
+
 const fetchPets = async () => {
   try {
     pet.value = await getDataById("pets", petId);
@@ -19,16 +26,22 @@ const fetchPets = async () => {
 const deletePet = async () => {
   if (confirm("Are you sure you want to delete this pet?")) {
     try {
-      await deleteData("pets", petId);
-      const userData = await getDataById("users", userId);
-      const { pets, ...rest } = userData;
-      const updatedPets = { ...pets };
-      delete updatedPets.owned;
-      await updateDataById("users", userId, {
-        ...rest,
-        pets: updatedPets,
+      const petDelete = await deleteData("pets", petId);
+      const user = props.user;
+      const newOwned = user.pets.owned;
+      const index = newOwned.findIndex((idePet) => idePet === petDelete.id);
+      newOwned.splice(index, 1);
+      updateSomeData("users", props.user.id, {
+        pets: {
+          ...user.pets,
+          owned: newOwned,
+        },
       });
       alert("Pet deleted successfully!");
+      router.push({
+        name: "PetOwned",
+        params: { username: props.user.username },
+      });
     } catch (error) {
       console.error("Error deleting pet:", error);
     }
@@ -42,7 +55,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <Header :user-id="userId" />
+    <Header :username="user.username" />
     <div class="min-h-screen bg-pink-100 flex flex-col items-center py-10">
       <div
         ref="container"
@@ -57,9 +70,7 @@ onMounted(() => {
           class="w-500 h-fit object-cover rounded-lg border"
         />
         <div class="w-full max-w-3xl mt-6 space-y-6">
-          <div
-            class="mt-8 space-y-6 bg-gray-50 p-6 rounded-lg shadow-sm"
-          >
+          <div class="mt-8 space-y-6 bg-gray-50 p-6 rounded-lg shadow-sm">
             <h3 class="text-3xl font-semibold text-pink-600 mb-4"></h3>
             <div class="grid grid-cols-2 gap-6">
               <div class="font-semibold text-pink-600">Name:</div>
@@ -138,11 +149,14 @@ onMounted(() => {
             </div>
           </div>
         </div>
-        <div class="flex justify-between items-center pt-7">
+        <div
+          v-if="pet.status?.ownedBy === user.id"
+          class="flex justify-between items-center pt-7"
+        >
           <RouterLink
             :to="{
               name: 'EditPet',
-              params: { userId: userId, petId: pet.id },
+              params: { username: username, petId: pet.id },
             }"
           >
             <button

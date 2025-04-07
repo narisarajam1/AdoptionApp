@@ -6,10 +6,10 @@ import { useRoute, useRouter } from "vue-router";
 
 const user = ref({});
 const router = useRouter();
-
 const {
   params: { userId },
 } = useRoute();
+
 const fetchUsers = async () => {
   try {
     user.value = await getDataById("users", userId);
@@ -21,10 +21,17 @@ onMounted(async () => {
   fetchUsers();
 });
 
+
 const deleteAccount = async () => {
   if (confirm("Do you confirm to delete Account?")) {
     try {
-      await deleteData("users", userId);
+      const ownedPet = props.user.pets.owned;
+      const allPet = props.pets;
+      for (let i = 0; i < ownedPet.length; i++) {
+        const pet = allPet.find((pet) => pet.id === ownedPet[i]);
+        deleteData("pets", pet.id);
+      }
+      deleteData("users", props.user.id);
       alert("Account deleted successfully!");
       router.push("/login");
     } catch (error) {
@@ -37,7 +44,7 @@ const deleteAccount = async () => {
 const editUser = () => {
   router.push({
     path: "/signup",
-    query: { userId: user.id }, // หรือตัวแปรที่เก็บ ID ของผู้ใช้
+    query: { userId: user.id },
   });
 };
 </script>

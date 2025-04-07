@@ -85,18 +85,3 @@ export {
   getAllData,
   createData,
 };
-
-const BASE_URL = "http://localhost:5000"; 
-export async function updateDataById(type, id, data) {
-  const response = await fetch(`${BASE_URL}/${type}/${id}`, {
-    method: "PATCH", 
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-  if (!response.ok) {
-    throw new Error("Failed to update data");
-  }
-  return await response.json();
-}
