@@ -1,6 +1,62 @@
 {
   "users": [
     {
+      "id": "1",
+      "username": "john_doe",
+      "password": "123456",
+      "information": {
+        "firstname": "John",
+        "lastname": "Doe",
+        "nickname": "Johnny",
+        "age": 34,
+        "career": "Software Engineer",
+        "gender": "Male",
+        "birthday": "1990-05-15",
+        "phone": "+1-555-1234",
+        "email": "johndoe@gmail.com",
+        "address": {
+          "street": "123 Main St",
+          "city": "Los Angeles",
+          "state": "California",
+          "zipcode": 90001,
+          "country": "USA"
+        }
+      },
+      "pets": {
+        "favorite": ["2", "1"],
+        "adoption": [],
+        "owned": ["6"]
+      }
+    },
+    {
+      "id": "2",
+      "username": "jane_smith",
+      "password": "123456",
+      "information": {
+        "firstname": "Jane",
+        "lastname": "Smith",
+        "nickname": "Janie",
+        "age": 39,
+        "career": "Graphic Designer",
+        "gender": "Female",
+        "birthday": "1985-08-22",
+        "phone": "+1-555-5678",
+        "email": "janesmith@gmail.com",
+        "address": {
+          "street": "456 Oak St",
+          "city": "New York",
+          "state": "New York",
+          "zipcode": 10001,
+          "country": "USA"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": ["4", "5"]
+      }
+    },
+    {
       "id": "3",
       "username": "michael_j",
       "password": "123456",
@@ -52,9 +108,7 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": [
-          "3"
-        ],
+        "adoption": ["3"],
         "owned": []
       }
     },
@@ -81,13 +135,9 @@
         }
       },
       "pets": {
-        "favorite": [
-          "1"
-        ],
+        "favorite": ["1"],
         "adoption": [],
-        "owned": [
-          "3"
-        ]
+        "owned": ["3"]
       }
     },
     {
@@ -117,9 +167,75 @@
         "adoption": [],
         "owned": []
       }
+    },
+    {
+      "username": "BPAVEEPAT",
+      "information": {
+        "firstname": "Paveepat",
+        "lastname": "Thaitiemsing",
+        "nickname": "Baimon",
+        "dob": "2005-04-21",
+        "career": "Student",
+        "gender": "Female",
+        "telephone": "0967394422",
+        "email": "paveepat.33@gmail.com",
+        "address": {
+          "street": "Bond",
+          "city": "Muangthong Thani",
+          "state": "Bangkok",
+          "country": "Thailand",
+          "postCode": "11120"
+        }
+      },
+      "password": "3m7o3n8b5e1r1r5y123",
+      "id": "f4cb"
     }
   ],
   "pets": [
+    {
+      "id": "1",
+      "name": "Bella",
+      "species": "dog",
+      "breed": "Golden Retriever",
+      "age": "3 years",
+      "gender": "female",
+      "behavior": "friendly, playful",
+      "training": "basic commands, house-trained",
+      "status": {
+        "isAdopted": true,
+        "ownedBy": "3",
+        "favoriteBy": []
+      },
+      "history": {
+        "health": "good",
+        "neutering": "yes",
+        "vaccination": "up to date",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Whiskers",
+      "species": "cat",
+      "breed": "Siamese",
+      "age": "2 years",
+      "gender": "male",
+      "behavior": "curious, independent",
+      "training": "litter-trained",
+      "status": {
+        "isAdopted": true,
+        "ownedBy": "4",
+        "favoriteBy": []
+      },
+      "history": {
+        "health": "good",
+        "neutering": "yes",
+        "vaccination": "up to date",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
     {
       "id": "3",
       "name": "Rocky",
@@ -131,7 +247,8 @@
       "training": "basic commands",
       "status": {
         "isAdopted": true,
-        "ownedBy": "5"
+        "ownedBy": "5",
+        "favoriteBy": []
       },
       "history": {
         "health": "minor skin allergy",
@@ -139,6 +256,72 @@
         "vaccination": "up to date",
         "surgical": "none",
         "specialCare": "skin treatment"
+      }
+    },
+    {
+      "id": "4",
+      "name": "Coco",
+      "species": "bird",
+      "breed": "Parrot",
+      "age": "1 years",
+      "gender": "female",
+      "behavior": "talkative, energetic",
+      "training": "basic tricks",
+      "status": {
+        "isAdopted": true,
+        "ownedBy": "2",
+        "favoriteBy": []
+      },
+      "history": {
+        "health": "excellent",
+        "neutering": "not applicable",
+        "vaccination": "not required",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": "5",
+      "name": "Nibbles",
+      "species": "rabbit",
+      "breed": "Netherland Dwarf",
+      "age": "6 months",
+      "gender": "male",
+      "behavior": "shy, gentle",
+      "training": "litter-trained",
+      "status": {
+        "isAdopted": true,
+        "ownedBy": "2",
+        "favoriteBy": []
+      },
+      "history": {
+        "health": "good",
+        "neutering": "no",
+        "vaccination": "not required",
+        "surgical": "none",
+        "specialCare": "none"
+      }
+    },
+    {
+      "id": "6",
+      "name": "Snuffy",
+      "species": "snake",
+      "breed": "Corn Snake",
+      "age": "2 years",
+      "gender": "female",
+      "behavior": "calm, non-aggressive",
+      "training": "handled regularly",
+      "status": {
+        "isAdopted": false,
+        "ownedBy": "1",
+        "favoriteBy": []
+      },
+      "history": {
+        "health": "bad",
+        "neutering": "not applicable",
+        "vaccination": "not required",
+        "surgical": "none",
+        "specialCare": "temperature-controlled habitat"
       }
     }
   ]

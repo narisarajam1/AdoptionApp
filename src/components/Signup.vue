@@ -1,11 +1,14 @@
 <script setup>
-import { ref, reactive, computed } from "vue";
-import { useRouter } from "vue-router";
-import { createData } from "@/libs/api";
-import { hashPassword } from "@/libs/app.js";
+import { ref, reactive, computed, onMounted } from "vue";
+import { useRouter, useRoute } from "vue-router";
+import { createData, getDataById, updateAllData } from "@/libs/api";
+import { hashPassword, unhashPassword } from "@/libs/app.js";
 
 const router = useRouter();
+const route = useRoute();
 const step = ref(1);
+const isEditMode = ref(false);
+const userId = ref(null);
 
 //form1
 const firstname = ref("");
@@ -58,7 +61,46 @@ const errors = reactive({
   email: "",
 });
 
-// Check if form fields are valid
+onMounted(async () => {
+  if (route.query.userId) {
+    userId.value = route.query.userId;
+    isEditMode.value = true;
+    await fetchUserData();
+  }
+});
+
+const fetchUserData = async () => {
+  try {
+    const userData = await getDataById("users", userId.value);
+    firstname.value = userData.information.firstname || "";
+    lastname.value = userData.information.lastname || "";
+    nickname.value = userData.information.nickname || "";
+    dob.value = userData.information.dob || "";
+    career.value = userData.information.career || "";
+    gender.value = userData.information.gender || "";
+
+    street.value = userData.information.address.street || "";
+    city.value = userData.information.address.city || "";
+    state.value = userData.information.address.state || "";
+    country.value = userData.information.address.country || "";
+    postCode.value = userData.information.address.postCode || "";
+
+    username.value = userData.username || "";
+    telephone.value = userData.information.telephone || "";
+    email.value = userData.information.email || "";
+
+    if (userData.password) {
+      password.value = unhashPassword(userData.password);
+      confirmPassword.value = unhashPassword(userData.password);
+    } else {
+      password.value = "";
+      confirmPassword.value = "";
+    }
+  } catch (error) {
+    console.error("Error fetching user data:", error);
+  }
+};
+
 const isFormValid = computed(() => {
   // Form 1 validation
   if (step.value === 1) {
@@ -85,14 +127,31 @@ const isFormValid = computed(() => {
 
   // Form 3 validation
   if (step.value === 3) {
-    return (
-      username.value.trim() !== "" &&
-      password.value.trim() !== "" &&
-      confirmPassword.value.trim() !== "" &&
-      telephone.value.trim() !== "" &&
-      email.value.trim() !== "" &&
-      password.value === confirmPassword.value
-    );
+    if (isEditMode.value) {
+      if (password.value.trim() !== "" || confirmPassword.value.trim() !== "") {
+        return (
+          username.value.trim() !== "" &&
+          telephone.value.trim() !== "" &&
+          email.value.trim() !== "" &&
+          password.value === confirmPassword.value
+        );
+      } else {
+        return (
+          username.value.trim() !== "" &&
+          telephone.value.trim() !== "" &&
+          email.value.trim() !== ""
+        );
+      }
+    } else {
+      return (
+        username.value.trim() !== "" &&
+        password.value.trim() !== "" &&
+        confirmPassword.value.trim() !== "" &&
+        telephone.value.trim() !== "" &&
+        email.value.trim() !== "" &&
+        password.value === confirmPassword.value
+      );
+    }
   }
 
   return false;
@@ -168,20 +227,25 @@ const validateForm = () => {
     valid = false;
   }
 
-  if (password.value.trim() === "") {
-    errors.password = "Password is required";
-    valid = false;
-  } else if (password.value.length < 8) {
-    errors.password = "Password must be at least 8 characters long";
-    valid = false;
-  }
+  if (!isEditMode.value || password.value.trim() !== "") {
+    if (password.value.trim() === "" && !isEditMode.value) {
+      errors.password = "Password is required";
+      valid = false;
+    } else if (password.value.trim() !== "" && password.value.length < 8) {
+      errors.password = "Password must be at least 8 characters long";
+      valid = false;
+    }
 
-  if (confirmPassword.value.trim() === "") {
-    errors.confirmPassword = "Please confirm your password";
-    valid = false;
-  } else if (password.value !== confirmPassword.value) {
-    errors.confirmPassword = "Passwords do not match";
-    valid = false;
+    if (confirmPassword.value.trim() === "" && !isEditMode.value) {
+      errors.confirmPassword = "Please confirm your password";
+      valid = false;
+    } else if (
+      password.value !== confirmPassword.value &&
+      (password.value.trim() !== "" || confirmPassword.value.trim() !== "")
+    ) {
+      errors.confirmPassword = "Passwords do not match";
+      valid = false;
+    }
   }
 
   if (telephone.value.trim() === "") {
@@ -307,6 +371,65 @@ const saveUser = async () => {
     console.error("Error creating user:", error);
   }
 };
+
+const updateUser = async () => {
+  if (!validateForm()) {
+    if (
+      errors.firstname ||
+      errors.lastname ||
+      errors.nickname ||
+      errors.dob ||
+      errors.career ||
+      errors.gender
+    ) {
+      step.value = 1;
+      return;
+    } else if (
+      errors.street ||
+      errors.city ||
+      errors.state ||
+      errors.country ||
+      errors.postCode
+    ) {
+      step.value = 2;
+      return;
+    } else {
+      step.value = 3;
+      return;
+    }
+  }
+  try {
+    const userData = {
+      username: username.value,
+      information: {
+        firstname: firstname.value,
+        lastname: lastname.value,
+        nickname: nickname.value,
+        dob: dob.value,
+        career: career.value,
+        gender: gender.value,
+        telephone: telephone.value,
+        email: email.value,
+        address: {
+          street: street.value,
+          city: city.value,
+          state: state.value,
+          country: country.value,
+          postCode: postCode.value,
+        },
+      },
+    };
+
+    if (password.value.trim() !== "") {
+      userData.password = hashPassword(password.value);
+    }
+    const result = await updateAllData("users", userId.value, userData);
+    console.log("User updated:", result);
+    router.push(`/${username.value}/accounts`);
+  } catch (error) {
+    console.error("Error updating user:", error);
+  }
+};
 </script>
 
 <template>
@@ -317,7 +440,7 @@ const saveUser = async () => {
       class="flex w-full h-full overflow-hidden rounded-lg bg-white shadow-lg relative"
     >
       <button
-        @click="$router.push('/Login')"
+        @click="$router.push({ name: 'Login' })"
         class="fixed top-4 right-4 z-50 bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-300 transition-colors hover:scale-110"
       >
         ✕ Close
@@ -332,7 +455,7 @@ const saveUser = async () => {
         <div class="text-center mb-4 md:mb-6">
           <h1 class="text-2xl md:text-3xl lg:text-4xl">Welcome to MEPET!</h1>
           <h3 class="text-lg md:text-xl lg:text-2xl pt-2 md:pt-3 text-pink-600">
-            create your account
+            {{ isEditMode ? "update your account" : "create your account" }}
           </h3>
         </div>
 
@@ -439,7 +562,6 @@ const saveUser = async () => {
                 data-date=""
                 data-date-format="DD/MMMM/YYYY"
                 class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-pink-200"
-                placeholder="วว/ดด/ปปปป"
               />
               <span v-if="errors.dob" class="text-red-500 text-xs mt-1">{{
                 errors.dob
@@ -779,10 +901,18 @@ const saveUser = async () => {
               Back
             </button>
             <button
+              v-if="!isEditMode"
               @click.prevent="saveUser"
               class="bg-[#ec81ac] text-white px-3 py-1 rounded text-sm duration-200 ease-in hover:cursor-pointer hover:bg-pink-500 hover:text-black"
             >
               Save
+            </button>
+            <button
+              v-else
+              @click.prevent="updateUser"
+              class="bg-[#ec81ac] text-white px-3 py-1 rounded text-sm duration-200 ease-in hover:cursor-pointer hover:bg-pink-500 hover:text-black"
+            >
+              Update
             </button>
           </div>
         </form>

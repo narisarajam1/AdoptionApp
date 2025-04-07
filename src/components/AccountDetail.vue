@@ -14,7 +14,7 @@ const {
 </script>
 
 <template>
-  <Header :username="username" />
+  <Header />
   <div
     class="account-detail w-full mx-auto bg-pink-100 shadow-lg rounded-lg p-8 flex flex-col items-center"
   >
@@ -47,11 +47,6 @@ const {
             {{ user.information?.nickname }}
           </div>
 
-          <div class="font-semibold text-pink-600">Age:</div>
-          <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.age }}
-          </div>
-
           <div class="font-semibold text-pink-600">Career:</div>
           <div class="text-gray-900 text-lg font-medium">
             {{ user.information?.career }}
@@ -64,12 +59,12 @@ const {
 
           <div class="font-semibold text-pink-600">Birthday:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.birthday }}
+            {{ user.information?.dob }}
           </div>
 
           <div class="font-semibold text-pink-600">Phone:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.phone }}
+            {{ user.information?.telephone }}
           </div>
 
           <div class="font-semibold text-pink-600">Email:</div>
@@ -97,14 +92,14 @@ const {
             {{ user.information?.address?.state }}
           </div>
 
-          <div class="font-semibold text-pink-500">Zipcode:</div>
-          <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.address?.zipcode }}
-          </div>
-
           <div class="font-semibold text-pink-500">Country:</div>
           <div class="text-gray-900 text-lg font-medium">
             {{ user.information?.address?.country }}
+          </div>
+
+          <div class="font-semibold text-pink-500">Post code:</div>
+          <div class="text-gray-900 text-lg font-medium">
+            {{ user.information?.address?.postCode }}
           </div>
         </div>
       </div>
@@ -113,9 +108,7 @@ const {
         class="mt-10 flex justify-center space-x-4 border-t border-pink-200 pt-6"
       >
         <button
-          @click="
-            $router.push({ name: 'EditUser', params: { username: username } })
-          "
+          @click="editUser"
           class="bg-pink-400 hover:bg-pink-600 text-white font-semibold py-2 px-6 rounded-lg shadow"
         >
           Edit
