@@ -1,46 +1,16 @@
 <script setup>
 import Header from "./Header.vue";
-import { ref, onMounted, watch } from "vue";
-import { deleteData, getDataById } from "@/libs/api";
-import { useRoute, useRouter } from "vue-router";
+import { useRoute } from "vue-router";
 
 const props = defineProps({
   pets: Array,
   user: Object,
+  
 });
-
-const user = ref({});
-const router = useRouter();
+const emits = defineEmits(["deleteAccount"]);
 const {
   params: { username },
 } = useRoute();
-
-const deleteAccount = async () => {
-  if (confirm("Do you confirm to delete Account?")) {
-    try {
-      const ownedPet = props.user.pets.owned;
-      const allPet = props.pets;
-      for (let i = 0; i < ownedPet.length; i++) {
-        const pet = allPet.find((pet) => pet.id === ownedPet[i]);
-        deleteData("pets", pet.id);
-      }
-      deleteData("users", props.user.id);
-      alert("Account deleted successfully!");
-      router.push({ name: "Login" });
-    } catch (error) {
-      console.error("Error deleting Account:", error);
-      alert("Error deleting Account Please try again");
-    }
-  }
-};
-
-watch(
-  props.user,
-  (newData) => {
-    user.value = newData;
-  },
-  { immediate: true }
-);
 </script>
 
 <template>
@@ -151,7 +121,7 @@ watch(
           Edit
         </button>
         <button
-          @click="deleteAccount"
+          @click="$emit('deleteAccount', user.id)"
           class="bg-red-400 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg shadow"
         >
           Delete

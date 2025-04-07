@@ -1,8 +1,8 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { useRoute } from "vue-router";
 import Header from "./Header.vue";
-import { updateSomeData, createData, getDataById } from "../libs/api";
+import { getDataById } from "../libs/api";
 
 const props = defineProps({
   isEditing: Boolean,
@@ -13,8 +13,8 @@ const props = defineProps({
 const {
   params: { petId, username },
 } = useRoute();
-const router = useRouter();
 
+const emits = defineEmits(["addEditPet"]);
 const ageInput = ref();
 const ageUnit = ref();
 const speciesList = ["dog", "cat", "snake", "bird", "rabbit", "rat"];
@@ -73,36 +73,6 @@ const isEditingPet = async () => {
   }
 };
 
-const addEditPet = async () => {
-  try {
-    const user = props.user;
-    pet.value.age = `${ageInput.value} ${ageUnit.value}`;
-    if (props.isEditing) {
-      updateSomeData("pets", petId, pet.value);
-      alert("Pet has been updated successfully!");
-      router.push({
-        name: "PetDetail",
-        params: { username: username, petId: petId },
-      });
-    } else {
-      const newArray = user.pets.owned;
-      pet.value.status = { isAdopted: false, ownedBy: user.id };
-      const newPet = await createData("pets", pet.value);
-      newArray.push(newPet.id);
-      updateSomeData("users", user.id, {
-        pets: { ...user.pets, owned: newArray },
-      });
-      alert("Pet has been added successfully!");
-      router.push({
-        name: "PetOwned",
-        params: { username: username },
-      });
-    }
-  } catch (error) {
-    console.error("Error saving pet:", error);
-  }
-};
-
 onMounted(() => isEditingPet());
 </script>
 
@@ -117,7 +87,12 @@ onMounted(() => isEditingPet());
         <h2 class="text-xl font-bold text-center mb-4">
           {{ isEditing ? "Edit Pet Information" : "Add Pet Information" }}
         </h2>
-        <form @submit.prevent="addEditPet" class="space-y-4">
+        <form
+          @submit.prevent="
+            $emit('addEditPet', isEditing, petId, pet, ageInput, ageUnit)
+          "
+          class="space-y-4"
+        >
           <div>
             <label class="block font-medium">Pet Name:</label>
             <input

@@ -9,7 +9,7 @@ const {
 
 const props = defineProps({
   pets: Array,
-  user: Object
+  user: Object,
 });
 
 const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
@@ -42,6 +42,11 @@ const filterSpecies = () => {
       (pet) => pet.species === selectSpecies.value
     );
   }
+};
+
+const emit = defineEmits(["adoptPet"]);
+const handleAdoptPet = (petId) => {
+  emit("adoptPet", petId);
 };
 </script>
 
@@ -98,7 +103,7 @@ const filterSpecies = () => {
             <p>{{ specie }}</p>
           </div>
         </div>
-        <PetList :pets="currentPets" :user="user" />
+        <PetList :pets="currentPets" :user="user" @adopt-pet="handleAdoptPet" />
       </div>
     </main>
   </div>

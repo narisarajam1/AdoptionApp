@@ -1,6 +1,5 @@
 <script setup>
 import { RouterLink } from "vue-router";
-import { onMounted, ref } from "vue";
 import { updateSomeData } from "@/libs/api";
 
 const props = defineProps({
@@ -8,23 +7,23 @@ const props = defineProps({
   user: Object,
 });
 
-const currentPet = ref(props.pets);
+const emits = defineEmits(["adoptPet"]);
 
 const toggleFavorite = async (petId) => {
   try {
-    const pet = props.pets.find((pet) => pet.id === petId);
-    pet.status.isFavorite = !pet.status.isFavorite;
+    const petFavorited = props.pets.find((pet) => pet.id === petId);
     const user = props.user;
     let newFavorite = [];
-    if (user.pets.favorite.includes(petId)) {
+    let index = 0;
+    if (user.pets.favorite.includes(petFavorited.id)) {
       // remove from favorite pet of user
       newFavorite = user.pets.favorite;
-      const index = newFavorite.findIndex((idPet) => idPet === pet.id);
+      index = newFavorite.findIndex((idPet) => idPet === pet.id);
       newFavorite.splice(index, 1);
     } else {
       // add to favorite pet of user
       newFavorite = user.pets.favorite;
-      newFavorite.push(petId);
+      newFavorite.push(petFavorited.id);
     }
     updateSomeData("users", user.id, {
       pets: {
@@ -36,42 +35,6 @@ const toggleFavorite = async (petId) => {
     console.log(error);
   }
 };
-
-const checkFavorite = async () => {
-  try {
-    const user = props.user;
-    props.pets.forEach((pet) => {
-      pet.status.isFavorite = user?.pets?.favorite.includes(pet.id);
-    });
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-const adoptPet = async (petId) => {
-  try {
-    const user = props.user;
-    const newAdoption = user.pets.adoption;
-    const petToUpdate = props.pets.find((pet) => pet.id === petId);
-    petToUpdate.status.isAdopted = true;
-    newAdoption.push(petId);
-    updateSomeData("pets", petId, {
-      status: {
-        isAdopted: true,
-        ownedBy: petToUpdate.status.ownedBy,
-      },
-    });
-    updateSomeData("users", user.id, {
-      pets: {
-        ...user.pets,
-        adoption: newAdoption,
-      },
-    });
-  } catch (error) {
-    console.error("Failed to adopt pet:", error);
-  }
-};
-onMounted(async () => checkFavorite());
 </script>
 
 <template>
@@ -113,19 +76,21 @@ onMounted(async () => checkFavorite());
           <span class="hover:text-white hover:font-black">More Detail</span>
         </RouterLink>
         <button
-          v-if="pet.status.ownedBy !== user?.id"
+          v-if="pet.status.ownedBy !== user?.id && !pet.status.isAdopted"
           @click="toggleFavorite(pet.id)"
           class="self-center w-full py-2 hover:cursor-pointer transition duration-150"
           :class="pet.status.isFavorite ? 'bg-red-300' : 'bg-green-300'"
           type="button"
         >
           <span class="hover:text-white hover:font-black">{{
-            pet.status.isFavorite ? "Remove Favorite" : "Add Favorite"
+            pet.status.favoriteBy.includes(user.id)
+              ? "Remove Favorite"
+              : "Add Favorite"
           }}</span>
         </button>
       </div>
       <button
-        @click="adoptPet(pet.id)"
+        @click="$emit('adoptPet', pet.id)"
         v-if="pet.status.ownedBy !== user?.id && !pet.status.isAdopted"
         class="self-center w-full py-2 rounded-b-3xl bg-[#93c5fd] hover:cursor-pointer transition duration-150"
       >

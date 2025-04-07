@@ -1,37 +1,24 @@
 <script setup>
 import Header from "./Header.vue";
-import { ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import PetList from "./PetList.vue";
 const {
   params: { username },
 } = useRoute();
 
+const emit = defineEmits(["adoptPet"]);
+
 const props = defineProps({
   pets: Array,
   user: Object,
+  petOwned: Array,
+  petAdoption: Array,
+  petFavorite: Array,
 });
 
-const petOwned = ref([]);
-const petAdoption = ref([]);
-const petFavorite = ref([]);
-
-const getPetOfUser = () => {
-  console.log("PetOwned.vue", props.pets);
-  console.log("PetOwned.vue", props.user);
-  petOwned.value = props.pets.filter((pet) =>
-    props.user.pets?.owned.includes(pet.id)
-  );
-  petAdoption.value = props.pets.filter((pet) =>
-    props.user.pets?.adoption.includes(pet.id)
-  );
-  petFavorite.value = props.pets.filter((pet) =>
-    props.user.pets?.favorite.includes(pet.id)
-  );
-  console.log(petOwned.value);
+const handleAdoptPet = (petId) => {
+  emit("adoptPet", petId);
 };
-getPetOfUser();
-
 </script>
 
 <template>
@@ -48,13 +35,13 @@ getPetOfUser();
         <h1 class="w-fit mb-6 mx-auto text-4xl font-bold text-gray-700">
           Adoption Pets
         </h1>
-        <PetList :pets="petAdoption" :user="user" />
+        <PetList :pets="petAdoption" :user="user" @adopt-pet="handleAdoptPet" />
       </div>
       <div class="w-full">
         <h1 class="w-fit mb-6 mx-auto text-4xl font-bold text-gray-700">
           Favorite Pets
         </h1>
-        <PetList :pets="petFavorite" :user="user" />
+        <PetList :pets="petFavorite" :user="user" @adopt-pet="handleAdoptPet" />
       </div>
       <RouterLink
         :to="{ name: 'AddPet', params: { username: username } }"

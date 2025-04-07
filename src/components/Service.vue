@@ -1,6 +1,12 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import { getAllData } from "@/libs/api";
+import {
+  getAllData,
+  getDataById,
+  deleteData,
+  updateSomeData,
+  createData,
+} from "@/libs/api";
 import { useRouter } from "vue-router";
 import { hashPassword } from "@/libs/app";
 
@@ -8,15 +14,11 @@ const router = useRouter();
 const pets = ref([]);
 const users = ref([]);
 const currentUser = ref({});
+const petOwned = ref([]);
+const petAdoption = ref([]);
+const petFavorite = ref([]);
 
-const getAllPet = async () => {
-  try {
-    pets.value = await getAllData("pets");
-  } catch (error) {
-    console.log(error);
-  }
-};
-
+// User
 const getAllUser = async () => {
   try {
     users.value = await getAllData("users");
@@ -33,6 +35,7 @@ const validateUser = (userLogin) => {
         user.password === hashPassword(userLogin.password)
     );
     if (currentUser.value !== undefined) {
+      getAllPetOfUser();
       router.push({
         name: "Home",
         params: { username: currentUser.value.username },
@@ -45,25 +48,179 @@ const validateUser = (userLogin) => {
   }
 };
 
+const deleteAccount = async (userId) => {
+  if (confirm("Do you confirm to delete Account?")) {
+    try {
+      const ownedPet = currentUser.value.pets.owned;
+      const allPet = pets.value;
+      for (let i = 0; i < ownedPet.length; i++) {
+        const petDeleted = allPet.find((pet) => pet.id === ownedPet[i]);
+        if (!petDeleted.status.isAdopted) {
+          deleteData("pets", petDeleted.id);
+          const favoriteBy = petDeleted.status.favoriteBy;
+          favoriteBy.forEach((idUser) => {
+            const userUpdated = users.value.find((user) => user.id === idUser);
+            const newFavorite = userUpdated.pets.favorite;
+            const index = newFavorite.findIndex(
+              (petId) => petId === petDeleted.id
+            );
+            newFavorite.splice(index, 1);
+            updateSomeData("users", idUser, {
+              pets: { ...userUpdated.pets, favorite: newFavorite },
+            });
+          });
+        }
+      }
+      deleteData("users", userId);
+      alert("Account deleted successfully!");
+      router.push({ name: "Login" });
+    } catch (error) {
+      console.error("Error deleting Account:", error);
+      alert("Error deleting Account Please try again");
+    }
+  }
+};
+
+// Pet
+const getPet = async (petId) => {
+  try {
+    const pet = getDataById("pets", petId);
+    return pet;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const getAllPet = async () => {
+  try {
+    pets.value = await getAllData("pets");
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const getAllPetOfUser = () => {
+  petOwned.value = pets.value.filter((pet) =>
+    currentUser.value.pets.owned.includes(pet.id)
+  );
+  petAdoption.value = pets.value.filter((pet) =>
+    currentUser.value.pets.adoption.includes(pet.id)
+  );
+  petFavorite.value = pets.value.filter((pet) =>
+    currentUser.value.pets.favorite.includes(pet.id)
+  );
+};
+
+const deletePet = async (petId) => {
+  if (confirm("Are you sure you want to delete this pet?")) {
+    try {
+      const petDelete = await deleteData("pets", petId);
+      const newOwned = currentUser.value.pets.owned;
+      const index = newOwned.findIndex((idePet) => idePet === petDelete.id);
+      newOwned.splice(index, 1);
+      updateSomeData("users", currentUser.value.id, {
+        pets: {
+          ...currentUser.value.pets,
+          owned: newOwned,
+        },
+      });
+      alert("Pet deleted successfully!");
+      router.push({
+        name: "PetOwned",
+        params: { username: currentUser.value.username },
+      });
+      getAllPetOfUser();
+      getAllPet();
+    } catch (error) {
+      console.error("Error deleting pet:", error);
+    }
+  }
+};
+
+const addEditPet = async (isEditing, petId, pet, ageInput, ageUnit) => {
+  try {
+    pet.age = `${ageInput} ${ageUnit}`;
+    if (isEditing) {
+      updateSomeData("pets", petId, pet);
+      alert("Pet has been updated successfully!");
+      router.push({
+        name: "PetDetail",
+        params: { username: username, petId: petId },
+      });
+    } else {
+      const newOwned = currentUser.value.pets.owned;
+      pet.status = {
+        isAdopted: false,
+        ownedBy: currentUser.value.id,
+        favoriteBy: [],
+      };
+      const newPet = await createData("pets", pet);
+      newOwned.push(newPet.id);
+      updateSomeData("users", currentUser.value.id, {
+        pets: { ...currentUser.value.pets, owned: newOwned },
+      });
+      alert("Pet has been added successfully!");
+      router.push({
+        name: "PetOwned",
+        params: { username: currentUser.value.username },
+      });
+    }
+    getAllPet();
+    getAllPetOfUser();
+  } catch (error) {
+    console.error("Error saving pet:", error);
+  }
+};
+
+const adoptPet = async (petId) => {
+  try {
+    const newAdoption = currentUser.value.pets.adoption;
+    const petToUpdate = pets.value.find((pet) => pet.id === petId);
+    petToUpdate.status.isAdopted = true;
+    newAdoption.push(petId);
+    updateSomeData("pets", petId, {
+      status: {
+        isAdopted: true,
+        ownedBy: petToUpdate.status.ownedBy,
+      },
+    });
+    updateSomeData("users", currentUser.value.id, {
+      pets: {
+        ...currentUser.value.pets,
+        adoption: newAdoption,
+      },
+    });
+    // use toggle favorite
+    
+    getAllPetOfUser();
+    getAllPet();
+  } catch (error) {
+    console.error("Failed to adopt pet:", error);
+  }
+};
+
 onMounted(() => {
   getAllPet();
   getAllUser();
 });
+console.log("adasdasd");
 </script>
 
 <template>
   <div>
-    <!-- <RouterView
-      @validateUser="validateUser"
-      :pets="pets"
-      :user="currentUser"
-    ></RouterView> -->
     <RouterView v-slot="{ Component }">
       <component
         :is="Component"
-        @validateUser="validateUser"
         :pets="pets"
         :user="currentUser"
+        :petAdoption="petAdoption"
+        :petOwned="petOwned"
+        :petFavorite="petFavorite"
+        @validateUser="validateUser"
+        @deletePet="deletePet"
+        @addEditPet="addEditPet"
+        @deleteAccount="deleteAccount"
+        @adoptPet="adoptPet"
       />
     </RouterView>
   </div>

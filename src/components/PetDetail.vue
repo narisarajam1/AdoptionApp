@@ -1,50 +1,24 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import Header from "./Header.vue";
-import { deleteData, getDataById, updateSomeData } from "../libs/api";
-import { useRoute, useRouter } from "vue-router";
+import { getDataById } from "../libs/api";
+import { useRoute } from "vue-router";
 
 const {
   params: { username, petId },
 } = useRoute();
+
 const props = defineProps({
-  pets: Array,
   user: Object,
 });
 
-const router = useRouter();
 const pet = ref({});
-
+const emit = defineEmits(["deletePet"]);
 const fetchPets = async () => {
   try {
     pet.value = await getDataById("pets", petId);
   } catch (error) {
     console.error("Error fetching pets:", error);
-  }
-};
-
-const deletePet = async () => {
-  if (confirm("Are you sure you want to delete this pet?")) {
-    try {
-      const petDelete = await deleteData("pets", petId);
-      const user = props.user;
-      const newOwned = user.pets.owned;
-      const index = newOwned.findIndex((idePet) => idePet === petDelete.id);
-      newOwned.splice(index, 1);
-      updateSomeData("users", props.user.id, {
-        pets: {
-          ...user.pets,
-          owned: newOwned,
-        },
-      });
-      alert("Pet deleted successfully!");
-      router.push({
-        name: "PetOwned",
-        params: { username: props.user.username },
-      });
-    } catch (error) {
-      console.error("Error deleting pet:", error);
-    }
   }
 };
 
@@ -55,7 +29,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <Header :username="user.username" />
+    <Header :username="username" />
     <div class="min-h-screen bg-pink-100 flex flex-col items-center py-10">
       <div
         ref="container"
@@ -156,7 +130,7 @@ onMounted(() => {
           <RouterLink
             :to="{
               name: 'EditPet',
-              params: { username: username, petId: pet.id },
+              params: { username: username, petId: petId },
             }"
           >
             <button
@@ -166,7 +140,7 @@ onMounted(() => {
             </button></RouterLink
           >
           <button
-            @click="deletePet"
+            @click="$emit('deletePet', petId)"
             class="bg-red-500 text-white px-4 py-2 rounded-md shadow hover:bg-red-800"
           >
             Delete

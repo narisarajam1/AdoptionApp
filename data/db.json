@@ -1,37 +1,6 @@
 {
   "users": [
     {
-      "id": "2",
-      "username": "jane_smith",
-      "password": "123456",
-      "information": {
-        "firstname": "Jane",
-        "lastname": "Smith",
-        "nickname": "Janie",
-        "age": 39,
-        "career": "Graphic Designer",
-        "gender": "Female",
-        "birthday": "1985-08-22",
-        "phone": "+1-555-5678",
-        "email": "janesmith@gmail.com",
-        "address": {
-          "street": "456 Oak St",
-          "city": "New York",
-          "state": "New York",
-          "zipcode": 10001,
-          "country": "USA"
-        }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": [
-          "4",
-          "5"
-        ]
-      }
-    },
-    {
       "id": "3",
       "username": "michael_j",
       "password": "123456",
@@ -56,9 +25,7 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": [
-          "1"
-        ]
+        "owned": []
       }
     },
     {
@@ -85,10 +52,10 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": [],
-        "owned": [
-          "2"
-        ]
+        "adoption": [
+          "3"
+        ],
+        "owned": []
       }
     },
     {
@@ -114,7 +81,9 @@
         }
       },
       "pets": {
-        "favorite": [],
+        "favorite": [
+          "1"
+        ],
         "adoption": [],
         "owned": [
           "3"
@@ -148,105 +117,9 @@
         "adoption": [],
         "owned": []
       }
-    },
-    {
-      "id": "5b9f",
-      "username": "nnn",
-      "password": "1234566a2s",
-      "information": {
-        "firstname": "assadasd",
-        "lastname": "asdasd",
-        "nickname": "qweqweqw",
-        "dob": "2025-04-29",
-        "career": "qdasdasda",
-        "gender": "Male",
-        "telephone": "547457457",
-        "email": "asdasd@dfasdf.com",
-        "address": {
-          "street": "sad",
-          "city": "asdas",
-          "state": "dasd",
-          "country": "asdas",
-          "postCode": "dasdasda"
-        }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": []
-      }
-    },
-    {
-      "id": "317e",
-      "username": "nnn",
-      "password": "1234566a2s",
-      "information": {
-        "firstname": "asdas",
-        "lastname": "dasdasda",
-        "nickname": "dasdasdas",
-        "dob": "2025-04-14",
-        "career": "asdasdasd",
-        "gender": "Male",
-        "telephone": "65765575765",
-        "email": "asdasdasd@email.com",
-        "address": {
-          "street": "asdasdas",
-          "city": "das",
-          "state": "dasdas",
-          "country": "dasd",
-          "postCode": "asdasda"
-        }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": []
-      }
     }
   ],
   "pets": [
-    {
-      "id": "1",
-      "name": "Bella",
-      "species": "dog",
-      "breed": "Golden Retriever",
-      "age": "3 years",
-      "gender": "female",
-      "behavior": "friendly, playful",
-      "training": "basic commands, house-trained",
-      "status": {
-        "isAdopted": true,
-        "ownedBy": "3"
-      },
-      "history": {
-        "health": "good",
-        "neutering": "yes",
-        "vaccination": "up to date",
-        "surgical": "none",
-        "specialCare": "none"
-      }
-    },
-    {
-      "id": "2",
-      "name": "Whiskers",
-      "species": "cat",
-      "breed": "Siamese",
-      "age": "2 years",
-      "gender": "male",
-      "behavior": "curious, independent",
-      "training": "litter-trained",
-      "status": {
-        "isAdopted": true,
-        "ownedBy": "4"
-      },
-      "history": {
-        "health": "good",
-        "neutering": "yes",
-        "vaccination": "up to date",
-        "surgical": "none",
-        "specialCare": "none"
-      }
-    },
     {
       "id": "3",
       "name": "Rocky",
@@ -266,48 +139,6 @@
         "vaccination": "up to date",
         "surgical": "none",
         "specialCare": "skin treatment"
-      }
-    },
-    {
-      "id": "4",
-      "name": "Coco",
-      "species": "bird",
-      "breed": "Parrot",
-      "age": "1 years",
-      "gender": "female",
-      "behavior": "talkative, energetic",
-      "training": "basic tricks",
-      "status": {
-        "isAdopted": false,
-        "ownedBy": "2"
-      },
-      "history": {
-        "health": "excellent",
-        "neutering": "not applicable",
-        "vaccination": "not required",
-        "surgical": "none",
-        "specialCare": "none"
-      }
-    },
-    {
-      "id": "5",
-      "name": "Nibbles",
-      "species": "rabbit",
-      "breed": "Netherland Dwarf",
-      "age": "6 months",
-      "gender": "male",
-      "behavior": "shy, gentle",
-      "training": "litter-trained",
-      "status": {
-        "isAdopted": false,
-        "ownedBy": "2"
-      },
-      "history": {
-        "health": "good",
-        "neutering": "no",
-        "vaccination": "not required",
-        "surgical": "none",
-        "specialCare": "none"
       }
     }
   ]
