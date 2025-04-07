@@ -6,10 +6,12 @@ import { updateSomeData, createData, getDataById } from "../libs/api";
 
 const props = defineProps({
   isEditing: Boolean,
+  user: Object,
+  pets: Array,
 });
 
 const {
-  params: { petId, userId },
+  params: { petId, username },
 } = useRoute();
 const router = useRouter();
 
@@ -73,27 +75,27 @@ const isEditingPet = async () => {
 
 const addEditPet = async () => {
   try {
-    const user = await getDataById("users", userId);
+    const user = props.user;
     pet.value.age = `${ageInput.value} ${ageUnit.value}`;
     if (props.isEditing) {
       updateSomeData("pets", petId, pet.value);
       alert("Pet has been updated successfully!");
       router.push({
         name: "PetDetail",
-        params: { userId: userId, petId: petId },
+        params: { username: username, petId: petId },
       });
     } else {
       const newArray = user.pets.owned;
-      pet.value.status = { isAdopted: false, ownedBy: userId };
+      pet.value.status = { isAdopted: false, ownedBy: user.id };
       const newPet = await createData("pets", pet.value);
       newArray.push(newPet.id);
-      updateSomeData("users", userId, {
+      updateSomeData("users", user.id, {
         pets: { ...user.pets, owned: newArray },
       });
       alert("Pet has been added successfully!");
       router.push({
         name: "PetOwned",
-        params: { userId: userId },
+        params: { username: username },
       });
     }
   } catch (error) {
@@ -106,7 +108,7 @@ onMounted(() => isEditingPet());
 
 <template>
   <div>
-    <Header :user-id="userId" />
+    <Header :username="username" />
     <div class="min-h-screen bg-pink-100 flex flex-col items-center py-10">
       <div
         ref="formContainer"
@@ -272,7 +274,17 @@ onMounted(() => isEditingPet());
           </div>
           <div class="flex justify-between">
             <RouterLink
-              :to="{ name: 'PetOwned', params: { userId: userId } }"
+              :to="
+                isEditing
+                  ? {
+                      name: 'PetDetail',
+                      params: { username: username, petId: petId },
+                    }
+                  : {
+                      name: 'PetOwned',
+                      params: { username: username },
+                    }
+              "
               @click="resetForm"
               class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
             >

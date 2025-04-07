@@ -1,19 +1,20 @@
 <script setup>
 import { RouterLink } from "vue-router";
-import { onMounted, useId } from "vue";
-import { getDataById, updateSomeData } from "@/libs/api";
+import { onMounted, ref } from "vue";
+import { updateSomeData } from "@/libs/api";
 
 const props = defineProps({
-  pets: Object,
-  userId: String,
-  message: Function,
+  pets: Array,
+  user: Object,
 });
+
+const currentPet = ref(props.pets);
 
 const toggleFavorite = async (petId) => {
   try {
     const pet = props.pets.find((pet) => pet.id === petId);
     pet.status.isFavorite = !pet.status.isFavorite;
-    const user = await getDataById("users", props.userId);
+    const user = props.user;
     let newFavorite = [];
     if (user.pets.favorite.includes(petId)) {
       // remove from favorite pet of user
@@ -25,7 +26,7 @@ const toggleFavorite = async (petId) => {
       newFavorite = user.pets.favorite;
       newFavorite.push(petId);
     }
-    updateSomeData("users", props.userId, {
+    updateSomeData("users", user.id, {
       pets: {
         favorite: newFavorite,
         ...user.pets,
@@ -38,12 +39,10 @@ const toggleFavorite = async (petId) => {
 
 const checkFavorite = async () => {
   try {
-    console.log(props.pets)
-    const user = await getDataById("users", props.userId);
+    const user = props.user;
     props.pets.forEach((pet) => {
-      pet.status.isFavorite = user.pets.favorite.includes(pet.id);
+      pet.status.isFavorite = user?.pets?.favorite.includes(pet.id);
     });
-   
   } catch (error) {
     console.log(error);
   }
@@ -51,7 +50,7 @@ const checkFavorite = async () => {
 
 const adoptPet = async (petId) => {
   try {
-    const user = await getDataById("users", props.userId);
+    const user = props.user;
     const newAdoption = user.pets.adoption;
     const petToUpdate = props.pets.find((pet) => pet.id === petId);
     petToUpdate.status.isAdopted = true;
@@ -62,7 +61,7 @@ const adoptPet = async (petId) => {
         ownedBy: petToUpdate.status.ownedBy,
       },
     });
-    updateSomeData("users", props.userId, {
+    updateSomeData("users", user.id, {
       pets: {
         ...user.pets,
         adoption: newAdoption,
@@ -72,7 +71,7 @@ const adoptPet = async (petId) => {
     console.error("Failed to adopt pet:", error);
   }
 };
-onMounted(() => checkFavorite());
+onMounted(async () => checkFavorite());
 </script>
 
 <template>
@@ -105,13 +104,16 @@ onMounted(() => checkFavorite());
       </div>
       <div class="btn-pet flex">
         <RouterLink
-          :to="{ name: 'PetDetail', params: { petId: pet.id, userId: userId } }"
+          :to="{
+            name: 'PetDetail',
+            params: { petId: pet.id, username: user?.name },
+          }"
           class="self-center w-full py-2 bg-amber-200 text-center hover:cursor-pointer transition duration-150"
         >
           <span class="hover:text-white hover:font-black">More Detail</span>
         </RouterLink>
         <button
-          v-if="pet.status.ownedBy !== userId"
+          v-if="pet.status.ownedBy !== user?.id"
           @click="toggleFavorite(pet.id)"
           class="self-center w-full py-2 hover:cursor-pointer transition duration-150"
           :class="pet.status.isFavorite ? 'bg-red-300' : 'bg-green-300'"
@@ -124,7 +126,7 @@ onMounted(() => checkFavorite());
       </div>
       <button
         @click="adoptPet(pet.id)"
-        v-if="pet.status.ownedBy !== userId && !pet.status.isAdopted"
+        v-if="pet.status.ownedBy !== user?.id && !pet.status.isAdopted"
         class="self-center w-full py-2 rounded-b-3xl bg-[#93c5fd] hover:cursor-pointer transition duration-150"
       >
         <span class="hover:text-white hover:font-black">Adoption</span>
@@ -133,7 +135,7 @@ onMounted(() => checkFavorite());
         v-else
         class="self-center w-full py-2 rounded-b-3xl bg-[#c4b5fd] transition duration-150"
       >
-        {{ pet.status.ownedBy === userId ? "Owned" : "Already Adopted" }}
+        {{ pet.status.ownedBy === user?.id ? "Owned" : "Already Adopted" }}
       </button>
     </div>
   </div>

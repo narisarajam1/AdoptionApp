@@ -1,42 +1,6 @@
 {
   "users": [
     {
-      "id": "1",
-      "username": "john_doe",
-      "password": "123456",
-      "information": {
-        "firstname": "John",
-        "lastname": "Doe",
-        "nickname": "Johnny",
-        "age": 34,
-        "career": "Software Engineer",
-        "gender": "Male",
-        "birthday": "1990-05-15",
-        "phone": "+1-555-1234",
-        "email": "johndoe@gmail.com",
-        "address": {
-          "street": "123 Main St",
-          "city": "Los Angeles",
-          "state": "California",
-          "zipcode": 90001,
-          "country": "USA"
-        }
-      },
-      "pets": {
-        "favorite": [
-          "2"
-        ],
-        "adoption": [
-          "1",
-          "2",
-          "3"
-        ],
-        "owned": [
-          "6"
-        ]
-      }
-    },
-    {
       "id": "2",
       "username": "jane_smith",
       "password": "123456",
@@ -184,6 +148,60 @@
         "adoption": [],
         "owned": []
       }
+    },
+    {
+      "id": "5b9f",
+      "username": "nnn",
+      "password": "1234566a2s",
+      "information": {
+        "firstname": "assadasd",
+        "lastname": "asdasd",
+        "nickname": "qweqweqw",
+        "dob": "2025-04-29",
+        "career": "qdasdasda",
+        "gender": "Male",
+        "telephone": "547457457",
+        "email": "asdasd@dfasdf.com",
+        "address": {
+          "street": "sad",
+          "city": "asdas",
+          "state": "dasd",
+          "country": "asdas",
+          "postCode": "dasdasda"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
+    },
+    {
+      "id": "317e",
+      "username": "nnn",
+      "password": "1234566a2s",
+      "information": {
+        "firstname": "asdas",
+        "lastname": "dasdasda",
+        "nickname": "dasdasdas",
+        "dob": "2025-04-14",
+        "career": "asdasdasd",
+        "gender": "Male",
+        "telephone": "65765575765",
+        "email": "asdasdasd@email.com",
+        "address": {
+          "street": "asdasdas",
+          "city": "das",
+          "state": "dasdas",
+          "country": "dasd",
+          "postCode": "asdasda"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
     }
   ],
   "pets": [
@@ -290,27 +308,6 @@
         "vaccination": "not required",
         "surgical": "none",
         "specialCare": "none"
-      }
-    },
-    {
-      "id": "6",
-      "name": "Snuffy",
-      "species": "snake",
-      "breed": "Corn Snake",
-      "age": "2 years",
-      "gender": "female",
-      "behavior": "calm, non-aggressive",
-      "training": "handled regularly",
-      "status": {
-        "isAdopted": false,
-        "ownedBy": "1"
-      },
-      "history": {
-        "health": "bad",
-        "neutering": "not applicable",
-        "vaccination": "not required",
-        "surgical": "none",
-        "specialCare": "temperature-controlled habitat"
       }
     }
   ]

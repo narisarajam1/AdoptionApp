@@ -2,33 +2,41 @@
 import { ref, onMounted } from "vue";
 import { getAllData } from "@/libs/api";
 import { useRouter } from "vue-router";
+import { hashPassword } from "@/libs/app";
 
 const router = useRouter();
 const pets = ref([]);
-const getAllPet = async () => {
-  pets.value = await getAllData("pets");
-};
+const users = ref([]);
+const currentUser = ref({});
 
-const getAllAccountUser = async () => {
+const getAllPet = async () => {
   try {
-    const users = await getAllData("users");
-    return users;
+    pets.value = await getAllData("pets");
   } catch (error) {
     console.log(error);
   }
 };
 
-const validateUser = async (userLogin) => {
+const getAllUser = async () => {
   try {
-    const users = await getAllAccountUser();
-    const currentUser = users.filter(
+    users.value = await getAllData("users");
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const validateUser = (userLogin) => {
+  try {
+    currentUser.value = users.value.find(
       (user) =>
         user.username === userLogin.username &&
-        user.password === userLogin.password
+        user.password === hashPassword(userLogin.password)
     );
-    const pass = currentUser.length !== 0 ? true : false;
-    if (pass) {
-      router.push({ name: "Home", params: { userId: currentUser[0].id } });
+    if (currentUser.value !== undefined) {
+      router.push({
+        name: "Home",
+        params: { username: currentUser.value.username },
+      });
     } else {
       alert("Username or Password invalid!!");
     }
@@ -36,15 +44,28 @@ const validateUser = async (userLogin) => {
     console.log(error);
   }
 };
-const getMessage = () => {
-  console.log("Monkey Hello !!!!");
-};
-onMounted(async () => await getAllPet());
+
+onMounted(() => {
+  getAllPet();
+  getAllUser();
+});
 </script>
 
 <template>
   <div>
-    <RouterView @validateUser="validateUser" :message="getMessage"></RouterView>
+    <!-- <RouterView
+      @validateUser="validateUser"
+      :pets="pets"
+      :user="currentUser"
+    ></RouterView> -->
+    <RouterView v-slot="{ Component }">
+      <component
+        :is="Component"
+        @validateUser="validateUser"
+        :pets="pets"
+        :user="currentUser"
+      />
+    </RouterView>
   </div>
 </template>
 
