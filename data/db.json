@@ -150,57 +150,25 @@
       }
     },
     {
-      "id": "5b9f",
-      "username": "nnn",
-      "password": "1234566a2s",
+      "id": "e852",
+      "username": "vivee",
+      "password": "4v2i5e6w123456789",
       "information": {
-        "firstname": "assadasd",
-        "lastname": "asdasd",
-        "nickname": "qweqweqw",
-        "dob": "2025-04-29",
-        "career": "qdasdasda",
+        "firstname": "kittikan",
+        "lastname": "weelmek",
+        "nickname": "View",
+        "dob": "2009-04-21",
+        "career": "student",
         "gender": "Male",
-        "telephone": "547457457",
-        "email": "asdasd@dfasdf.com",
+        "telephone": "0697834899",
+        "email": "kittikan.33@gmail.com",
         "address": {
-          "street": "sad",
-          "city": "asdas",
-          "state": "dasd",
-          "country": "asdas",
-          "postCode": "dasdasda"
+          "street": "589",
+          "city": "holu",
+          "state": "gate",
+          "country": "Gana",
+          "postCode": "89845"
         }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": []
-      }
-    },
-    {
-      "id": "317e",
-      "username": "nnn",
-      "password": "1234566a2s",
-      "information": {
-        "firstname": "asdas",
-        "lastname": "dasdasda",
-        "nickname": "dasdasdas",
-        "dob": "2025-04-14",
-        "career": "asdasdasd",
-        "gender": "Male",
-        "telephone": "65765575765",
-        "email": "asdasdasd@email.com",
-        "address": {
-          "street": "asdasdas",
-          "city": "das",
-          "state": "dasdas",
-          "country": "dasd",
-          "postCode": "asdasda"
-        }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": []
       }
     }
   ],

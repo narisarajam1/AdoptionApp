@@ -1,19 +1,26 @@
 <script setup>
 import Header from "./Header.vue";
-import { ref, onMounted, watch } from "vue";
-import { deleteData, getDataById } from "@/libs/api";
+import { ref, onMounted } from "vue";
+import { getDataById, deleteData } from "@/libs/api";
 import { useRoute, useRouter } from "vue-router";
-
-const props = defineProps({
-  pets: Array,
-  user: Object,
-});
 
 const user = ref({});
 const router = useRouter();
 const {
-  params: { username },
+  params: { userId },
 } = useRoute();
+
+const fetchUsers = async () => {
+  try {
+    user.value = await getDataById("users", userId);
+  } catch (error) {
+    console.error("Error fetching pets:", error);
+  }
+};
+onMounted(async () => {
+  fetchUsers();
+});
+
 
 const deleteAccount = async () => {
   if (confirm("Do you confirm to delete Account?")) {
@@ -26,7 +33,7 @@ const deleteAccount = async () => {
       }
       deleteData("users", props.user.id);
       alert("Account deleted successfully!");
-      router.push({ name: "Login" });
+      router.push("/login");
     } catch (error) {
       console.error("Error deleting Account:", error);
       alert("Error deleting Account Please try again");
@@ -34,17 +41,16 @@ const deleteAccount = async () => {
   }
 };
 
-watch(
-  props.user,
-  (newData) => {
-    user.value = newData;
-  },
-  { immediate: true }
-);
+const editUser = () => {
+  router.push({
+    path: "/signup",
+    query: { userId: user.id },
+  });
+};
 </script>
 
 <template>
-  <Header :username="username" />
+  <Header />
   <div
     class="account-detail w-full mx-auto bg-pink-100 shadow-lg rounded-lg p-8 flex flex-col items-center"
   >
@@ -54,7 +60,7 @@ watch(
       </h1>
       <div class="flex justify-center">
         <button
-          @click="$router.push({ name: 'Login' })"
+          @click="$router.push('/login')"
           class="bg-white hover:bg-pink-400 hover:text-white text-pink-600 font-semibold py-2 px-6 mb-5 rounded-lg border border-pink-400 shadow"
         >
           Sign Out
@@ -143,9 +149,7 @@ watch(
         class="mt-10 flex justify-center space-x-4 border-t border-pink-200 pt-6"
       >
         <button
-          @click="
-            $router.push({ name: 'EditUser', params: { username: username } })
-          "
+          @click="$router.push({ path: '/Signup', query: { userId } })"
           class="bg-pink-400 hover:bg-pink-600 text-white font-semibold py-2 px-6 rounded-lg shadow"
         >
           Edit
