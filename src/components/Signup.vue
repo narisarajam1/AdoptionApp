@@ -1,11 +1,14 @@
 <script setup>
-import { ref, reactive, computed} from "vue";
-import { useRouter } from "vue-router";
-import { createData } from "@/libs/api";
+import { ref, reactive, computed, onMounted } from "vue";
+import { useRouter, useRoute } from "vue-router";
+import { createData, getDataById, updateAllData } from "@/libs/api";
 import { hashPassword } from "@/libs/app.js";
 
 const router = useRouter();
+const route = useRoute();
 const step = ref(1);
+const isEditMode = ref(false);
+const userId = ref(null);
 
 //form1
 const firstname = ref("");
@@ -58,6 +61,49 @@ const errors = reactive({
   email: "",
 });
 
+onMounted(async () => {
+  // ตรวจสอบว่ามี userId ส่งมาจาก route หรือไม่
+  if (route.query.userId) {
+    userId.value = route.query.userId;
+    isEditMode.value = true;
+    // เรียกข้อมูลผู้ใช้มาแสดง
+    await fetchUserData();
+  }
+});
+
+const fetchUserData = async () => {
+  try {
+    const userData = await getDataById("users", userId.value);
+
+    // กรอกข้อมูลในฟอร์ม
+    // ข้อมูลส่วนตัว
+    firstname.value = userData.information.firstname || "";
+    lastname.value = userData.information.lastname || "";
+    nickname.value = userData.information.nickname || "";
+    dob.value = userData.information.dob || "";
+    career.value = userData.information.career || "";
+    gender.value = userData.information.gender || "";
+
+    // ข้อมูลที่อยู่
+    street.value = userData.information.address.street || "";
+    city.value = userData.information.address.city || "";
+    state.value = userData.information.address.state || "";
+    country.value = userData.information.address.country || "";
+    postCode.value = userData.information.address.postCode || "";
+
+    // ข้อมูลบัญชี
+    username.value = userData.username || "";
+    telephone.value = userData.information.telephone || "";
+    email.value = userData.information.email || "";
+
+    // ไม่ต้องใส่ password เพราะเราไม่ควรแสดงข้อมูลรหัสผ่านเดิม
+    password.value = "";
+    confirmPassword.value = "";
+  } catch (error) {
+    console.error("Error fetching user data:", error);
+  }
+};
+
 // Check if form fields are valid
 const isFormValid = computed(() => {
   // Form 1 validation
@@ -85,14 +131,35 @@ const isFormValid = computed(() => {
 
   // Form 3 validation
   if (step.value === 3) {
-    return (
-      username.value.trim() !== "" &&
-      password.value.trim() !== "" &&
-      confirmPassword.value.trim() !== "" &&
-      telephone.value.trim() !== "" &&
-      email.value.trim() !== "" &&
-      password.value === confirmPassword.value
-    );
+    // ในโหมดแก้ไข ไม่จำเป็นต้องกรอกรหัสผ่านถ้าไม่ต้องการเปลี่ยน
+    if (isEditMode.value) {
+      if (password.value.trim() !== "" || confirmPassword.value.trim() !== "") {
+        // ถ้ามีการกรอกรหัสผ่าน ต้องตรวจสอบว่ารหัสผ่านตรงกัน
+        return (
+          username.value.trim() !== "" &&
+          telephone.value.trim() !== "" &&
+          email.value.trim() !== "" &&
+          password.value === confirmPassword.value
+        );
+      } else {
+        // ถ้าไม่กรอกรหัสผ่าน ไม่ต้องตรวจสอบ
+        return (
+          username.value.trim() !== "" &&
+          telephone.value.trim() !== "" &&
+          email.value.trim() !== ""
+        );
+      }
+    } else {
+      // ในโหมดสร้างใหม่ ต้องกรอกรหัสผ่าน
+      return (
+        username.value.trim() !== "" &&
+        password.value.trim() !== "" &&
+        confirmPassword.value.trim() !== "" &&
+        telephone.value.trim() !== "" &&
+        email.value.trim() !== "" &&
+        password.value === confirmPassword.value
+      );
+    }
   }
 
   return false;
@@ -168,20 +235,26 @@ const validateForm = () => {
     valid = false;
   }
 
-  if (password.value.trim() === "") {
-    errors.password = "Password is required";
-    valid = false;
-  } else if (password.value.length < 8) {
-    errors.password = "Password must be at least 8 characters long";
-    valid = false;
-  }
+  // ตรวจสอบ password เฉพาะเมื่อไม่ได้อยู่ในโหมดแก้ไข หรือเมื่อมีการกรอกรหัสผ่านใหม่
+  if (!isEditMode.value || password.value.trim() !== "") {
+    if (password.value.trim() === "" && !isEditMode.value) {
+      errors.password = "Password is required";
+      valid = false;
+    } else if (password.value.trim() !== "" && password.value.length < 8) {
+      errors.password = "Password must be at least 8 characters long";
+      valid = false;
+    }
 
-  if (confirmPassword.value.trim() === "") {
-    errors.confirmPassword = "Please confirm your password";
-    valid = false;
-  } else if (password.value !== confirmPassword.value) {
-    errors.confirmPassword = "Passwords do not match";
-    valid = false;
+    if (confirmPassword.value.trim() === "" && !isEditMode.value) {
+      errors.confirmPassword = "Please confirm your password";
+      valid = false;
+    } else if (
+      password.value !== confirmPassword.value &&
+      (password.value.trim() !== "" || confirmPassword.value.trim() !== "")
+    ) {
+      errors.confirmPassword = "Passwords do not match";
+      valid = false;
+    }
   }
 
   if (telephone.value.trim() === "") {
@@ -249,10 +322,23 @@ const toggleConfirmPasswordVisibility = () => {
 
 const saveUser = async () => {
   if (!validateForm()) {
-    if (errors.firstname || errors.lastname || errors.nickname || errors.dob || errors.career || errors.gender) {
+    if (
+      errors.firstname ||
+      errors.lastname ||
+      errors.nickname ||
+      errors.dob ||
+      errors.career ||
+      errors.gender
+    ) {
       step.value = 1;
       return;
-    } else if (errors.street || errors.city || errors.state || errors.country || errors.postCode) {
+    } else if (
+      errors.street ||
+      errors.city ||
+      errors.state ||
+      errors.country ||
+      errors.postCode
+    ) {
       step.value = 2;
       return;
     } else {
@@ -294,6 +380,71 @@ const saveUser = async () => {
     console.error("Error creating user:", error);
   }
 };
+
+// เพิ่มฟังก์ชันสำหรับอัปเดตข้อมูลผู้ใช้
+const updateUser = async () => {
+  if (!validateForm()) {
+    if (
+      errors.firstname ||
+      errors.lastname ||
+      errors.nickname ||
+      errors.dob ||
+      errors.career ||
+      errors.gender
+    ) {
+      step.value = 1;
+      return;
+    } else if (
+      errors.street ||
+      errors.city ||
+      errors.state ||
+      errors.country ||
+      errors.postCode
+    ) {
+      step.value = 2;
+      return;
+    } else {
+      step.value = 3;
+      return;
+    }
+  }
+  try {
+    // สร้างข้อมูลสำหรับอัปเดต
+    const userData = {
+      username: username.value,
+      information: {
+        firstname: firstname.value,
+        lastname: lastname.value,
+        nickname: nickname.value,
+        dob: dob.value,
+        career: career.value,
+        gender: gender.value,
+        telephone: telephone.value,
+        email: email.value,
+        address: {
+          street: street.value,
+          city: city.value,
+          state: state.value,
+          country: country.value,
+          postCode: postCode.value,
+        },
+      },
+    };
+
+    // ถ้ามีการกรอกรหัสผ่านใหม่ ให้อัปเดตรหัสผ่านด้วย
+    if (password.value.trim() !== "") {
+      userData.password = hashPassword(password.value);
+    }
+
+    // เรียกใช้ API อัปเดตข้อมูล
+    const result = await updateAllData("users", userId.value, userData);
+    console.log("User updated:", result);
+    // กลับไปที่หน้าแสดงรายละเอียดผู้ใช้
+    router.push(`/account/${userId.value}`);
+  } catch (error) {
+    console.error("Error updating user:", error);
+  }
+};
 </script>
 
 <template>
@@ -313,10 +464,14 @@ const saveUser = async () => {
         class="pic-sign w-2/3 bg-[rgba(231,170,194,255)] p-6 flex flex-col items-center text-center rounded-l-lg"
       ></div>
 
-      <div class="w-2/3 px-4 md:px-8 lg:px-12 xl:px-16 flex flex-col justify-center">
+      <div
+        class="w-2/3 px-4 md:px-8 lg:px-12 xl:px-16 flex flex-col justify-center"
+      >
         <div class="text-center mb-4 md:mb-6">
           <h1 class="text-2xl md:text-3xl lg:text-4xl">Welcome to MEPET!</h1>
-          <h3 class="text-lg md:text-xl lg:text-2xl pt-2 md:pt-3 text-pink-600">create your account</h3>
+          <h3 class="text-lg md:text-xl lg:text-2xl pt-2 md:pt-3 text-pink-600">
+            {{ isEditMode ? "update your account" : "create your account" }}
+          </h3>
         </div>
 
         <div class="flex justify-center items-center mb-6 md:mb-8">
@@ -367,7 +522,10 @@ const saveUser = async () => {
         </div>
 
         <!-- Form1 -->
-        <form v-if="step === 1" class="text-sm md:text-base space-y-3 md:space-y-4">
+        <form
+          v-if="step === 1"
+          class="text-sm md:text-base space-y-3 md:space-y-4"
+        >
           <div class="flex items-center space-x-3">
             <label class="w-40 block text-gray-600">First Name</label>
             <div class="flex-1 flex flex-col">
@@ -419,7 +577,6 @@ const saveUser = async () => {
                 data-date=""
                 data-date-format="DD/MMMM/YYYY"
                 class="bg-pink-100 focus:bg-white w-full px-3 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-1 focus:ring-pink-200"
-                placeholder="วว/ดด/ปปปป"
               />
               <span v-if="errors.dob" class="text-red-500 text-xs mt-1">{{
                 errors.dob
@@ -487,7 +644,10 @@ const saveUser = async () => {
             Clear
           </button>
         </div>
-        <form v-if="step === 2" class="text-sm md:text-base space-y-3 md:space-y-4">
+        <form
+          v-if="step === 2"
+          class="text-sm md:text-base space-y-3 md:space-y-4"
+        >
           <div class="flex items-center space-x-3">
             <label class="w-40 block text-gray-600">Street</label>
             <div class="flex-1 flex flex-col">
@@ -584,7 +744,10 @@ const saveUser = async () => {
             Clear
           </button>
         </div>
-        <form v-if="step === 3" class="text-sm md:text-base space-y-3 md:space-y-4">
+        <form
+          v-if="step === 3"
+          class="text-sm md:text-base space-y-3 md:space-y-4"
+        >
           <div class="flex items-center space-x-4">
             <label class="w-40 block text-gray-600">Username</label>
             <div class="flex-1 flex flex-col">
@@ -603,53 +766,53 @@ const saveUser = async () => {
             <label class="w-40 block text-gray-600">Password</label>
             <div class="flex-1 flex flex-col">
               <div class="relative flex-1">
-              <input
-                v-model="Password"
-                :type="showPassword ? 'text' : 'password'"
-                class="bg-pink-100 focus:bg-white w-full px-3 py-2 pr-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
-              />
-              <button
-                @click.prevent="togglePasswordVisibility"
-                type="button"
-                class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
-              >
-                <svg
-                  v-if="showPassword"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
+                <input
+                  v-model="password"
+                  :type="showPassword ? 'text' : 'password'"
+                  class="bg-pink-100 focus:bg-white w-full px-3 py-2 pr-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
+                />
+                <button
+                  @click.prevent="togglePasswordVisibility"
+                  type="button"
+                  class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                  />
-                </svg>
-                <svg
-                  v-else
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
-                  />
-                </svg>
-              </button>
+                  <svg
+                    v-if="showPassword"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                    />
+                  </svg>
+                  <svg
+                    v-else
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
+                    />
+                  </svg>
+                </button>
               </div>
               <span v-if="errors.password" class="text-red-500 text-sm mt-1">{{
                 errors.password
@@ -667,47 +830,47 @@ const saveUser = async () => {
                   class="bg-pink-100 focus:bg-white w-full px-3 py-2 pr-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200"
                 />
                 <button
-                @click.prevent="toggleConfirmPasswordVisibility"
-                type="button"
-                class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
-              >
-                <svg
-                  v-if="showConfirmPassword"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
+                  @click.prevent="toggleConfirmPasswordVisibility"
+                  type="button"
+                  class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                  />
-                </svg>
-                <svg
-                  v-else
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
-                  />
-                </svg>
-              </button>
+                  <svg
+                    v-if="showConfirmPassword"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                    />
+                  </svg>
+                  <svg
+                    v-else
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
+                    />
+                  </svg>
+                </button>
               </div>
               <span
                 v-if="errors.confirmPassword"
@@ -753,10 +916,18 @@ const saveUser = async () => {
               Back
             </button>
             <button
+              v-if="!isEditMode"
               @click.prevent="saveUser"
               class="bg-[#ec81ac] text-white px-3 py-1 rounded text-sm duration-200 ease-in hover:cursor-pointer hover:bg-pink-500 hover:text-black"
             >
               Save
+            </button>
+            <button
+              v-else
+              @click.prevent="updateUser"
+              class="bg-[#ec81ac] text-white px-3 py-1 rounded text-sm duration-200 ease-in hover:cursor-pointer hover:bg-pink-500 hover:text-black"
+            >
+              Update
             </button>
           </div>
         </form>

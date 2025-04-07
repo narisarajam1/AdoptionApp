@@ -181,6 +181,60 @@
         "adoption": [],
         "owned": []
       }
+    },
+    {
+      "id": "b4f0",
+      "username": "BPAVEE",
+      "password": "5p6a4v5e5e5p6a1t123",
+      "information": {
+        "firstname": "PA",
+        "lastname": "THA",
+        "nickname": "BAI",
+        "dob": "2005-04-21",
+        "career": "student",
+        "gender": "Female",
+        "telephone": "0967394422",
+        "email": "paveepat.33@gmail.com",
+        "address": {
+          "street": "218/375 อาคารเจนีวา1",
+          "city": "ปากเกร็ด",
+          "state": "นนทบุรี",
+          "country": "ไทย",
+          "postCode": "11120"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
+    },
+    {
+      "id": "e852",
+      "username": "vivee",
+      "password": "4v2i5e6w123456789",
+      "information": {
+        "firstname": "kittikan",
+        "lastname": "weelmek",
+        "nickname": "View",
+        "dob": "2009-04-21",
+        "career": "student",
+        "gender": "Male",
+        "telephone": "0697834899",
+        "email": "kittikan.33@gmail.com",
+        "address": {
+          "street": "589",
+          "city": "holu",
+          "state": "gate",
+          "country": "Gana",
+          "postCode": "89845"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
     }
   ],
   "pets": [
