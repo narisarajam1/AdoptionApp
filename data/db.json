@@ -24,10 +24,13 @@
       },
       "pets": {
         "favorite": [
-          "2",
-          "1"
+          "2"
         ],
-        "adoption": [],
+        "adoption": [
+          "1",
+          "2",
+          "3"
+        ],
         "owned": [
           "6"
         ]
@@ -195,8 +198,7 @@
       "training": "basic commands, house-trained",
       "status": {
         "isAdopted": true,
-        "ownedBy": "3",
-        "isFavorite": false
+        "ownedBy": "3"
       },
       "history": {
         "health": "good",
@@ -217,8 +219,7 @@
       "training": "litter-trained",
       "status": {
         "isAdopted": true,
-        "ownedBy": "4",
-        "isFavorite": true
+        "ownedBy": "4"
       },
       "history": {
         "health": "good",
@@ -239,8 +240,7 @@
       "training": "basic commands",
       "status": {
         "isAdopted": true,
-        "ownedBy": "5",
-        "isFavorite": false
+        "ownedBy": "5"
       },
       "history": {
         "health": "minor skin allergy",
@@ -260,9 +260,8 @@
       "behavior": "talkative, energetic",
       "training": "basic tricks",
       "status": {
-        "isAdopted": true,
-        "ownedBy": "2",
-        "isFavorite": false
+        "isAdopted": false,
+        "ownedBy": "2"
       },
       "history": {
         "health": "excellent",
@@ -282,9 +281,8 @@
       "behavior": "shy, gentle",
       "training": "litter-trained",
       "status": {
-        "isAdopted": true,
-        "ownedBy": "2",
-        "isFavorite": false
+        "isAdopted": false,
+        "ownedBy": "2"
       },
       "history": {
         "health": "good",

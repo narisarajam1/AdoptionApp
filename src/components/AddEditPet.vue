@@ -73,6 +73,7 @@ const isEditingPet = async () => {
 
 const addEditPet = async () => {
   try {
+    const user = await getDataById("users", userId);
     pet.value.age = `${ageInput.value} ${ageUnit.value}`;
     if (props.isEditing) {
       updateSomeData("pets", petId, pet.value);
@@ -82,9 +83,13 @@ const addEditPet = async () => {
         params: { userId: userId, petId: petId },
       });
     } else {
+      const newArray = user.pets.owned;
       pet.value.status = { isAdopted: false, ownedBy: userId };
-      const createdPet = await createData("pets", pet.value);
-      console.log("Pet added:", createdPet);
+      const newPet = await createData("pets", pet.value);
+      newArray.push(newPet.id);
+      updateSomeData("users", userId, {
+        pets: { ...user.pets, owned: newArray },
+      });
       alert("Pet has been added successfully!");
       router.push({
         name: "PetOwned",
@@ -266,13 +271,13 @@ onMounted(() => isEditingPet());
             />
           </div>
           <div class="flex justify-between">
-            <button
-              type="button"
+            <RouterLink
+              :to="{ name: 'PetOwned', params: { userId: userId } }"
               @click="resetForm"
               class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
             >
               Cancel
-            </button>
+            </RouterLink>
             <button
               type="submit"
               class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
