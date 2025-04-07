@@ -1,39 +1,51 @@
 <script setup>
 import Header from "./Header.vue";
 import { ref, onMounted } from "vue";
-import { getDataById, deleteData } from "@/libs/api";
+import { getDataById, deleteData, getAllData } from "@/libs/api";
 import { useRoute, useRouter } from "vue-router";
 
 const user = ref({});
+const pets = ref([]);
 const router = useRouter();
-const {
-  params: { userId },
-} = useRoute();
+const route = useRoute();
+const username = route.params.username;
 
-const fetchUsers = async () => {
+const fetchUser = async () => {
   try {
-    user.value = await getDataById("users", userId);
+    const allUsers = await getAllData("users");
+    const foundUser = allUsers.find((u) => u.username === username);
+
+    if (foundUser) {
+      user.value = await getDataById("users", foundUser.id);
+      pets.value = await getAllData("pets");
+    } else {
+      console.error("User not found with username:", username);
+    }
   } catch (error) {
-    console.error("Error fetching pets:", error);
+    console.error("Error fetching user data:", error);
   }
 };
-onMounted(async () => {
-  fetchUsers();
-});
 
+onMounted(async () => {
+  await fetchUser();
+});
 
 const deleteAccount = async () => {
   if (confirm("Do you confirm to delete Account?")) {
     try {
-      const ownedPet = props.user.pets.owned;
-      const allPet = props.pets;
-      for (let i = 0; i < ownedPet.length; i++) {
-        const pet = allPet.find((pet) => pet.id === ownedPet[i]);
-        deleteData("pets", pet.id);
+      if (user.value && user.value.pets && user.value.pets.owned) {
+        const ownedPet = user.value.pets.owned;
+
+        for (let i = 0; i < ownedPet.length; i++) {
+          const pet = pets.value.find((pet) => pet.id === ownedPet[i]);
+          if (pet) {
+            await deleteData("pets", pet.id);
+          }
+        }
       }
-      deleteData("users", props.user.id);
+      await deleteData("users", user.value.id);
       alert("Account deleted successfully!");
-      router.push("/login");
+      router.push({ name: "Login" });
     } catch (error) {
       console.error("Error deleting Account:", error);
       alert("Error deleting Account Please try again");
@@ -43,8 +55,8 @@ const deleteAccount = async () => {
 
 const editUser = () => {
   router.push({
-    path: "/signup",
-    query: { userId: user.id },
+    path: `/${username}/account/edit`,
+    query: { userId: user.value.id },
   });
 };
 </script>
@@ -60,7 +72,7 @@ const editUser = () => {
       </h1>
       <div class="flex justify-center">
         <button
-          @click="$router.push('/login')"
+          @click="$router.push({ name: 'Login' })"
           class="bg-white hover:bg-pink-400 hover:text-white text-pink-600 font-semibold py-2 px-6 mb-5 rounded-lg border border-pink-400 shadow"
         >
           Sign Out
@@ -83,11 +95,6 @@ const editUser = () => {
             {{ user.information?.nickname }}
           </div>
 
-          <div class="font-semibold text-pink-600">Age:</div>
-          <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.age }}
-          </div>
-
           <div class="font-semibold text-pink-600">Career:</div>
           <div class="text-gray-900 text-lg font-medium">
             {{ user.information?.career }}
@@ -100,12 +107,12 @@ const editUser = () => {
 
           <div class="font-semibold text-pink-600">Birthday:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.birthday }}
+            {{ user.information?.dob }}
           </div>
 
           <div class="font-semibold text-pink-600">Phone:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.phone }}
+            {{ user.information?.telephone }}
           </div>
 
           <div class="font-semibold text-pink-600">Email:</div>
@@ -133,14 +140,14 @@ const editUser = () => {
             {{ user.information?.address?.state }}
           </div>
 
-          <div class="font-semibold text-pink-500">Zipcode:</div>
-          <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.address?.zipcode }}
-          </div>
-
           <div class="font-semibold text-pink-500">Country:</div>
           <div class="text-gray-900 text-lg font-medium">
             {{ user.information?.address?.country }}
+          </div>
+
+          <div class="font-semibold text-pink-500">Post code:</div>
+          <div class="text-gray-900 text-lg font-medium">
+            {{ user.information?.address?.postCode }}
           </div>
         </div>
       </div>
@@ -149,7 +156,7 @@ const editUser = () => {
         class="mt-10 flex justify-center space-x-4 border-t border-pink-200 pt-6"
       >
         <button
-          @click="$router.push({ path: '/Signup', query: { userId } })"
+          @click="editUser"
           class="bg-pink-400 hover:bg-pink-600 text-white font-semibold py-2 px-6 rounded-lg shadow"
         >
           Edit

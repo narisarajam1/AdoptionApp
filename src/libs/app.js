@@ -50,4 +50,35 @@ const comparePassword = (password, hashPass) => {
   return pass;
 };
 
-export { hashPassword, comparePassword };
+const unhashPassword = (hashedPassword) => {
+  let originalPassword = "";
+  let i = 0;
+  
+  while (i < hashedPassword.length) {
+    let found = false;
+    
+    // ตรวจสอบว่าอักขระถัดไป 2 ตัวตรงกับรูปแบบแฮชหรือไม่
+    if (i + 1 < hashedPassword.length) {
+      const possibleHash = hashedPassword.substring(i, i + 2);
+      
+      for (const item of hashChar) {
+        if (item.hash === possibleHash) {
+          originalPassword += item.char;
+          i += 2;
+          found = true;
+          break;
+        }
+      }
+    }
+    
+    // หากไม่ใช่รูปแบบแฮช ให้เพิ่มอักขระนั้นลงไปโดยตรง
+    if (!found) {
+      originalPassword += hashedPassword[i];
+      i++;
+    }
+  }
+  
+  return originalPassword;
+};
+
+export { hashPassword, comparePassword, unhashPassword };

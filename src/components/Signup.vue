@@ -2,7 +2,7 @@
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { createData, getDataById, updateAllData } from "@/libs/api";
-import { hashPassword } from "@/libs/app.js";
+import { hashPassword, unhashPassword } from "@/libs/app.js";
 
 const router = useRouter();
 const route = useRoute();
@@ -89,8 +89,13 @@ const fetchUserData = async () => {
     telephone.value = userData.information.telephone || "";
     email.value = userData.information.email || "";
 
-    password.value = "";
-    confirmPassword.value = "";
+    if (userData.password) {
+      password.value = unhashPassword(userData.password);
+      confirmPassword.value = unhashPassword(userData.password);
+    } else {
+      password.value = "";
+      confirmPassword.value = "";
+    }
   } catch (error) {
     console.error("Error fetching user data:", error);
   }
@@ -361,7 +366,7 @@ const saveUser = async () => {
     };
     const result = await createData("users", userData);
     console.log("User created:", result);
-    router.push("/login");
+    router.push({ name: "Login" });
   } catch (error) {
     console.error("Error creating user:", error);
   }
@@ -420,7 +425,7 @@ const updateUser = async () => {
     }
     const result = await updateAllData("users", userId.value, userData);
     console.log("User updated:", result);
-    router.push(`/account/${userId.value}`);
+    router.push(`/${username.value}/accounts`);
   } catch (error) {
     console.error("Error updating user:", error);
   }
@@ -435,7 +440,7 @@ const updateUser = async () => {
       class="flex w-full h-full overflow-hidden rounded-lg bg-white shadow-lg relative"
     >
       <button
-        @click="$router.push('/Login')"
+        @click="$router.push({ name: 'Login' })"
         class="fixed top-4 right-4 z-50 bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-300 transition-colors hover:scale-110"
       >
         ✕ Close
