@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onUpdated } from "vue";
+import { ref, onMounted } from "vue";
 import {
   getAllData,
   getDataById,
@@ -11,7 +11,6 @@ import {
 import { useRouter } from "vue-router";
 import { hashPassword } from "@/libs/app";
 
-onUpdated(() => console.log("updated"));
 const router = useRouter();
 const pets = ref([]);
 const users = ref([]);
@@ -61,28 +60,31 @@ const validateUser = (userLogin) => {
 const deleteAccount = async (userId) => {
   if (confirm("Do you confirm to delete Account?")) {
     try {
-      const ownedPet = currentUser.value.pets.owned;
-      const allPet = pets.value;
-      for (let i = 0; i < ownedPet.length; i++) {
-        const petDeleted = allPet.find((pet) => pet.id === ownedPet[i]);
-        if (!petDeleted.status.isAdopted) {
-          deleteData("pets", petDeleted.id);
-          const favoriteBy = petDeleted.status.favoriteBy;
-          favoriteBy.forEach((idUser) => {
-            const userUpdated = users.value.find((user) => user.id === idUser);
-            const newFavorite = userUpdated.pets.favorite;
-            const index = newFavorite.findIndex(
-              (petId) => petId === petDeleted.id
-            );
-            newFavorite.splice(index, 1);
-            updateSomeData("users", idUser, {
-              pets: { ...userUpdated.pets, favorite: newFavorite },
-            });
-          });
+      const ownedPet = [...currentUser.value.pets.owned];
+      if (ownedPet.length !== 0) {
+        for (let i = 0; i < ownedPet.length; i++) {
+          const petDeleted = pets.value.find((pet) => pet.id === ownedPet[i]);
+          if (!petDeleted.status.isAdopted) {
+            await deleteData("pets", ownedPet[i]);
+            if (petDeleted.status.favoriteBy.length !== 0) {
+              const favoriteBy = petDeleted.status.favoriteBy;
+              favoriteBy.forEach((idUser) => {
+                const user = users.value.find((user) => user.id === idUser);
+                const newFavorite = user.pets.favorite.filter(
+                  (idPet) => idPet !== petDeleted.id
+                );
+                updateSomeData("users", idUser, {
+                  pets: { ...user.pets, favorite: newFavorite },
+                });
+              });
+            }
+          }
         }
       }
       deleteData("users", userId);
       alert("Account deleted successfully!");
+      await getAllUser();
+      await getAllPet();
       router.push({ name: "Login" });
     } catch (error) {
       console.error("Error deleting Account:", error);
@@ -182,23 +184,37 @@ const getAllPetOfUser = () => {
 const deletePet = async (petId) => {
   if (confirm("Are you sure you want to delete this pet?")) {
     try {
-      const petDelete = await deleteData("pets", petId);
-      const newOwned = currentUser.value.pets.owned;
-      const index = newOwned.findIndex((idePet) => idePet === petDelete.id);
-      newOwned.splice(index, 1);
-      updateSomeData("users", currentUser.value.id, {
+      const newOwned = currentUser.value.pets.owned.filter(
+        (id) => id !== petId
+      );
+      await updateSomeData("users", currentUser.value.id, {
         pets: {
           ...currentUser.value.pets,
           owned: newOwned,
         },
       });
+      const petDeleted = await deleteData("pets", petId);
+      if (petDeleted.status.favoriteBy.length !== 0) {
+        const favoriteBy = petDeleted.status.favoriteBy;
+        favoriteBy.forEach((idUser) => {
+          const user = users.value.find((user) => user.id === idUser);
+          const newFavorite = user.pets.favorite.filter(
+            (idPet) => idPet !== petDeleted.id
+          );
+          updateSomeData("users", idUser, {
+            pets: { ...user.pets, favorite: newFavorite },
+          });
+        });
+      }
       alert("Pet deleted successfully!");
+      await getAllUser();
+      await getAllPet();
+      await getUser(currentUser.value.id);
+      getAllPetOfUser();
       router.push({
         name: "PetOwned",
         params: { username: currentUser.value.username },
       });
-      getAllPetOfUser();
-      getAllPet();
     } catch (error) {
       console.error("Error deleting pet:", error);
     }
@@ -209,32 +225,36 @@ const addEditPet = async (isEditing, petId, pet, ageInput, ageUnit) => {
   try {
     pet.age = `${ageInput} ${ageUnit}`;
     if (isEditing) {
-      updateSomeData("pets", petId, pet);
+      await updateSomeData("pets", petId, pet);
       alert("Pet has been updated successfully!");
-      router.push({
-        name: "PetDetail",
-        params: { username: username, petId: petId },
-      });
     } else {
-      const newOwned = currentUser.value.pets.owned;
       pet.status = {
+        favoriteBy: [],
         isAdopted: false,
         ownedBy: currentUser.value.id,
-        favoriteBy: [],
       };
       const newPet = await createData("pets", pet);
-      newOwned.push(newPet.id);
-      updateSomeData("users", currentUser.value.id, {
+      const newOwned = [...currentUser.value.pets.owned, newPet.id];
+      await updateSomeData("users", currentUser.value.id, {
         pets: { ...currentUser.value.pets, owned: newOwned },
       });
       alert("Pet has been added successfully!");
+    }
+    await getAllUser();
+    await getAllPet();
+    await getUser(currentUser.value.id);
+    getAllPetOfUser();
+    if (isEditing) {
+      router.push({
+        name: "PetDetail",
+        params: { username: currentUser.value.username, petId: petId },
+      });
+    } else {
       router.push({
         name: "PetOwned",
         params: { username: currentUser.value.username },
       });
     }
-    getAllPet();
-    getAllPetOfUser();
   } catch (error) {
     console.error("Error saving pet:", error);
   }
@@ -242,12 +262,12 @@ const addEditPet = async (isEditing, petId, pet, ageInput, ageUnit) => {
 
 const adoptPet = async (petId) => {
   try {
-    const petToUpdate = pets.value.find((pet) => pet.id === petId);
+    const pet = pets.value.find((pet) => pet.id === petId);
     const newAdoption = [...currentUser.value.pets.adoption, petId];
     await updateSomeData("pets", petId, {
       status: {
+        ...pet.status,
         isAdopted: true,
-        ...petToUpdate.status,
       },
     });
     await updateSomeData("users", currentUser.value.id, {
@@ -256,11 +276,17 @@ const adoptPet = async (petId) => {
         adoption: newAdoption,
       },
     });
-    // use toggle favorite
-    await getAllUser();
-    await getAllPet();
-    await getUser(currentUser.value.id);
-    getAllPetOfUser();
+
+    if (currentUser.value.pets.favorite.includes(petId)) {
+      await getAllPet();
+      await getUser(currentUser.value.id);
+      await removeFavoritePet(petId);
+    } else {
+      await getAllUser();
+      await getAllPet();
+      await getUser(currentUser.value.id);
+      getAllPetOfUser();
+    }
   } catch (error) {
     console.error("Failed to adopt pet:", error);
   }
@@ -275,10 +301,6 @@ const toggleFavorite = async (petId) => {
       // add to favorite pet of user
       await addFavoritePet(petId);
     }
-    await getAllUser();
-    await getAllPet();
-    await getUser(currentUser.value.id);
-    getAllPetOfUser();
   } catch (error) {
     console.log(error);
   }
@@ -301,6 +323,10 @@ const addFavoritePet = async (petId) => {
       favoriteBy: newFavoriteBy,
     },
   });
+  await getAllUser();
+  await getAllPet();
+  await getUser(currentUser.value.id);
+  getAllPetOfUser();
 };
 
 const removeFavoritePet = async (petId) => {
@@ -324,6 +350,11 @@ const removeFavoritePet = async (petId) => {
       favoriteBy: newFavoriteBy,
     },
   });
+
+  await getAllUser();
+  await getAllPet();
+  await getUser(currentUser.value.id);
+  getAllPetOfUser();
 };
 
 onMounted(() => {
