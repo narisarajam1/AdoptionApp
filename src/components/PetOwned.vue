@@ -6,7 +6,7 @@ const {
   params: { username },
 } = useRoute();
 
-const emit = defineEmits(["adoptPet"]);
+const emit = defineEmits(["adoptPet", "toggleFavoritePet"]);
 
 const props = defineProps({
   pets: Array,
@@ -18,6 +18,10 @@ const props = defineProps({
 
 const handleAdoptPet = (petId) => {
   emit("adoptPet", petId);
+};
+
+const handleToggleFavoritePet = (petId) => {
+  emit("toggleFavoritePet", petId);
 };
 </script>
 
@@ -41,7 +45,12 @@ const handleAdoptPet = (petId) => {
         <h1 class="w-fit mb-6 mx-auto text-4xl font-bold text-gray-700">
           Favorite Pets
         </h1>
-        <PetList :pets="petFavorite" :user="user" @adopt-pet="handleAdoptPet" />
+        <PetList
+          :pets="petFavorite"
+          :user="user"
+          @adopt-pet="handleAdoptPet"
+          @toggleFavoritePet="handleToggleFavoritePet"
+        />
       </div>
       <RouterLink
         :to="{ name: 'AddPet', params: { username: username } }"

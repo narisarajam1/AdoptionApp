@@ -7,34 +7,7 @@ const props = defineProps({
   user: Object,
 });
 
-const emits = defineEmits(["adoptPet"]);
-
-const toggleFavorite = async (petId) => {
-  try {
-    const petFavorited = props.pets.find((pet) => pet.id === petId);
-    const user = props.user;
-    let newFavorite = [];
-    let index = 0;
-    if (user.pets.favorite.includes(petFavorited.id)) {
-      // remove from favorite pet of user
-      newFavorite = user.pets.favorite;
-      index = newFavorite.findIndex((idPet) => idPet === pet.id);
-      newFavorite.splice(index, 1);
-    } else {
-      // add to favorite pet of user
-      newFavorite = user.pets.favorite;
-      newFavorite.push(petFavorited.id);
-    }
-    updateSomeData("users", user.id, {
-      pets: {
-        favorite: newFavorite,
-        ...user.pets,
-      },
-    });
-  } catch (error) {
-    console.log(error);
-  }
-};
+const emits = defineEmits(["adoptPet", "toggleFavoritePet"]);
 </script>
 
 <template>
@@ -77,7 +50,7 @@ const toggleFavorite = async (petId) => {
         </RouterLink>
         <button
           v-if="pet.status.ownedBy !== user?.id && !pet.status.isAdopted"
-          @click="toggleFavorite(pet.id)"
+          @click="$emit('toggleFavoritePet', pet.id)"
           class="self-center w-full py-2 hover:cursor-pointer transition duration-150"
           :class="pet.status.isFavorite ? 'bg-red-300' : 'bg-green-300'"
           type="button"

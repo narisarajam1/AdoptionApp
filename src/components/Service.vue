@@ -175,13 +175,11 @@ const addEditPet = async (isEditing, petId, pet, ageInput, ageUnit) => {
 const adoptPet = async (petId) => {
   try {
     const newAdoption = currentUser.value.pets.adoption;
-    const petToUpdate = pets.value.find((pet) => pet.id === petId);
-    petToUpdate.status.isAdopted = true;
     newAdoption.push(petId);
     updateSomeData("pets", petId, {
       status: {
         isAdopted: true,
-        ownedBy: petToUpdate.status.ownedBy,
+        ...petToUpdate.status,
       },
     });
     updateSomeData("users", currentUser.value.id, {
@@ -191,11 +189,41 @@ const adoptPet = async (petId) => {
       },
     });
     // use toggle favorite
-    
+    toggleFavorite(petId);
+  } catch (error) {
+    console.error("Failed to adopt pet:", error);
+  }
+};
+
+const toggleFavorite = async (petId) => {
+  try {
+    let newFavorite = [];
+    let index = 0;
+    if (
+      currentUser.value.pets.favorite.includes(petId) ||
+      currentUser.value.pets.adoption.includes(petId)
+    ) {
+      // remove from favorite pet of user
+      newFavorite = currentUser.value.pets.favorite;
+      index = newFavorite.findIndex((idPet) => idPet === petId);
+      if (index !== -1) {
+        newFavorite.splice(index, 1);
+      }
+    } else {
+      // add to favorite pet of user
+      newFavorite = currentUser.value.pets.favorite;
+      newFavorite.push(petId);
+    }
+    updateSomeData("users", currentUser.value.id, {
+      pets: {
+        favorite: newFavorite,
+        ...currentUser.value.pets,
+      },
+    });
     getAllPetOfUser();
     getAllPet();
   } catch (error) {
-    console.error("Failed to adopt pet:", error);
+    console.log(error);
   }
 };
 
@@ -221,6 +249,7 @@ console.log("adasdasd");
         @addEditPet="addEditPet"
         @deleteAccount="deleteAccount"
         @adoptPet="adoptPet"
+        @toggleFavoritePet="toggleFavorite"
       />
     </RouterView>
   </div>
