@@ -90,6 +90,16 @@ const deleteAccount = async (userId) => {
   }
 };
 
+const checkUsernameExists = async (username) => {
+  try {
+    const users = await getAllData("users");
+    return users.some(user => user.username === username);
+  } catch (error) {
+    console.error("Error checking username:", error);
+    return false;
+  }
+};
+
 // Pet
 const getAllPet = async () => {
   try {
@@ -274,6 +284,7 @@ console.log("adasdasd");
         :petAdoption="petAdoption"
         :petOwned="petOwned"
         :petFavorite="petFavorite"
+        :checkUsernameExists="checkUsernameExists"
         @validateUser="validateUser"
         @deletePet="deletePet"
         @addEditPet="addEditPet"
