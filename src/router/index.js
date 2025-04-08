@@ -22,11 +22,13 @@ const routes = [
     path: "/signup",
     name: "Signup",
     component: Signup,
+    props: { isEditMode: false },
   },
   {
     path: "/:username/account/edit",
     name: "EditUser",
     component: Signup,
+    props: { isEditMode: true },
   },
   {
     path: "/:username/home",

@@ -1,19 +1,17 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
-import { useRouter, useRoute } from "vue-router";
-import { getDataById } from "@/libs/api";
+import { useRouter } from "vue-router";
+import { createData, getDataById, updateAllData } from "@/libs/api";
+import { hashPassword, unhashPassword } from "@/libs/app.js";
 
-const router = useRouter();
-const route = useRoute();
-const step = ref(1);
-const isEditMode = ref(false);
-const userId = ref(null);
 const props = defineProps({
-  checkUsernameExists: Function,
   user: Object,
+  isEditMode: Boolean,
 });
 
-const emit = defineEmits(["saveUser", "updateUser"]);
+const router = useRouter();
+const step = ref(1);
+const userId = ref(null);
 
 //form1
 const firstname = ref("");
@@ -68,9 +66,7 @@ const errors = reactive({
 
 onMounted(async () => {
   userId.value = props.user.id;
-  if (statePage.value === "update") isEditMode.value = true;
   await fetchUserData();
-  console.log("adasdasd");
 });
 
 const fetchUserData = async () => {
@@ -94,9 +90,8 @@ const fetchUserData = async () => {
     email.value = userData.information.email || "";
 
     if (userData.password) {
-      // Note: We don't unhash password anymore, as this would be handled in the Service
-      password.value = "";
-      confirmPassword.value = "";
+      password.value = unhashPassword(userData.password);
+      confirmPassword.value = unhashPassword(userData.password);
     } else {
       password.value = "";
       confirmPassword.value = "";
@@ -132,7 +127,7 @@ const isFormValid = computed(() => {
 
   // Form 3 validation
   if (step.value === 3) {
-    if (isEditMode.value) {
+    if (props.isEditMode) {
       if (password.value.trim() !== "" || confirmPassword.value.trim() !== "") {
         return (
           username.value.trim() !== "" &&
@@ -232,8 +227,8 @@ const validateForm = () => {
     valid = false;
   }
 
-  if (!isEditMode.value || password.value.trim() !== "") {
-    if (password.value.trim() === "" && !isEditMode.value) {
+  if (!props.isEditMode || password.value.trim() !== "") {
+    if (password.value.trim() === "" && !props.isEditMode) {
       errors.password = "Password is required";
       valid = false;
     } else if (password.value.trim() !== "" && password.value.length < 8) {
@@ -241,7 +236,7 @@ const validateForm = () => {
       valid = false;
     }
 
-    if (confirmPassword.value.trim() === "" && !isEditMode.value) {
+    if (confirmPassword.value.trim() === "" && !props.isEditMode) {
       errors.confirmPassword = "Please confirm your password";
       valid = false;
     } else if (
@@ -316,7 +311,6 @@ const toggleConfirmPasswordVisibility = () => {
   showConfirmPassword.value = !showConfirmPassword.value;
 };
 
-// Updated to use emit to Service
 const saveUser = async () => {
   if (!validateForm()) {
     if (
@@ -343,11 +337,10 @@ const saveUser = async () => {
       return;
     }
   }
-
   try {
     const userData = {
       username: username.value,
-      password: password.value,
+      password: hashPassword(password.value),
       information: {
         firstname: firstname.value,
         lastname: lastname.value,
@@ -365,25 +358,20 @@ const saveUser = async () => {
           postCode: postCode.value,
         },
       },
+      pets: {
+        favorite: [],
+        adoption: [],
+        owned: [],
+      },
     };
-
-    const usernameExists = await props.checkUsernameExists(username.value);
-    if (usernameExists) {
-      errors.username =
-        "This username already exists, Please choose a different one.";
-      return;
-    }
-
-    const result = emit("saveUser", userData);
-    if (result && result.success) {
-      router.push({ name: "Login" });
-    }
+    const result = await createData("users", userData);
+    console.log("User created:", result);
+    router.push({ name: "Login" });
   } catch (error) {
     console.error("Error creating user:", error);
   }
 };
 
-// Updated to use emit to Service
 const updateUser = async () => {
   if (!validateForm()) {
     if (
@@ -410,11 +398,9 @@ const updateUser = async () => {
       return;
     }
   }
-
   try {
     const userData = {
       username: username.value,
-      password: password.value,
       information: {
         firstname: firstname.value,
         lastname: lastname.value,
@@ -434,30 +420,14 @@ const updateUser = async () => {
       },
     };
 
-    const currentUserData = await getDataById("users", userId.value);
-    if (currentUserData.username !== userData.username) {
-      const usernameExists = await props.checkUsernameExists(userData.username);
-      if (usernameExists) {
-        errors.username =
-          "This username already exists, Please choose a different one";
-        return;
-      }
+    if (password.value.trim() !== "") {
+      userData.password = hashPassword(password.value);
     }
-
-    emit("updateUser", userId.value, userData);
-    router.push(`/${username.value}/account`);
+    const result = await updateAllData("users", userId.value, userData);
+    console.log("User updated:", result);
+    router.push(`/${username.value}/accounts`);
   } catch (error) {
     console.error("Error updating user:", error);
-  }
-};
-const isEdit = () => {
-  if (isEditMode.value) {
-    isEditMode.value = !isEditMode.value;
-    statePage.value = "update";
-    router.push({ name: "AccountDetail", params: username });
-  } else {
-    statePage.value = "signup";
-    router.push({ name: "Login" });
   }
 };
 </script>
@@ -470,7 +440,14 @@ const isEdit = () => {
       class="flex w-full h-full overflow-hidden rounded-lg bg-white shadow-lg relative"
     >
       <button
-        @click="isEdit"
+        @click="
+          !isEditMode
+            ? $router.push({ name: 'Login' })
+            : $router.push({
+                name: 'AccountDetail',
+                params: { username: user.username },
+              })
+        "
         class="fixed top-4 right-4 z-50 bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-300 transition-colors hover:scale-110"
       >
         ✕ Close

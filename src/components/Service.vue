@@ -93,72 +93,6 @@ const deleteAccount = async (userId) => {
   }
 };
 
-const checkUsernameExists = async (username) => {
-  try {
-    const users = await getAllData("users");
-    return users.some((user) => user.username === username);
-  } catch (error) {
-    console.error("Error checking username:", error);
-    return false;
-  }
-};
-
-const saveUser = async (userData) => {
-  try {
-    const usernameExists = await checkUsernameExists(userData.username);
-    if (usernameExists) {
-      alert("This username already exists, Please choose a different one.");
-      return { success: false, error: "username_exists" };
-    }
-
-    const userDataToSave = {
-      username: userData.username,
-      password: hashPassword(userData.password),
-      information: userData.information,
-      pets: {
-        favorite: [],
-        adoption: [],
-        owned: [],
-      },
-    };
-
-    const result = await createData("users", userDataToSave);
-    console.log("User created:", result);
-    router.push({ name: "Login" });
-    return { success: true, data: result };
-  } catch (error) {
-    console.error("Error creating user:", error);
-    alert("Error creating user: " + error.message);
-    return { success: false, error: error };
-  }
-};
-
-const updateUser = async (userId, userData) => {
-  try {
-    const currentUserData = await getDataById("users", userId);
-    if (currentUserData.username !== userData.username) {
-      const usernameExists = await checkUsernameExists(userData.username);
-      if (usernameExists) {
-        return { success: false, error: "username_exists" };
-      }
-    }
-
-    const userDataToUpdate = {
-      username: userData.username,
-      information: userData.information,
-    };
-
-    if (userData.password && userData.password.trim() !== "") {
-      userDataToUpdate.password = hashPassword(userData.password);
-    }
-
-    const result = await updateSomeData("users", userId, userDataToUpdate);
-    return { success: true, data: result };
-  } catch (error) {
-    console.error("Error updating user:", error);
-    return { success: false, error: error };
-  }
-};
 
 // Pet
 const getAllPet = async () => {
@@ -374,15 +308,12 @@ onMounted(() => {
         :petAdoption="petAdoption"
         :petOwned="petOwned"
         :petFavorite="petFavorite"
-        :checkUsernameExists="checkUsernameExists"
         @validateUser="validateUser"
         @deletePet="deletePet"
         @addEditPet="addEditPet"
         @deleteAccount="deleteAccount"
         @adoptPet="adoptPet"
         @toggleFavoritePet="toggleFavorite"
-        @saveUser="saveUser"
-        @updateUser="updateUser"
       />
     </RouterView>
   </div>
