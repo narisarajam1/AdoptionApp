@@ -1,55 +1,57 @@
-<h1>Project : Pet Adoption  System</h1>
+<h1 align="center">Project : Pet Adoption  System</h1>
 <h2>Description of system</h2>
 <p>เป็นระบบที่ช่วยให้ User สามารถหาบ้านใหม่ให้สัตว์เลี้ยง หรือค้นหาสัตว์เลี้ยงที่ต้องการรับเลี้ยงได้อย่างสะดวก</p>
 <hr>
-<h2>รายการ feature / page ของ system</h2>
-<h3>User</h3>
+<h2>รายการ feature & page ของ system</h2>
+<h3>ส่วน Libs</h3>
 <ul>
-  <li>create account user</li>
-  <li>update information of account user ( ex: name, address, ... )</li>
-  <li>delete account user</li>
-  <li>get all account user</li>
-  <li>validate username / password of user before login to system</li>
-  <li>search information of pet ( ex: search by category, breed, ... )</li>
+  <li>
+    api.js
+  </li>
+  <li>
+    app.js
+  </li>
 </ul>
-<h3>Pet</h3>
+<h3>ส่วน router</h3>
 <ul>
-  <li>favorite pet ( add / remove )</li>
-  <li>show pet that available in system </li>
-  <li>add pet into system for adoption by user</li>
-  <li>delete information of pet by user </li>
-  <li>update information of pet by user </li>
-  <li>update status of pet that already adopted</li>
+  <li>
+    index.js
+  </li>
 </ul>
-<h3>Page</h3>
+<h3>ส่วน components</h3>
 <ul>
-  <li>login page</li>
-  <li>signup page </li>
-  <li>home page</li>
-  <li>account of user page</li>
-  <li>edit information of account user page</li>
-  <li>edit information of pet page</li>
-  <li>favorite pet page</li>
+  <li>
+    AccountDetail
+  </li>
+  <li>
+    AddEditPet
+  </li>
+  <li>
+    Header
+  </li>
+  <li>
+    Home
+  </li>
+  <li>
+    Login
+  </li>
+  <li>
+    PetDetail
+  </li>
+  <li>
+    PetList
+  </li>
+  <li>
+    PetOwned
+  </li>
+  <li>
+    Service
+  </li>
+  <li>
+    Signup
+  </li>
 </ul>
-<h3>Libs</h3>
-<h4>app.js</h4>
-<ul>
-  <li>hash password</li>
-  <li>compare password</li>
-</ul>
-<h4>api.js</h4>
-<ul>
-  <li>get all data</li>
-  <li>get data by id</li>
-  <li>create data</li>
-  <li>update some data</li>
-  <li>update all data</li>
-  <li>delete data</li>
-</ul>
-<h3>Others</h3>
-<ul>
-  <li>router</li>
-</ul>
+
 <hr>
 <h2>สมาชิก</h2>
 <table>
@@ -162,7 +164,7 @@
     <td>-</td>
     <td>Add favorite page and some feature in page</td>
     <td>Continue favorite page and do show pet that available in system , create data function</td>
-    <td>Add account user page / favorite pet ( add / remove)</td>
+    <td>Add account user page / favorite pet ( add / remove) / update status of pet that already adopted / map account user from AccountDetail page to the same user when login</td>
   </tr>
 
   <tr>
