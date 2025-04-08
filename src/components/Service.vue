@@ -361,7 +361,6 @@ const removeFavoritePet = async (petId) => {
 onMounted(async () => {
   await getAllPet();
   await getAllUser();
-  console.log("onmounted");
 });
 </script>
 
