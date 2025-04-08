@@ -1,7 +1,10 @@
-<h1 align="center">Project : Pet Adoption  System</h1>
+[คู่มือการใช้งาน (1).pdf](https://github.com/user-attachments/files/19655007/1.pdf)[คู่มือการใช้งาน (1).pdf](https://github.com/user-attachments/files/19654999/1.pdf)<h1 align="center">Project : Pet Adoption  System</h1>
 <h2>Description of system</h2>
 <p>เป็นระบบที่ช่วยให้ User สามารถหาบ้านใหม่ให้สัตว์เลี้ยง หรือค้นหาสัตว์เลี้ยงที่ต้องการรับเลี้ยงได้อย่างสะดวก</p>
 <hr>
+  <h3>การใช้งานแอพลิเคชั่น</h3>
+  <a href="https://github.com/user-attachments/files/19655018/1.pdf">คู่มือการใช้งานแอพลิเคชั่น</a>
+  <br>
 <h2>รายการ feature & page ของ system</h2>
 <h3>ส่วน Libs</h3>
 <ul>
