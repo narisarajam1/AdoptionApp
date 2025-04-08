@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUpdated } from "vue";
 import {
   getAllData,
   getDataById,
@@ -10,6 +10,7 @@ import {
 import { useRouter } from "vue-router";
 import { hashPassword } from "@/libs/app";
 
+onUpdated(() => console.log("updated"));
 const router = useRouter();
 const pets = ref([]);
 const users = ref([]);
@@ -22,6 +23,14 @@ const petFavorite = ref([]);
 const getAllUser = async () => {
   try {
     users.value = await getAllData("users");
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const getUser = async (userId) => {
+  try {
+    currentUser.value = await getDataById("users", userId);
   } catch (error) {
     console.log(error);
   }
@@ -82,15 +91,6 @@ const deleteAccount = async (userId) => {
 };
 
 // Pet
-const getPet = async (petId) => {
-  try {
-    const pet = getDataById("pets", petId);
-    return pet;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
 const getAllPet = async () => {
   try {
     pets.value = await getAllData("pets");
@@ -174,22 +174,24 @@ const addEditPet = async (isEditing, petId, pet, ageInput, ageUnit) => {
 
 const adoptPet = async (petId) => {
   try {
-    const newAdoption = currentUser.value.pets.adoption;
-    newAdoption.push(petId);
-    updateSomeData("pets", petId, {
+    const newAdoption = [...currentUser.value.pets.adoption, petId];
+    await updateSomeData("pets", petId, {
       status: {
         isAdopted: true,
         ...petToUpdate.status,
       },
     });
-    updateSomeData("users", currentUser.value.id, {
+    await updateSomeData("users", currentUser.value.id, {
       pets: {
         ...currentUser.value.pets,
         adoption: newAdoption,
       },
     });
     // use toggle favorite
-    toggleFavorite(petId);
+    await getAllUser();
+    await getAllPet();
+    await getUser(currentUser.value.id);
+    getAllPetOfUser();
   } catch (error) {
     console.error("Failed to adopt pet:", error);
   }
@@ -197,34 +199,62 @@ const adoptPet = async (petId) => {
 
 const toggleFavorite = async (petId) => {
   try {
-    let newFavorite = [];
-    let index = 0;
-    if (
-      currentUser.value.pets.favorite.includes(petId) ||
-      currentUser.value.pets.adoption.includes(petId)
-    ) {
+    if (currentUser.value.pets.favorite.includes(petId)) {
       // remove from favorite pet of user
-      newFavorite = currentUser.value.pets.favorite;
-      index = newFavorite.findIndex((idPet) => idPet === petId);
-      if (index !== -1) {
-        newFavorite.splice(index, 1);
-      }
+      await removeFavoritePet(petId);
     } else {
       // add to favorite pet of user
-      newFavorite = currentUser.value.pets.favorite;
-      newFavorite.push(petId);
+      await addFavoritePet(petId);
     }
-    updateSomeData("users", currentUser.value.id, {
-      pets: {
-        favorite: newFavorite,
-        ...currentUser.value.pets,
-      },
-    });
+    await getAllUser();
+    await getAllPet();
+    await getUser(currentUser.value.id);
     getAllPetOfUser();
-    getAllPet();
   } catch (error) {
     console.log(error);
   }
+};
+
+const addFavoritePet = async (petId) => {
+  const pet = pets.value.find((pet) => pet.id === petId);
+  const newFavorite = [...currentUser.value.pets.favorite, petId];
+  const newFavoriteBy = [...pet.status.favoriteBy, currentUser.value.id];
+  await updateSomeData("users", currentUser.value.id, {
+    pets: {
+      ...currentUser.value.pets,
+      favorite: newFavorite,
+    },
+  });
+
+  await updateSomeData("pets", petId, {
+    status: {
+      ...pet.status,
+      favoriteBy: newFavoriteBy,
+    },
+  });
+};
+
+const removeFavoritePet = async (petId) => {
+  const pet = pets.value.find((pet) => pet.id === petId);
+  const newFavorite = currentUser.value.pets.favorite.filter(
+    (id) => id !== petId
+  );
+  const newFavoriteBy = pet.status.favoriteBy.filter(
+    (id) => id !== currentUser.value.id
+  );
+  await updateSomeData("users", currentUser.value.id, {
+    pets: {
+      ...currentUser.value.pets,
+      favorite: newFavorite,
+    },
+  });
+
+  await updateSomeData("pets", petId, {
+    status: {
+      ...pet.status,
+      favoriteBy: newFavoriteBy,
+    },
+  });
 };
 
 onMounted(() => {

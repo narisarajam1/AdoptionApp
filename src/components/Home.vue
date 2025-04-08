@@ -44,9 +44,13 @@ const filterSpecies = () => {
   }
 };
 
-const emit = defineEmits(["adoptPet"]);
+const emit = defineEmits(["adoptPet", "toggleFavoritePet"]);
 const handleAdoptPet = (petId) => {
   emit("adoptPet", petId);
+};
+
+const handleToggleFavoritePet = (petId) => {
+  emit("toggleFavoritePet", petId);
 };
 </script>
 
@@ -103,7 +107,12 @@ const handleAdoptPet = (petId) => {
             <p>{{ specie }}</p>
           </div>
         </div>
-        <PetList :pets="currentPets" :user="user" @adopt-pet="handleAdoptPet" />
+        <PetList
+          :pets="currentPets"
+          :user="user"
+          @adopt-pet="handleAdoptPet"
+          @toggleFavoritePet="handleToggleFavoritePet"
+        />
       </div>
     </main>
   </div>

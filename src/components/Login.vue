@@ -14,13 +14,13 @@ const emits = defineEmits(["validateUser"]);
       <h1 class="text-5xl font-extrabold hover:cursor-default">Login</h1>
       <div class="input-group flex flex-col items-center w-full space-y-6">
         <input
-          v-model="username"
+          v-model.trim="username"
           type="text"
           placeholder="Username"
           class="w-72 px-3 py-1 border rounded-2xl"
         />
         <input
-          v-model="password"
+          v-model.trim="password"
           type="password"
           placeholder="Password"
           class="w-72 px-3 py-1 border rounded-2xl"

@@ -23,9 +23,15 @@
         }
       },
       "pets": {
-        "favorite": ["2", "1"],
+        "favorite": [
+          "1",
+          "2",
+          "3"
+        ],
         "adoption": [],
-        "owned": ["6"]
+        "owned": [
+          "6"
+        ]
       }
     },
     {
@@ -53,7 +59,10 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["4", "5"]
+        "owned": [
+          "4",
+          "5"
+        ]
       }
     },
     {
@@ -108,7 +117,7 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": ["3"],
+        "adoption": [],
         "owned": []
       }
     },
@@ -135,9 +144,13 @@
         }
       },
       "pets": {
-        "favorite": ["1"],
+        "favorite": [
+          "1"
+        ],
         "adoption": [],
-        "owned": ["3"]
+        "owned": [
+          "3"
+        ]
       }
     },
     {
@@ -169,6 +182,7 @@
       }
     },
     {
+      "id": "f4cb",
       "username": "BPAVEEPAT",
       "information": {
         "firstname": "Paveepat",
@@ -186,9 +200,7 @@
           "country": "Thailand",
           "postCode": "11120"
         }
-      },
-      "password": "3m7o3n8b5e1r1r5y123",
-      "id": "f4cb"
+      }
     }
   ],
   "pets": [
@@ -202,9 +214,11 @@
       "behavior": "friendly, playful",
       "training": "basic commands, house-trained",
       "status": {
-        "isAdopted": true,
-        "ownedBy": "3",
-        "favoriteBy": []
+        "favoriteBy": [
+          "1"
+        ],
+        "isAdopted": false,
+        "ownedBy": "3"
       },
       "history": {
         "health": "good",
@@ -224,9 +238,11 @@
       "behavior": "curious, independent",
       "training": "litter-trained",
       "status": {
-        "isAdopted": true,
-        "ownedBy": "4",
-        "favoriteBy": []
+        "favoriteBy": [
+          "1"
+        ],
+        "isAdopted": false,
+        "ownedBy": "4"
       },
       "history": {
         "health": "good",
@@ -246,9 +262,11 @@
       "behavior": "loyal, calm",
       "training": "basic commands",
       "status": {
-        "isAdopted": true,
-        "ownedBy": "5",
-        "favoriteBy": []
+        "favoriteBy": [
+          "1"
+        ],
+        "isAdopted": false,
+        "ownedBy": "5"
       },
       "history": {
         "health": "minor skin allergy",
@@ -268,9 +286,9 @@
       "behavior": "talkative, energetic",
       "training": "basic tricks",
       "status": {
-        "isAdopted": true,
-        "ownedBy": "2",
-        "favoriteBy": []
+        "favoriteBy": [],
+        "isAdopted": false,
+        "ownedBy": "2"
       },
       "history": {
         "health": "excellent",
@@ -290,7 +308,7 @@
       "behavior": "shy, gentle",
       "training": "litter-trained",
       "status": {
-        "isAdopted": true,
+        "isAdopted": false,
         "ownedBy": "2",
         "favoriteBy": []
       },

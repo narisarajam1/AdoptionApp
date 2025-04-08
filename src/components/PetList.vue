@@ -1,6 +1,5 @@
 <script setup>
 import { RouterLink } from "vue-router";
-import { updateSomeData } from "@/libs/api";
 
 const props = defineProps({
   pets: Array,
@@ -52,7 +51,11 @@ const emits = defineEmits(["adoptPet", "toggleFavoritePet"]);
           v-if="pet.status.ownedBy !== user?.id && !pet.status.isAdopted"
           @click="$emit('toggleFavoritePet', pet.id)"
           class="self-center w-full py-2 hover:cursor-pointer transition duration-150"
-          :class="pet.status.isFavorite ? 'bg-red-300' : 'bg-green-300'"
+          :class="
+            pet.status.favoriteBy.includes(user.id)
+              ? 'bg-red-300'
+              : 'bg-green-300'
+          "
           type="button"
         >
           <span class="hover:text-white hover:font-black">{{
