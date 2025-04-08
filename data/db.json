@@ -23,9 +23,14 @@
         }
       },
       "pets": {
-        "favorite": ["2", "1"],
+        "favorite": [
+          "2",
+          "1"
+        ],
         "adoption": [],
-        "owned": ["6"]
+        "owned": [
+          "6"
+        ]
       }
     },
     {
@@ -53,7 +58,10 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["4", "5"]
+        "owned": [
+          "4",
+          "5"
+        ]
       }
     },
     {
@@ -108,7 +116,9 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": ["3"],
+        "adoption": [
+          "3"
+        ],
         "owned": []
       }
     },
@@ -135,9 +145,13 @@
         }
       },
       "pets": {
-        "favorite": ["1"],
+        "favorite": [
+          "1"
+        ],
         "adoption": [],
-        "owned": ["3"]
+        "owned": [
+          "3"
+        ]
       }
     },
     {
