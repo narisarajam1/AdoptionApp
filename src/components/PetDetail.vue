@@ -39,7 +39,7 @@ onMounted(() => {
           Pet Details
         </h1>
         <img
-          src=""
+          :src="`/animal/${pet.species}/${pet.breed}.jpg`"
           alt="pet-img"
           class="w-500 h-fit object-cover rounded-lg border"
         />
@@ -72,13 +72,7 @@ onMounted(() => {
 
               <div class="font-semibold text-pink-600">Status:</div>
               <div class="text-gray-900 text-lg font-medium">
-                {{
-                  pet.status?.isAdopted
-                    ? deletePet
-                      ? "adopted"
-                      : "available"
-                    : null
-                }}
+                {{ pet.status?.isAdopted ? "adopted" : "available" }}
               </div>
 
               <div class="font-semibold text-pink-600">Behavior:</div>
@@ -124,7 +118,7 @@ onMounted(() => {
           </div>
         </div>
         <div
-          v-if="pet.status?.ownedBy === user.id"
+          v-if="pet.status?.ownedBy === user.id && !pet.status.isAdopted"
           class="flex justify-between items-center pt-7"
         >
           <RouterLink

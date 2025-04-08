@@ -5,7 +5,6 @@ import { useRoute } from "vue-router";
 const props = defineProps({
   pets: Array,
   user: Object,
-  
 });
 const emits = defineEmits(["deleteAccount"]);
 const {
@@ -14,7 +13,7 @@ const {
 </script>
 
 <template>
-  <Header />
+  <Header :username="username" />
   <div
     class="account-detail w-full mx-auto bg-pink-100 shadow-lg rounded-lg p-8 flex flex-col items-center"
   >
@@ -59,12 +58,12 @@ const {
 
           <div class="font-semibold text-pink-600">Birthday:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.dob }}
+            {{ user.information?.birthday }}
           </div>
 
           <div class="font-semibold text-pink-600">Phone:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.telephone }}
+            {{ user.information?.phone }}
           </div>
 
           <div class="font-semibold text-pink-600">Email:</div>
@@ -99,7 +98,7 @@ const {
 
           <div class="font-semibold text-pink-500">Post code:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.address?.postCode }}
+            {{ user.information?.address?.zipcode }}
           </div>
         </div>
       </div>

@@ -1,40 +1,6 @@
 {
   "users": [
     {
-      "id": "1",
-      "username": "john_doe",
-      "password": "123456",
-      "information": {
-        "firstname": "John",
-        "lastname": "Doe",
-        "nickname": "Johnny",
-        "age": 34,
-        "career": "Software Engineer",
-        "gender": "Male",
-        "birthday": "1990-05-15",
-        "phone": "+1-555-1234",
-        "email": "johndoe@gmail.com",
-        "address": {
-          "street": "123 Main St",
-          "city": "Los Angeles",
-          "state": "California",
-          "zipcode": 90001,
-          "country": "USA"
-        }
-      },
-      "pets": {
-        "favorite": [
-          "1",
-          "2",
-          "3"
-        ],
-        "adoption": [],
-        "owned": [
-          "6"
-        ]
-      }
-    },
-    {
       "id": "2",
       "username": "jane_smith",
       "password": "123456",
@@ -59,10 +25,7 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": [
-          "4",
-          "5"
-        ]
+        "owned": ["5"]
       }
     },
     {
@@ -144,68 +107,15 @@
         }
       },
       "pets": {
-        "favorite": [
-          "1"
-        ],
-        "adoption": [],
-        "owned": [
-          "3"
-        ]
-      }
-    },
-    {
-      "id": "6",
-      "username": "olivia_w",
-      "password": "123456",
-      "information": {
-        "firstname": "Olivia",
-        "lastname": "Wilson",
-        "nickname": "Liv",
-        "age": 30,
-        "career": "Data Scientist",
-        "gender": "Female",
-        "birthday": "1995-09-18",
-        "phone": "+1-555-3456",
-        "email": "oliviaw@gmail.com",
-        "address": {
-          "street": "987 Spruce St",
-          "city": "Seattle",
-          "state": "Washington",
-          "zipcode": 98101,
-          "country": "USA"
-        }
-      },
-      "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": []
-      }
-    },
-    {
-      "id": "f4cb",
-      "username": "BPAVEEPAT",
-      "information": {
-        "firstname": "Paveepat",
-        "lastname": "Thaitiemsing",
-        "nickname": "Baimon",
-        "dob": "2005-04-21",
-        "career": "Student",
-        "gender": "Female",
-        "telephone": "0967394422",
-        "email": "paveepat.33@gmail.com",
-        "address": {
-          "street": "Bond",
-          "city": "Muangthong Thani",
-          "state": "Bangkok",
-          "country": "Thailand",
-          "postCode": "11120"
-        }
+        "owned": ["3"]
       }
     }
   ],
   "pets": [
     {
-      "id": "1",
+      "id": "qwe1",
       "name": "Bella",
       "species": "dog",
       "breed": "Golden Retriever",
@@ -214,9 +124,7 @@
       "behavior": "friendly, playful",
       "training": "basic commands, house-trained",
       "status": {
-        "favoriteBy": [
-          "1"
-        ],
+        "favoriteBy": [],
         "isAdopted": false,
         "ownedBy": "3"
       },
@@ -229,7 +137,7 @@
       }
     },
     {
-      "id": "2",
+      "id": "wsd2",
       "name": "Whiskers",
       "species": "cat",
       "breed": "Siamese",
@@ -238,10 +146,8 @@
       "behavior": "curious, independent",
       "training": "litter-trained",
       "status": {
-        "favoriteBy": [
-          "1"
-        ],
-        "isAdopted": false,
+        "favoriteBy": [],
+        "isAdopted": true,
         "ownedBy": "4"
       },
       "history": {
@@ -253,7 +159,7 @@
       }
     },
     {
-      "id": "3",
+      "id": "asd3",
       "name": "Rocky",
       "species": "dog",
       "breed": "Bulldog",
@@ -262,9 +168,7 @@
       "behavior": "loyal, calm",
       "training": "basic commands",
       "status": {
-        "favoriteBy": [
-          "1"
-        ],
+        "favoriteBy": [],
         "isAdopted": false,
         "ownedBy": "5"
       },
@@ -277,29 +181,7 @@
       }
     },
     {
-      "id": "4",
-      "name": "Coco",
-      "species": "bird",
-      "breed": "Parrot",
-      "age": "1 years",
-      "gender": "female",
-      "behavior": "talkative, energetic",
-      "training": "basic tricks",
-      "status": {
-        "favoriteBy": [],
-        "isAdopted": false,
-        "ownedBy": "2"
-      },
-      "history": {
-        "health": "excellent",
-        "neutering": "not applicable",
-        "vaccination": "not required",
-        "surgical": "none",
-        "specialCare": "none"
-      }
-    },
-    {
-      "id": "5",
+      "id": "4675",
       "name": "Nibbles",
       "species": "rabbit",
       "breed": "Netherland Dwarf",
@@ -318,28 +200,6 @@
         "vaccination": "not required",
         "surgical": "none",
         "specialCare": "none"
-      }
-    },
-    {
-      "id": "6",
-      "name": "Snuffy",
-      "species": "snake",
-      "breed": "Corn Snake",
-      "age": "2 years",
-      "gender": "female",
-      "behavior": "calm, non-aggressive",
-      "training": "handled regularly",
-      "status": {
-        "isAdopted": false,
-        "ownedBy": "1",
-        "favoriteBy": []
-      },
-      "history": {
-        "health": "bad",
-        "neutering": "not applicable",
-        "vaccination": "not required",
-        "surgical": "none",
-        "specialCare": "temperature-controlled habitat"
       }
     }
   ]
