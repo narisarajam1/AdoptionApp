@@ -1,7 +1,7 @@
 <script setup>
 import Header from "./Header.vue";
 import PetList from "./PetList.vue";
-import { ref, watch, onUpdated } from "vue";
+import { ref, onUpdated } from "vue";
 import { useRoute } from "vue-router";
 const {
   params: { username },
@@ -55,14 +55,6 @@ const handleToggleFavoritePet = (petId) => {
 onUpdated(() => {
   currentPets.value = props.pets;
 });
-// watch(
-//   () => props.pets,
-//   (newPet) => {
-//     console.log("ค่าเปลี่ยนแปลง");
-//     currentPets.value = newPet;
-//   },
-//   { immediate: true }
-// );
 </script>
 
 <template>
