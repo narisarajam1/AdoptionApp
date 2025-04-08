@@ -1,8 +1,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import { createData, getDataById, updateAllData } from "@/libs/api";
-import { hashPassword, unhashPassword } from "@/libs/app.js";
+import { getDataById } from "@/libs/api";
 
 const router = useRouter();
 const route = useRoute();
@@ -12,6 +11,8 @@ const userId = ref(null);
 const props = defineProps({
   checkUsernameExists: Function
 });
+
+const emit = defineEmits(['saveUser', 'updateUser']);
 
 //form1
 const firstname = ref("");
@@ -93,8 +94,9 @@ const fetchUserData = async () => {
     email.value = userData.information.email || "";
 
     if (userData.password) {
-      password.value = unhashPassword(userData.password);
-      confirmPassword.value = unhashPassword(userData.password);
+      // Note: We don't unhash password anymore, as this would be handled in the Service
+      password.value = "";
+      confirmPassword.value = "";
     } else {
       password.value = "";
       confirmPassword.value = "";
@@ -314,6 +316,7 @@ const toggleConfirmPasswordVisibility = () => {
   showConfirmPassword.value = !showConfirmPassword.value;
 };
 
+// Updated to use emit to Service
 const saveUser = async () => {
   if (!validateForm()) {
     if (
@@ -340,16 +343,11 @@ const saveUser = async () => {
       return;
     }
   }
+  
   try {
-    const usernameExists = await props.checkUsernameExists(username.value);
-    if (usernameExists) {
-      errors.username = "This username already exists, Please choose a different one.";
-      return;
-    }
-
     const userData = {
       username: username.value,
-      password: hashPassword(password.value),
+      password: password.value,
       information: {
         firstname: firstname.value,
         lastname: lastname.value,
@@ -366,21 +364,26 @@ const saveUser = async () => {
           country: country.value,
           postCode: postCode.value,
         },
-      },
-      pets: {
-        favorite: [],
-        adoption: [],
-        owned: [],
-      },
+      }
     };
-    const result = await createData("users", userData);
-    console.log("User created:", result);
-    router.push({ name: "Login" });
+
+    const usernameExists = await props.checkUsernameExists(username.value);
+    if (usernameExists) {
+      errors.username = "This username already exists, Please choose a different one.";
+      return;
+    }
+
+    
+    const result = emit('saveUser', userData);
+    if (result && result.success) {
+      router.push({ name: "Login" });
+    }
   } catch (error) {
     console.error("Error creating user:", error);
   }
 };
 
+// Updated to use emit to Service
 const updateUser = async () => {
   if (!validateForm()) {
     if (
@@ -407,17 +410,11 @@ const updateUser = async () => {
       return;
     }
   }
+  
   try {
-    const currentUserData = await getDataById("users", userId.value);
-    if (currentUserData.username !== username.value) {
-      const usernameExists = await props.checkUsernameExists(username.value);
-      if (usernameExists) {
-        errors.username = "This username already exists, Please choose a different one";
-        return;
-      }
-    }
     const userData = {
       username: username.value,
+      password: password.value,
       information: {
         firstname: firstname.value,
         lastname: lastname.value,
@@ -434,14 +431,19 @@ const updateUser = async () => {
           country: country.value,
           postCode: postCode.value,
         },
-      },
+      }
     };
-
-    if (password.value.trim() !== "") {
-      userData.password = hashPassword(password.value);
+    
+    const currentUserData = await getDataById("users", userId.value);
+    if (currentUserData.username !== userData.username) {
+      const usernameExists = await props.checkUsernameExists(userData.username);
+      if (usernameExists) {
+        errors.username = "This username already exists, Please choose a different one";
+        return;
+      }
     }
-    const result = await updateAllData("users", userId.value, userData);
-    console.log("User updated:", result);
+
+    emit('updateUser', userId.value, userData);
     router.push(`/${username.value}/accounts`);
   } catch (error) {
     console.error("Error updating user:", error);
