@@ -164,7 +164,7 @@
     <td>-</td>
     <td>Add favorite page and some feature in page</td>
     <td>Continue favorite page and do show pet that available in system , create data function</td>
-    <td>Add account user page / favorite pet ( add / remove)</td>
+    <td>Add account user page / favorite pet ( add / remove) / update status of pet that already adopted / map account user from AccountDetail page to the same user when login</td>
   </tr>
 
   <tr>
