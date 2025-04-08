@@ -9,6 +9,9 @@ const route = useRoute();
 const step = ref(1);
 const isEditMode = ref(false);
 const userId = ref(null);
+const props = defineProps({
+  checkUsernameExists: Function
+});
 
 //form1
 const firstname = ref("");
@@ -338,6 +341,12 @@ const saveUser = async () => {
     }
   }
   try {
+    const usernameExists = await props.checkUsernameExists(username.value);
+    if (usernameExists) {
+      errors.username = "This username already exists, Please choose a different one.";
+      return;
+    }
+
     const userData = {
       username: username.value,
       password: hashPassword(password.value),
@@ -399,6 +408,14 @@ const updateUser = async () => {
     }
   }
   try {
+    const currentUserData = await getDataById("users", userId.value);
+    if (currentUserData.username !== username.value) {
+      const usernameExists = await props.checkUsernameExists(username.value);
+      if (usernameExists) {
+        errors.username = "This username already exists, Please choose a different one";
+        return;
+      }
+    }
     const userData = {
       username: username.value,
       information: {
