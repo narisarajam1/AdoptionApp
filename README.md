@@ -6,54 +6,129 @@
   <a href="https://github.com/user-attachments/files/19655304/Pet.Adoption.Web.pdf">คู่มือการใช้งานแอพลิเคชั่น</a>
   <br>
 <h2>รายการ feature & page ของ system</h2>
-<h3>ส่วน Libs</h3>
+<h3>Components</h3>
 <ul>
-  <li>
-    api.js
+  <li><b>
+    AccountDetail</b>
+    <ul>
+      <li></li>
+    </ul>
   </li>
-  <li>
-    app.js
+  <li><b>
+    AddEditPet</b>
+    <ul>
+      <li></li>
+    </ul>
+  </li>
+  <li><b>
+    Header</b>
+    <ul>
+      <li></li>
+    </ul>
+  </li>
+  <li><b>
+    Home</b>
+    <ul>
+      <li></li>
+    </ul>
+  </li>
+  <li><b>
+    Login</b>
+    <ul>
+      <li></li>
+    </ul>
+  </li>
+  <li><b>
+    PetDetail</b>
+    <ul>
+      <li></li>
+    </ul>
+  </li>
+  <li><b>
+    PetList</b>
+    <ul>
+      <li></li>
+    </ul>
+  </li>
+  <li><b>
+    PetOwned</b>
+    <ul>
+      <li></li>
+    </ul>
+  </li>
+  <li><b>
+    Service</b>
+    <ul>
+      <li></li>
+    </ul>
+  </li>
+  <li><b>
+    Signup</b>
+    <ul>
+      <li></li>
+    </ul>
   </li>
 </ul>
-<h3>ส่วน router</h3>
-<ul>
-  <li>
-    index.js
-  </li>
-</ul>
-<h3>ส่วน components</h3>
-<ul>
-  <li>
-    AccountDetail
-  </li>
-  <li>
-    AddEditPet
-  </li>
-  <li>
-    Header
-  </li>
-  <li>
-    Home
-  </li>
-  <li>
-    Login
-  </li>
-  <li>
-    PetDetail
-  </li>
-  <li>
-    PetList
-  </li>
-  <li>
-    PetOwned
-  </li>
-  <li>
-    Service
-  </li>
-  <li>
-    Signup
-  </li>
-</ul>
+<h3>แหล่งข้อมูลอ้างอิงหรือเป็นแรงบันดาลใจในการพัฒนาแอปพลิเคชัน ให้ระบุให้ชัดเจนว่าแต่ละแหล่งอ้างอิงใช้ตรงส่วนใดของแอปพลิเคชัน </h3>
+
+### 1. เกมที่มีแนวคิดคล้ายกัน
+- 
+- 
+- 
+
+#### 🛠 การนำไปใช้ในแอป:
+- 
+- 
+- 
+
+---
+
+### 2. หลักการออกแบบ UX/UI 
+-
+- 
+
+#### 🛠 การนำไปใช้ในแอป:
+- 
+- 
+- 
+
+---
+
+### 3. แหล่งอ้างอิงด้านเสียงและเอฟเฟกต์
+- 
+#### 🛠 การนำไปใช้ในแอป:
+- 
+- 
+
+---
+
+### 4. การพัฒนาระบบสุ่มและตรวจคำตอบ
+- 
+- 
+
+#### 🛠 การนำไปใช้ในแอป:
+- 
+- 
+
+---
+
+### 5. หลักการพัฒนา Web 
+- 
+- 
+
+#### 🛠 การนำไปใช้ในแอป:
+- 
+- 
+- 
+
+---
+
+### 6. การออกแบบระบบสี และ UI
+- 
+-
+
+#### 🛠 การนำไปใช้ในแอป:
+- 
 
 <hr>
 <h2>สมาชิก</h2>
@@ -188,3 +263,5 @@
     </td>
   </tr>
 </table>
+
+
