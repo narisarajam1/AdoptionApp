@@ -1,7 +1,9 @@
 <script setup>
 import Header from "./Header.vue";
 import { useRoute } from "vue-router";
-
+defineOptions({
+  inheritAttrs: false,
+});
 const props = defineProps({
   pets: Array,
   user: Object,
@@ -63,7 +65,7 @@ const {
 
           <div class="font-semibold text-pink-600">Phone:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.phone }}
+            {{ user.information?.telephone }}
           </div>
 
           <div class="font-semibold text-pink-600">Email:</div>

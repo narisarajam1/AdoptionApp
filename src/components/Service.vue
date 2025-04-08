@@ -294,7 +294,6 @@ const removeFavoritePet = async (petId) => {
 onMounted(() => {
   getAllPet();
   getAllUser();
-  console.log("asdasdasdas");
 });
 </script>
 
