@@ -1,7 +1,7 @@
 <script setup>
 import Header from "./Header.vue";
 import PetList from "./PetList.vue";
-import { ref, onUpdated } from "vue";
+import { ref, watch } from "vue";
 import { useRoute } from "vue-router";
 const {
   params: { username },
@@ -52,9 +52,15 @@ const handleAdoptPet = (petId) => {
 const handleToggleFavoritePet = (petId) => {
   emit("toggleFavoritePet", petId);
 };
-onUpdated(() => {
-  currentPets.value = props.pets;
-});
+
+watch(
+  props.pets,
+  (newPet) => {
+    currentPets.value = newPet;
+  },
+  { immediate: true }
+);
+
 </script>
 
 <template>

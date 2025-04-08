@@ -6,6 +6,7 @@ import {
   deleteData,
   updateSomeData,
   createData,
+  updateAllData,
 } from "@/libs/api";
 
 import { useRouter } from "vue-router";
@@ -100,6 +101,63 @@ const checkUsernameExists = async (username) => {
   } catch (error) {
     console.error("Error checking username:", error);
     return false;
+  }
+};
+
+const saveUser = async (userData) => {
+  try {
+    const usernameExists = await checkUsernameExists(userData.username);
+    if (usernameExists) {
+      alert("This username already exists, Please choose a different one.");
+      return { success: false, error: "username_exists" };
+    }
+
+    const userDataToSave = {
+      username: userData.username,
+      password: hashPassword(userData.password),
+      information: userData.information,
+      pets: {
+        favorite: [],
+        adoption: [],
+        owned: [],
+      },
+    };
+
+    const result = await createData("users", userDataToSave);
+    console.log("User created:", result);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error("Error creating user:", error);
+    alert("Error creating user: " + error.message);
+    return { success: false, error: error };
+  }
+};
+
+const updateUser = async (userId, userData) => {
+  try {
+    const currentUserData = await getDataById("users", userId);
+    if (currentUserData.username !== userData.username) {
+      const usernameExists = await checkUsernameExists(userData.username);
+      if (usernameExists) {
+        return { success: false, error: "username_exists" };
+      }
+    }
+
+    const userDataToUpdate = {
+      username: userData.username,
+      information: userData.information,
+    };
+
+    if (userData.password && userData.password.trim() !== "") {
+      userDataToUpdate.password = hashPassword(userData.password);
+    }
+
+    const result = await updateAllData("users", userId, userDataToUpdate);
+    console.log("User updated:", result);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error("Error updating user:", error);
+    return { success: false, error: error };
   }
 };
 
@@ -300,9 +358,10 @@ const removeFavoritePet = async (petId) => {
   getAllPetOfUser();
 };
 
-onMounted(() => {
-  getAllPet();
-  getAllUser();
+onMounted(async () => {
+  await getAllPet();
+  await getAllUser();
+  console.log("onmounted");
 });
 </script>
 
@@ -323,6 +382,8 @@ onMounted(() => {
         @deleteAccount="deleteAccount"
         @adoptPet="adoptPet"
         @toggleFavoritePet="toggleFavorite"
+        @saveUser="saveUser"
+        @updateUser="updateUser"
       />
     </RouterView>
   </div>
