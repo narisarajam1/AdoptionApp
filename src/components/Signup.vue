@@ -9,10 +9,11 @@ const step = ref(1);
 const isEditMode = ref(false);
 const userId = ref(null);
 const props = defineProps({
-  checkUsernameExists: Function
+  checkUsernameExists: Function,
+  user: Object,
 });
 
-const emit = defineEmits(['saveUser', 'updateUser']);
+const emit = defineEmits(["saveUser", "updateUser"]);
 
 //form1
 const firstname = ref("");
@@ -66,11 +67,10 @@ const errors = reactive({
 });
 
 onMounted(async () => {
-  if (route.query.userId) {
-    userId.value = route.query.userId;
-    isEditMode.value = true;
-    await fetchUserData();
-  }
+  userId.value = props.user.id;
+  if (statePage.value === "update") isEditMode.value = true;
+  await fetchUserData();
+  console.log("adasdasd");
 });
 
 const fetchUserData = async () => {
@@ -343,7 +343,7 @@ const saveUser = async () => {
       return;
     }
   }
-  
+
   try {
     const userData = {
       username: username.value,
@@ -364,17 +364,17 @@ const saveUser = async () => {
           country: country.value,
           postCode: postCode.value,
         },
-      }
+      },
     };
 
     const usernameExists = await props.checkUsernameExists(username.value);
     if (usernameExists) {
-      errors.username = "This username already exists, Please choose a different one.";
+      errors.username =
+        "This username already exists, Please choose a different one.";
       return;
     }
 
-    
-    const result = emit('saveUser', userData);
+    const result = emit("saveUser", userData);
     if (result && result.success) {
       router.push({ name: "Login" });
     }
@@ -410,7 +410,7 @@ const updateUser = async () => {
       return;
     }
   }
-  
+
   try {
     const userData = {
       username: username.value,
@@ -431,22 +431,33 @@ const updateUser = async () => {
           country: country.value,
           postCode: postCode.value,
         },
-      }
+      },
     };
-    
+
     const currentUserData = await getDataById("users", userId.value);
     if (currentUserData.username !== userData.username) {
       const usernameExists = await props.checkUsernameExists(userData.username);
       if (usernameExists) {
-        errors.username = "This username already exists, Please choose a different one";
+        errors.username =
+          "This username already exists, Please choose a different one";
         return;
       }
     }
 
-    emit('updateUser', userId.value, userData);
-    router.push(`/${username.value}/accounts`);
+    emit("updateUser", userId.value, userData);
+    router.push(`/${username.value}/account`);
   } catch (error) {
     console.error("Error updating user:", error);
+  }
+};
+const isEdit = () => {
+  if (isEditMode.value) {
+    isEditMode.value = !isEditMode.value;
+    statePage.value = "update";
+    router.push({ name: "AccountDetail", params: username });
+  } else {
+    statePage.value = "signup";
+    router.push({ name: "Login" });
   }
 };
 </script>
@@ -459,7 +470,7 @@ const updateUser = async () => {
       class="flex w-full h-full overflow-hidden rounded-lg bg-white shadow-lg relative"
     >
       <button
-        @click="$router.push({ name: 'Login' })"
+        @click="isEdit"
         class="fixed top-4 right-4 z-50 bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-300 transition-colors hover:scale-110"
       >
         ✕ Close

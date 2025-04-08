@@ -8,18 +8,17 @@
         "firstname": "Jane",
         "lastname": "Smith",
         "nickname": "Janie",
-        "age": 39,
+        "dob": "1985-08-22",
         "career": "Graphic Designer",
         "gender": "Female",
-        "birthday": "1985-08-22",
-        "phone": "+1-555-5678",
+        "telephone": "+1-555-5678",
         "email": "janesmith@gmail.com",
         "address": {
           "street": "456 Oak St",
           "city": "New York",
           "state": "New York",
-          "zipcode": 10001,
-          "country": "USA"
+          "country": "USA",
+          "postCode": "100011"
         }
       },
       "pets": {
@@ -43,14 +42,14 @@
         "age": 32,
         "career": "Markerting Manager",
         "gender": "Male",
-        "birthday": "1992-11-30",
-        "phone": "+1-555-8765",
+        "dob": "1992-11-30",
+        "telephone": "+1-555-8765",
         "email": "michaelj@gmail.com",
         "address": {
           "street": "789 Pine St",
           "city": "Chicago",
           "state": "Illinois",
-          "zipcode": 60601,
+          "postCode": 60601,
           "country": "USA"
         }
       },
@@ -71,14 +70,14 @@
         "age": 27,
         "career": "Nurse",
         "gender": "Female",
-        "birthday": "1998-04-10",
-        "phone": "+1-555-2345",
+        "dob": "1998-04-10",
+        "telephone": "+1-555-2345",
         "email": "emilyb@gmail.com",
         "address": {
           "street": "321 Birch St",
           "city": "Houston",
           "state": "Texas",
-          "zipcode": 77002,
+          "postCode": 77002,
           "country": "USA"
         }
       },
@@ -99,14 +98,14 @@
         "age": 38,
         "career": "Architect",
         "gender": "Male",
-        "birthday": "1987-07-25",
-        "phone": "+1-555-6789",
+        "dob": "1987-07-25",
+        "telephone": "+1-555-6789",
         "email": "willt@gmail.com",
         "address": {
           "street": "654 Cedar St",
           "city": "San Francisco",
           "state": "California",
-          "zipcode": 94103,
+          "postCode": 94103,
           "country": "USA"
         }
       },
@@ -116,6 +115,60 @@
         "owned": [
           "3"
         ]
+      }
+    },
+    {
+      "id": "b335",
+      "username": "asdasd",
+      "password": "12345678",
+      "information": {
+        "firstname": "asdasd",
+        "lastname": "asdasdas",
+        "nickname": "dasdasd",
+        "dob": "2025-04-23",
+        "career": "asdasdasd",
+        "gender": "Male",
+        "telephone": "907890789",
+        "email": "asdasdadas@sadasd.com",
+        "address": {
+          "street": "sadasdas",
+          "city": "dasd",
+          "state": "asdas",
+          "country": "dsad",
+          "postCode": "sadsadas"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
+    },
+    {
+      "id": "0f9e",
+      "username": "sadasdasd",
+      "password": "12345678",
+      "information": {
+        "firstname": "asdasd",
+        "lastname": "asdas",
+        "nickname": "dasdasd",
+        "dob": "2025-04-15",
+        "career": "sadasdasd",
+        "gender": "Male",
+        "telephone": "093849332",
+        "email": "asdasd@sadasd.com",
+        "address": {
+          "street": "asdasdas",
+          "city": "dasd",
+          "state": "asdas",
+          "country": "dasd",
+          "postCode": "asdasdasd"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
       }
     }
   ],

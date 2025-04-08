@@ -6,7 +6,6 @@ import {
   deleteData,
   updateSomeData,
   createData,
-  updateAllData,
 } from "@/libs/api";
 
 import { useRouter } from "vue-router";
@@ -125,6 +124,7 @@ const saveUser = async (userData) => {
 
     const result = await createData("users", userDataToSave);
     console.log("User created:", result);
+    router.push({ name: "Login" });
     return { success: true, data: result };
   } catch (error) {
     console.error("Error creating user:", error);
@@ -152,8 +152,7 @@ const updateUser = async (userId, userData) => {
       userDataToUpdate.password = hashPassword(userData.password);
     }
 
-    const result = await updateAllData("users", userId, userDataToUpdate);
-    console.log("User updated:", result);
+    const result = await updateSomeData("users", userId, userDataToUpdate);
     return { success: true, data: result };
   } catch (error) {
     console.error("Error updating user:", error);
@@ -358,9 +357,10 @@ const removeFavoritePet = async (petId) => {
   getAllPetOfUser();
 };
 
-onMounted(async () => {
-  await getAllPet();
-  await getAllUser();
+onMounted(() => {
+  getAllPet();
+  getAllUser();
+  console.log("asdasdasdas");
 });
 </script>
 

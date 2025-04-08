@@ -58,7 +58,7 @@ const {
 
           <div class="font-semibold text-pink-600">Birthday:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.birthday }}
+            {{ user.information?.dob }}
           </div>
 
           <div class="font-semibold text-pink-600">Phone:</div>
@@ -98,7 +98,7 @@ const {
 
           <div class="font-semibold text-pink-500">Post code:</div>
           <div class="text-gray-900 text-lg font-medium">
-            {{ user.information?.address?.zipcode }}
+            {{ user.information?.address?.postCode }}
           </div>
         </div>
       </div>
@@ -106,12 +106,15 @@ const {
       <div
         class="mt-10 flex justify-center space-x-4 border-t border-pink-200 pt-6"
       >
-        <button
-          @click="editUser"
+        <RouterLink
+          :to="{
+            name: 'EditUser',
+            params: { username: username },
+          }"
           class="bg-pink-400 hover:bg-pink-600 text-white font-semibold py-2 px-6 rounded-lg shadow"
         >
           Edit
-        </button>
+        </RouterLink>
         <button
           @click="$emit('deleteAccount', user.id)"
           class="bg-red-400 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-lg shadow"
