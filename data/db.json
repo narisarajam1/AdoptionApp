@@ -24,8 +24,12 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": [],
-        "owned": ["5"]
+        "adoption": [
+          "wsd2"
+        ],
+        "owned": [
+          "5"
+        ]
       }
     },
     {
@@ -109,7 +113,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["3"]
+        "owned": [
+          "3"
+        ]
       }
     }
   ],
