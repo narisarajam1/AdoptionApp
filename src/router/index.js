@@ -14,6 +14,10 @@ const routes = [
     redirect: { name: "Login" },
   },
   {
+    path: "/:pathMatch(.*)*",
+    redirect: { name: "Login" },
+  },
+  {
     path: "/login",
     name: "Login",
     component: Login,
