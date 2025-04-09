@@ -22,9 +22,7 @@
         }
       },
       "pets": {
-        "favorite": [
-          "qwe1"
-        ],
+        "favorite": [],
         "adoption": [
           "wsd2"
         ],
@@ -158,9 +156,7 @@
       "behavior": "friendly, playful",
       "training": "basic commands, house-trained",
       "status": {
-        "favoriteBy": [
-          "2"
-        ],
+        "favoriteBy": [],
         "isAdopted": false,
         "ownedBy": "3"
       },

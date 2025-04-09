@@ -229,10 +229,9 @@ const adoptPet = async (petId) => {
 const toggleFavorite = async (petId) => {
   try {
     if (currentUser.value.pets.favorite.includes(petId)) {
-      // remove from favorite pet of user
+
       await removeFavoritePet(petId);
     } else {
-      // add to favorite pet of user
       await addFavoritePet(petId);
     }
   } catch (error) {
