@@ -2,9 +2,7 @@
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import {
-  // createData,
   getDataById,
-  // updateSomeData,
   getAllData,
 } from "@/libs/api";
 import { hashPassword, unhashPassword } from "@/libs/app.js";
@@ -165,7 +163,6 @@ const isFormValid = computed(() => {
       );
     }
   }
-
   return false;
 });
 
