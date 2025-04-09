@@ -57,11 +57,10 @@ watch(
   props.pets,
   (newPet) => {
     currentPets.value = newPet;
-    console.log('asdasdasdjlk')
+    console.log("asdasdasdjlk");
   },
   { immediate: true }
 );
-
 </script>
 
 <template>

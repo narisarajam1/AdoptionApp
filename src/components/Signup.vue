@@ -448,11 +448,6 @@ const updateUser = async () => {
     if (password.value.trim() !== "") {
       userData.password = hashPassword(password.value);
     }
-    const usernameExists = await checkUsernameExists();
-    if (usernameExists) {
-      step.value = 3;
-      return;
-    }
     const result = await updateSomeData("users", userId.value, userData);
     console.log("User updated:", result);
     router.push(`/${username.value}/account`);

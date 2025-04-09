@@ -15,7 +15,7 @@
         "email": "janesmith@gmail.com",
         "address": {
           "street": "456 Oak St",
-          "city": "New York",
+          "city": "Sanfan",
           "state": "New York",
           "country": "USA",
           "postCode": "100011"
@@ -23,12 +23,8 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": [
-          "wsd2"
-        ],
-        "owned": [
-          "5"
-        ]
+        "adoption": [],
+        "owned": ["4675"]
       }
     },
     {
@@ -56,7 +52,7 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": []
+        "owned": ["qwe1"]
       }
     },
     {
@@ -84,7 +80,7 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": []
+        "owned": ["wsd2"]
       }
     },
     {
@@ -112,36 +108,7 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": [
-          "3"
-        ]
-      }
-    },
-    {
-      "id": "27a5",
-      "username": "bkk",
-      "password": "12345678",
-      "information": {
-        "firstname": "hhhh",
-        "lastname": "jjjjj",
-        "nickname": "ooooo",
-        "dob": "2025-04-09",
-        "career": "kmmo",
-        "gender": "Male",
-        "telephone": "444444",
-        "email": "bbuhiu@kkj.com",
-        "address": {
-          "street": "nkkkk",
-          "city": "hgdfgs",
-          "state": "sdfs",
-          "country": "sdfsf",
-          "postCode": "11111"
-        }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": []
+        "owned": ["qwe1","asd3"]
       }
     },
     {
@@ -206,7 +173,7 @@
       "training": "litter-trained",
       "status": {
         "favoriteBy": [],
-        "isAdopted": true,
+        "isAdopted": false,
         "ownedBy": "4"
       },
       "history": {
