@@ -143,6 +143,33 @@
         "adoption": [],
         "owned": []
       }
+    },
+    {
+      "id": "44b6",
+      "username": "jane_smita",
+      "password": "12345678",
+      "information": {
+        "firstname": "vdsfsd",
+        "lastname": "fdsfds",
+        "nickname": "fsdfsdf",
+        "dob": "2025-04-09",
+        "career": "sdfsdfs",
+        "gender": "Male",
+        "telephone": "4454545",
+        "email": "asjhsofoijoi@asdas",
+        "address": {
+          "street": "asdasd",
+          "city": "asdas",
+          "state": "asda",
+          "country": "sdasd",
+          "postCode": "77777"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
     }
   ],
   "pets": [

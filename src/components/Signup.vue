@@ -1,7 +1,12 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { createData, getDataById, updateSomeData } from "@/libs/api";
+import {
+  createData,
+  getDataById,
+  updateSomeData,
+  getAllData,
+} from "@/libs/api";
 import { hashPassword, unhashPassword } from "@/libs/app.js";
 
 const props = defineProps({
@@ -265,8 +270,7 @@ const validateForm = () => {
 };
 
 const validateEmail = (email) => {
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(email);
+  return email.includes("@");
 };
 
 const clearFirstStepForm = () => {
@@ -337,6 +341,11 @@ const saveUser = async () => {
       return;
     }
   }
+  const usernameExists = await checkUsernameExists();
+  if (usernameExists) {
+    step.value = 3;
+    return;
+  }
   try {
     const userData = {
       username: username.value,
@@ -372,6 +381,22 @@ const saveUser = async () => {
   }
 };
 
+const checkUsernameExists = async () => {
+  if (username.value.trim() === "") return false;
+  try {
+    const users = await getAllData("users");
+    const userExists = users.some((user) => user.username === username.value);
+    if (userExists) {
+      errors.username =
+        "Username already exists. Please choose another username.";
+      return true;
+    }
+    return false;
+  } catch (error) {
+    console.error("Error checking username:", error);
+    return false;
+  }
+};
 const updateUser = async () => {
   if (!validateForm()) {
     if (
@@ -422,6 +447,11 @@ const updateUser = async () => {
 
     if (password.value.trim() !== "") {
       userData.password = hashPassword(password.value);
+    }
+    const usernameExists = await checkUsernameExists();
+    if (usernameExists) {
+      step.value = 3;
+      return;
     }
     const result = await updateSomeData("users", userId.value, userData);
     console.log("User updated:", result);
