@@ -9,66 +9,78 @@
 
 ![Pet Adoption](https://github.com/user-attachments/assets/c42c69f9-fc75-48e0-bf7f-779a6f14a46e)
 <hr>
+<h2>รายการ feature & page ของ system</h2>
 <h3>Components</h3>
 <ul>
   <li><b>
     AccountDetail</b>
     <ul>
-      <li></li>
+      <li>รายละเอียดข้อมูลของ user </li>
+      <li>การ Sign out ออกจากระบบ</li>
+      <li>การแก้ไขข้อมูล user</li>
+      <li>การลบบัญชี user</li>
     </ul>
   </li>
   <li><b>
     AddEditPet</b>
     <ul>
-      <li></li>
+      <li>เพิ่มข้อมูลสัตว์เลี้ยง</li>
+      <li>แก้ไขข้อมูลสัตว์เลี้ยง</li>
     </ul>
   </li>
   <li><b>
     Header</b>
     <ul>
-      <li></li>
+      <li>แสดง nav bar ประกอบด้วยหน้า Home , Pet , Account</li>
     </ul>
   </li>
   <li><b>
     Home</b>
     <ul>
+      <li>แสดงรายการสัตว์ทั้งหมด</li>
       <li></li>
     </ul>
   </li>
   <li><b>
     Login</b>
     <ul>
-      <li></li>
+      <li>ลงทะเบียน user</li>
+      <li>เช็คชื่อ username</li>
+      <li>เช็คชื่อ password</li>
     </ul>
   </li>
   <li><b>
     PetDetail</b>
     <ul>
-      <li></li>
+      <li>แสดงข้อมูลของสัตว์ตัวที่เลือกดู</li>
+      <li>ลบข้อมูลของสัตว์ตัวที่เลือกดู(เฉพาะสัตว์ที่ user เป็นเจ้าของ)</li>
     </ul>
   </li>
   <li><b>
     PetList</b>
     <ul>
-      <li></li>
+      <li>แสดงข้อมูลบางส่วนของสัตว์ต่างๆ</li>
     </ul>
   </li>
   <li><b>
     PetOwned</b>
     <ul>
-      <li></li>
+      <li>แสดงรายการสัตว์เลี้ยงที่ user หาคนรับเลี้ยงให้</li>
+      <li>แสดงรายการสัตว์ที่ user ทำการรับเลี้ยง</li>
+      <li>แสดงรายการสัตว์ที่ user ได้กดถูกใจ</li>
     </ul>
   </li>
   <li><b>
     Service</b>
     <ul>
-      <li></li>
+      <li>เก็บเมดธอดการจัดการ component ต่างๆ</li>
     </ul>
   </li>
   <li><b>
     Signup</b>
     <ul>
-      <li></li>
+      <li>สร้าง account user ใหม่</li>
+      <li>แก้ไขข้อมูล user </li>
     </ul>
   </li>
 </ul>

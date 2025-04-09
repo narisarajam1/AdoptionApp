@@ -37,7 +37,7 @@ const emits = defineEmits(["validateUser"]);
         Don't have an account?
         <span
           @click="$router.push({ name: 'Signup' })"
-          class="font-bold hover:text-white hover:cursor-pointer"
+          class="font-bold text-white hover:text-red-400 hover:cursor-pointer"
           >Register
         </span>
       </p>

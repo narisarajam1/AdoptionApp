@@ -70,8 +70,10 @@ const errors = reactive({
 });
 
 onMounted(async () => {
-  userId.value = props.user.id;
-  await fetchUserData();
+  if (props.isEditMode) {
+    userId.value = props.user.id;
+    await fetchUserData();
+  }
 });
 
 const fetchUserData = async () => {
@@ -397,6 +399,7 @@ const checkUsernameExists = async () => {
     return false;
   }
 };
+
 const updateUser = async () => {
   if (!validateForm()) {
     if (
@@ -448,8 +451,7 @@ const updateUser = async () => {
     if (password.value.trim() !== "") {
       userData.password = hashPassword(password.value);
     }
-    const result = await updateSomeData("users", userId.value, userData);
-    console.log("User updated:", result);
+    await updateSomeData("users", userId.value, userData);
     router.push(`/${username.value}/account`);
   } catch (error) {
     console.error("Error updating user:", error);

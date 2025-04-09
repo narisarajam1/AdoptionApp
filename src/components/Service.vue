@@ -115,6 +115,8 @@ const getAllPetOfUser = () => {
   );
 };
 
+
+
 const deletePet = async (petId) => {
   if (confirm("Are you sure you want to delete this pet?")) {
     try {
@@ -159,8 +161,10 @@ const addEditPet = async (isEditing, petId, pet, ageInput, ageUnit) => {
   try {
     pet.age = `${ageInput} ${ageUnit}`;
     if (isEditing) {
-      await updateSomeData("pets", petId, pet);
-      alert("Pet has been updated successfully!");
+      if (confirm("Are you sure you want to update this pet?")) {
+        await updateSomeData("pets", petId, pet);
+        alert("Pet has been updated successfully!");
+      }
     } else {
       pet.status = {
         favoriteBy: [],

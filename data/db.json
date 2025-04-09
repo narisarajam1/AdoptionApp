@@ -23,7 +23,9 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": [],
+        "adoption": [
+          "qwe1"
+        ],
         "owned": [
           "4675"
         ]
@@ -159,7 +161,7 @@
       "training": "basic commands, house-trained",
       "status": {
         "favoriteBy": [],
-        "isAdopted": false,
+        "isAdopted": true,
         "ownedBy": "3"
       },
       "history": {

@@ -1,7 +1,7 @@
 <script setup>
 import Header from "./Header.vue";
 import PetList from "./PetList.vue";
-import { ref, watch } from "vue";
+import { ref, watch,toRef } from "vue";
 import { useRoute } from "vue-router";
 const {
   params: { username },
@@ -14,31 +14,33 @@ const props = defineProps({
 
 const species = ["All", "Cat", "Dog", "Snake", "Rabbit", "Bird", "Rat"];
 const searchContent = ref();
-let searchPets = props.pets;
+const searchPets = ref(props.pets);
 const currentPets = ref(props.pets);
+const pets = toRef(props, "pets");
 const selectSpecies = ref("all");
 
 const search = () => {
   if (searchContent.value === undefined) {
     currentPets.value = props.pets;
-    searchPets = props.pets;
+    searchPets.value = props.pets;
   } else {
-    searchPets = props.pets.filter(
+    searchPets.value = props.pets.filter(
       (pet) =>
         pet.name.toLowerCase().includes(searchContent.value.toLowerCase()) ||
         pet.age.toLowerCase().includes(searchContent.value.toLowerCase()) ||
         pet.gender.toLowerCase().includes(searchContent.value.toLowerCase()) ||
-        pet.breed.toLowerCase().includes(searchContent.value.toLowerCase())
+        pet.breed.toLowerCase().includes(searchContent.value.toLowerCase()) ||
+        pet.species.toLowerCase().includes(searchContent.value.toLowerCase())
     );
-    currentPets.value = searchPets;
+    currentPets.value = searchPets.value;
   }
 };
 
 const filterSpecies = () => {
   if (selectSpecies.value === "all") {
-    currentPets.value = searchPets;
+    currentPets.value = searchPets.value;
   } else {
-    currentPets.value = searchPets.filter(
+    currentPets.value = searchPets.value.filter(
       (pet) => pet.species === selectSpecies.value
     );
   }
@@ -54,10 +56,10 @@ const handleToggleFavoritePet = (petId) => {
 };
 
 watch(
-  props.pets,
+  pets,
   (newPet) => {
-    currentPets.value = newPet;
-    console.log("asdasdasdjlk");
+    currentPets.value = [...newPet];
+    searchPets.value = [...newPet];
   },
   { immediate: true }
 );
