@@ -194,7 +194,7 @@ https://github.com/user-attachments/assets/f59c94fc-7147-4b8f-b0a8-ea9f5bac8dd0
       <li>edit information page</li>
       <li>detail pet page</li>
     </td>
-    <td>-</td>
+    <td>21%</td>
   </tr>
   
   <tr>
@@ -211,7 +211,7 @@ https://github.com/user-attachments/assets/f59c94fc-7147-4b8f-b0a8-ea9f5bac8dd0
       <li>favorite page</li>
       <li>account user page</li>
     </td>
-    <td>-</td>
+    <td>21%</td>
   </tr>
 
   <tr>
@@ -229,7 +229,7 @@ https://github.com/user-attachments/assets/f59c94fc-7147-4b8f-b0a8-ea9f5bac8dd0
       <li>login page</li>
       <li>home page</li>
     </td>
-    <td>-</td>
+    <td>37%</td>
   </tr>
 
   <tr>
@@ -241,12 +241,18 @@ https://github.com/user-attachments/assets/f59c94fc-7147-4b8f-b0a8-ea9f5bac8dd0
       <li>delete account user</li>
       <li>get data by id</li>
       <li>update all data</li>
+      <li>unhashPassword</li>
+      <li>fetchUserData</li>
+      <li>check user form method</li>
+      <li>clear user input</li>
+      <li>show&hide password</li>
+      <li>check duplicate username</li>
     </td>
     <td>
       <li>sign up page</li>
       <li>edit information of account user page</li>
     </td>
-    <td>-</td>
+    <td>21%</td>
   </tr>
 </table>
 <hr>
