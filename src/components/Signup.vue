@@ -1,10 +1,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import {
-  getDataById,
-  getAllData,
-} from "@/libs/api";
+import {getDataById,getAllData,} from "@/libs/api";
 import { hashPassword, unhashPassword } from "@/libs/app.js";
 
 const props = defineProps({
