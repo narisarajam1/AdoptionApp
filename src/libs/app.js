@@ -56,11 +56,8 @@ const unhashPassword = (hashedPassword) => {
   
   while (i < hashedPassword.length) {
     let found = false;
-    
-    // ตรวจสอบว่าอักขระถัดไป 2 ตัวตรงกับรูปแบบแฮชหรือไม่
     if (i + 1 < hashedPassword.length) {
       const possibleHash = hashedPassword.substring(i, i + 2);
-      
       for (const item of hashChar) {
         if (item.hash === possibleHash) {
           originalPassword += item.char;
@@ -70,14 +67,11 @@ const unhashPassword = (hashedPassword) => {
         }
       }
     }
-    
-    // หากไม่ใช่รูปแบบแฮช ให้เพิ่มอักขระนั้นลงไปโดยตรง
     if (!found) {
       originalPassword += hashedPassword[i];
       i++;
     }
   }
-  
   return originalPassword;
 };
 
