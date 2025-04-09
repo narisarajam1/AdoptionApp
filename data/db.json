@@ -3,11 +3,11 @@
     {
       "id": "2",
       "username": "jane_smith",
-      "password": "123456",
+      "password": "12345678",
       "information": {
         "firstname": "Jane",
         "lastname": "Smith",
-        "nickname": "Janie",
+        "nickname": "JanieSmith",
         "dob": "1985-08-22",
         "career": "Graphic Designer",
         "gender": "Female",
@@ -22,7 +22,9 @@
         }
       },
       "pets": {
-        "favorite": [],
+        "favorite": [
+          "qwe1"
+        ],
         "adoption": [
           "wsd2"
         ],
@@ -118,51 +120,24 @@
       }
     },
     {
-      "id": "b335",
-      "username": "asdasd",
+      "id": "27a5",
+      "username": "bkk",
       "password": "12345678",
       "information": {
-        "firstname": "asdasd",
-        "lastname": "asdasdas",
-        "nickname": "dasdasd",
-        "dob": "2025-04-23",
-        "career": "asdasdasd",
+        "firstname": "hhhh",
+        "lastname": "jjjjj",
+        "nickname": "ooooo",
+        "dob": "2025-04-09",
+        "career": "kmmo",
         "gender": "Male",
-        "telephone": "907890789",
-        "email": "asdasdadas@sadasd.com",
+        "telephone": "444444",
+        "email": "bbuhiu@kkj.com",
         "address": {
-          "street": "sadasdas",
-          "city": "dasd",
-          "state": "asdas",
-          "country": "dsad",
-          "postCode": "sadsadas"
-        }
-      },
-      "pets": {
-        "favorite": [],
-        "adoption": [],
-        "owned": []
-      }
-    },
-    {
-      "id": "0f9e",
-      "username": "sadasdasd",
-      "password": "12345678",
-      "information": {
-        "firstname": "asdasd",
-        "lastname": "asdas",
-        "nickname": "dasdasd",
-        "dob": "2025-04-15",
-        "career": "sadasdasd",
-        "gender": "Male",
-        "telephone": "093849332",
-        "email": "asdasd@sadasd.com",
-        "address": {
-          "street": "asdasdas",
-          "city": "dasd",
-          "state": "asdas",
-          "country": "dasd",
-          "postCode": "asdasdasd"
+          "street": "nkkkk",
+          "city": "hgdfgs",
+          "state": "sdfs",
+          "country": "sdfsf",
+          "postCode": "11111"
         }
       },
       "pets": {
@@ -183,7 +158,9 @@
       "behavior": "friendly, playful",
       "training": "basic commands, house-trained",
       "status": {
-        "favoriteBy": [],
+        "favoriteBy": [
+          "2"
+        ],
         "isAdopted": false,
         "ownedBy": "3"
       },

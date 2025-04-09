@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { createData, getDataById, updateAllData } from "@/libs/api";
+import { createData, getDataById, updateSomeData } from "@/libs/api";
 import { hashPassword, unhashPassword } from "@/libs/app.js";
 
 const props = defineProps({
@@ -423,9 +423,9 @@ const updateUser = async () => {
     if (password.value.trim() !== "") {
       userData.password = hashPassword(password.value);
     }
-    const result = await updateAllData("users", userId.value, userData);
+    const result = await updateSomeData("users", userId.value, userData);
     console.log("User updated:", result);
-    router.push(`/${username.value}/accounts`);
+    router.push(`/${username.value}/account`);
   } catch (error) {
     console.error("Error updating user:", error);
   }
