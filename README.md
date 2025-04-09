@@ -128,6 +128,11 @@
 
 #### 🛠 การนำไปใช้ในแอป:
 - การใช้ CSS Variables หรือ TailwindCSS
+<hr>
+
+
+https://github.com/user-attachments/assets/f59c94fc-7147-4b8f-b0a8-ea9f5bac8dd0
+
 
 <hr>
 <h2>สมาชิก</h2>
