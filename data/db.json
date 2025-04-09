@@ -23,8 +23,12 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": ["asd3"],
-        "owned": ["4675"]
+        "adoption": [
+          "asd3"
+        ],
+        "owned": [
+          "4675"
+        ]
       }
     },
     {
@@ -52,7 +56,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["qwe1"]
+        "owned": [
+          "qwe1"
+        ]
       }
     },
     {
@@ -80,7 +86,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["wsd2"]
+        "owned": [
+          "wsd2"
+        ]
       }
     },
     {
@@ -108,7 +116,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["asd3"]
+        "owned": [
+          "asd3"
+        ]
       }
     },
     {
@@ -130,6 +140,33 @@
           "state": "asda",
           "country": "sdasd",
           "postCode": "77777"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
+    },
+    {
+      "id": "9a24",
+      "username": "Monlee",
+      "password": "3m7o3n0l5e5e5869",
+      "information": {
+        "firstname": "meena",
+        "lastname": "moonlee",
+        "nickname": "mainy",
+        "dob": "2025-04-12",
+        "career": "student",
+        "gender": "Female",
+        "telephone": "56879",
+        "email": "Monlee@gmail.com",
+        "address": {
+          "street": "375",
+          "city": "havana",
+          "state": "texas",
+          "country": "Brazil",
+          "postCode": "55680"
         }
       },
       "pets": {
