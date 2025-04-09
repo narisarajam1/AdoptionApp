@@ -3,9 +3,12 @@
 <p>เป็นระบบที่ช่วยให้ User สามารถหาบ้านใหม่ให้สัตว์เลี้ยง หรือค้นหาสัตว์เลี้ยงที่ต้องการรับเลี้ยงได้อย่างสะดวก</p>
 <hr>
   <h3>การใช้งานแอพลิเคชั่น</h3>
-  <a href="https://github.com/user-attachments/files/19655304/Pet.Adoption.Web.pdf">คู่มือการใช้งานแอพลิเคชั่น</a>
-  <br>
-<h2>รายการ feature & page ของ system</h2>
+  <a href="https://github.com/user-attachments/files/19655304/Pet.Adoption.Web.pdf">คู่มือการใช้งานแอพลิเคชั่น</a><hr>
+  <h3>ตัวอย่างข้อมูลเพื่อทดลองโปรแกรม</h3>
+  <h6>[name: jane_smith , password: 12345678]</h6>
+  <h6>[name: PAVEEPAT , password: paveepat123</h6>
+  <hr>
+<h2>แผนภาพ Components</h2>
 <a href="https://shorturl.at/G7989">📌Components Diagram ( แบบละเอียด) </a>
 <hr>
 
@@ -15,77 +18,103 @@
 <h3>Components</h3>
 <ul>
   <li><b>
-    AccountDetail</b>
+    Signup</b>
     <ul>
-      <li>รายละเอียดข้อมูลของ user </li>
-      <li>การ Sign out ออกจากระบบ</li>
-      <li>การแก้ไขข้อมูล user</li>
-      <li>การลบบัญชี user</li>
-    </ul>
-  </li>
-  <li><b>
-    AddEditPet</b>
-    <ul>
-      <li>เพิ่มข้อมูลสัตว์เลี้ยง</li>
-      <li>แก้ไขข้อมูลสัตว์เลี้ยง</li>
-    </ul>
-  </li>
-  <li><b>
-    Header</b>
-    <ul>
-      <li>แสดง nav bar ประกอบด้วยหน้า Home , Pet , Account</li>
-    </ul>
-  </li>
-  <li><b>
-    Home</b>
-    <ul>
-      <li>แสดงรายการสัตว์ทั้งหมด</li>
-      <li></li>
+      <li>fetchUserData ดึงข้อมูลผู้ใช้จาก backend</li>
+      <li>isFormValid ตรวจสอบว่าข้อมูลในฟอร์มทั้งหมดถูกต้องหรือไม่</li>
+      <li>validateForm ตรวจสอบค่าที่กรอกในฟอร์มตามเงื่อนไขที่กำหนด</li>
+      <li>validateEmail ตรวจสอบว่าอีเมล @ หรือไม่</li>
+      <li>clearFirstStepForm ล้างค่าที่กรอกในฟอร์มขั้นตอนที่ 1</li>
+      <li>clearSecondStepForm ล้างค่าที่กรอกในฟอร์มขั้นตอนที่ 2</li>
+      <li>clearThirdStepForm ล้างค่าที่กรอกในฟอร์มขั้นตอนที่ 3</li>
+      <li>nextStep ไปฟอร์มถัดไป</li>
+      <li>prevStep กลับไปฟอร์มก่อนหน้า</li>
+      <li>togglePasswordVisibility แสดงหรือซ่อนรหัสผ่าน</li>
+      <li>toggleConfirmPasswordVisibility แสดงหรือซ่อนการยืนยันรหัสผ่าน</li>
+      <li>checkUsernameExists เช็คชื่อผู้ใช้ว่ามีอยู่ในระบบแล้วหรือไม่</li>
     </ul>
   </li>
   <li><b>
     Login</b>
     <ul>
       <li>ลงทะเบียน user</li>
-      <li>เช็คชื่อ username</li>
-      <li>เช็คชื่อ password</li>
+      <li>เช็ค username , password ด้วย validateUser จาก Service</li>
+    </ul>
+  </li>
+  <li><b>
+    Header</b>
+    <ul>
+      <li>แสดง navbar ที่นำไปสู่หน้า Home , Pet , Account</li>
+    </ul>
+  </li>
+  <li><b>
+    Home</b>
+    <ul>
+      <li>search ค้นหาข้อมูลสัตว์ต่างๆตามข้อมูลที่แสดงข้างหน้า</li>
+      <li>filterSpecies ค้นหาข้อมูลสัตว์โดยแบ่งตามประเภท</li>
+      <li>handleAdoptPet แสดงสถานะการรับเลี้ยง</li>
+      <li>handleToggleFavoritePet แสดงสถานะการกดถูกใจ</li>
+    </ul>
+  </li>
+  <li><b>
+    AccountDetail</b>
+    <ul>
+      <li>การ Sign out ออกจากระบบ</li>
+      <li>การแก้ไขข้อมูล user</li>
+      <li>การลบบัญชีผู้ใช้ด้วย deleteAccount ที่เรียกจาก Service</li>
+    </ul>
+  </li>
+  <li><b>
+    AddEditPet</b>
+    <ul>
+      <li>เพิ่มและแก้ไขข้อมูลสัตว์เลี้ยงด้วย addEditPet จาก</li>
+      <li>ล้างค่าข้อมูลที่กรอกทั้งหมดด้วย resetForm</li>
+      <li>เช็ค method ว่าเป็นเป็นการเพิ่มหรือแก้ไขข้อมูลด้วย isEditingPet</li>
     </ul>
   </li>
   <li><b>
     PetDetail</b>
     <ul>
       <li>แสดงข้อมูลของสัตว์ตัวที่เลือกดู</li>
-      <li>ลบข้อมูลของสัตว์ตัวที่เลือกดู(เฉพาะสัตว์ที่ user เป็นเจ้าของ)</li>
+      <li>ลบข้อมูลของสัตว์ตัวที่เลือกดู(เฉพาะสัตว์ที่ user เป็นเจ้าของ)ด้วย deletePet จาก Service</li>
     </ul>
   </li>
   <li><b>
     PetList</b>
     <ul>
-      <li>แสดงข้อมูลบางส่วนของสัตว์ต่างๆ</li>
+      <li>แสดงข้อมูลเบื้องต้นของสัตว์ต่างๆ</li>
+      <li>สถานะการรับเลี้ยงของสัตว์</li>
+      <li>แสดงการให้เลือกกดถูกใจ</li>
     </ul>
   </li>
   <li><b>
     PetOwned</b>
     <ul>
       <li>แสดงรายการสัตว์เลี้ยงที่ user หาคนรับเลี้ยงให้</li>
-      <li>แสดงรายการสัตว์ที่ user ทำการรับเลี้ยง</li>
-      <li>แสดงรายการสัตว์ที่ user ได้กดถูกใจ</li>
+      <li>แสดงรายการสัตว์ที่ user ทำการรับเลี้ยงด้วย handleAdoptPet</li>
+      <li>แสดงรายการสัตว์ที่ user ได้กดถูกใจด้วย handleToggleFavoritePet</li>
     </ul>
   </li>
   <li><b>
     Service</b>
     <ul>
-      <li>เก็บเมดธอดการจัดการ component ต่างๆ</li>
+      <li>getAllUser แสดง user ทั้งหมดในระบบ</li>
+      <li>getUser แสดง user บางส่วนในระบบ</li>
+      <li>validateUser เช็คข้อมูล user ที่มีในระบบ</li>
+      <li>deleteAccount ลบบัญชีผู้ใช้</li>
+      <li>saveUser สร้างบัญชีผู้ใช้</li>
+      <li>updateUser แก้ไขข้อมูลบัญชีผู้ใช้</li>
+      <li>getAllPet แสดง pet ทั้งหมดในระบบ</li>
+      <li>getAllPetOfUser แสดง pet ทั้งหมดของผู้ใช้คนนั้นๆ</li>
+      <li>deletePet ลบ pet</li>
+      <li>addEditPet เพิ่ม/แก้ไขข้อมูล pet</li>
+      <li>adoptPet pet ที่มีการรับเลี้ยง</li>
+      <li>toggleFavorite สถานะกดถูกใจ pet</li>
+      <li>addFavoritePet เพิ่มการกดถูกใจ pet นั้นๆ</li>
+      <li>removeFavoritePet ลบการกดถูกใจ pet นั้นๆ</li>
     </ul>
   </li>
-  <li><b>
-    Signup</b>
-    <ul>
-      <li>สร้าง account user ใหม่</li>
-      <li>แก้ไขข้อมูล user </li>
-    </ul>
-  </li>
-</ul>
+</ul><hr>
 <h3>แหล่งข้อมูลอ้างอิงหรือเป็นแรงบันดาลใจในการพัฒนาแอปพลิเคชัน ให้ระบุให้ชัดเจนว่าแต่ละแหล่งอ้างอิงใช้ตรงส่วนใดของแอปพลิเคชัน </h3>
 
 ### 1. เว็บที่มีแนวคิดคล้ายกัน
