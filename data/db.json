@@ -5,7 +5,7 @@
       "username": "jane_smith",
       "password": "12345678",
       "information": {
-        "firstname": "Jane",
+        "firstname": "Janenie",
         "lastname": "Smith",
         "nickname": "JanieSmith",
         "dob": "1985-08-22",
@@ -15,7 +15,7 @@
         "email": "janesmith@gmail.com",
         "address": {
           "street": "456 Oak St",
-          "city": "Sanfan",
+          "city": "Sanfancisco",
           "state": "New York",
           "country": "USA",
           "postCode": "100011"
@@ -23,12 +23,8 @@
       },
       "pets": {
         "favorite": [],
-        "adoption": [
-          "qwe1"
-        ],
-        "owned": [
-          "4675"
-        ]
+        "adoption": ["asd3"],
+        "owned": ["4675"]
       }
     },
     {
@@ -56,9 +52,7 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": [
-          "qwe1"
-        ]
+        "owned": ["qwe1"]
       }
     },
     {
@@ -86,9 +80,7 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": [
-          "wsd2"
-        ]
+        "owned": ["wsd2"]
       }
     },
     {
@@ -116,9 +108,7 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": [
-          "asd3"
-        ]
+        "owned": ["asd3"]
       }
     },
     {
@@ -161,7 +151,7 @@
       "training": "basic commands, house-trained",
       "status": {
         "favoriteBy": [],
-        "isAdopted": true,
+        "isAdopted": false,
         "ownedBy": "3"
       },
       "history": {
@@ -183,7 +173,7 @@
       "training": "litter-trained",
       "status": {
         "favoriteBy": [],
-        "isAdopted": false,
+        "isAdopted": true,
         "ownedBy": "4"
       },
       "history": {
@@ -205,7 +195,7 @@
       "training": "basic commands",
       "status": {
         "favoriteBy": [],
-        "isAdopted": false,
+        "isAdopted": true,
         "ownedBy": "5"
       },
       "history": {

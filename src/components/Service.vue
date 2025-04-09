@@ -93,6 +93,33 @@ const deleteAccount = async (userId) => {
   }
 };
 
+const saveUser = async (userData) => {
+  try {
+    await createData("users", userData);
+    alert("User created successfully!");
+    await getAllUser();
+    router.push({ name: "Login" });
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+const updateUser = async (userId, userData) => {
+  try {
+    await updateSomeData("users", userId, userData);
+    alert("User updated successfully!");
+    await getAllUser();
+    await getUser(userId);
+    router.push({
+      name: "AccountDetail",
+      params: { username: currentUser.value.username },
+    });
+  } catch (error) {
+    console.error("Error updating user:", error);
+    throw error;
+  }
+};
 
 // Pet
 const getAllPet = async () => {
@@ -114,8 +141,6 @@ const getAllPetOfUser = () => {
     currentUser.value.pets.favorite.includes(pet.id)
   );
 };
-
-
 
 const deletePet = async (petId) => {
   if (confirm("Are you sure you want to delete this pet?")) {
@@ -315,6 +340,8 @@ onMounted(() => {
         @deleteAccount="deleteAccount"
         @adoptPet="adoptPet"
         @toggleFavoritePet="toggleFavorite"
+        @saveUser="saveUser"
+        @updateUser="updateUser"
       />
     </RouterView>
   </div>

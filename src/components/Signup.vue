@@ -1,12 +1,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import {
-  createData,
-  getDataById,
-  updateSomeData,
-  getAllData,
-} from "@/libs/api";
+import { getDataById, getAllData } from "@/libs/api";
 import { hashPassword, unhashPassword } from "@/libs/app.js";
 
 const props = defineProps({
@@ -14,27 +9,24 @@ const props = defineProps({
   isEditMode: Boolean,
 });
 
+const emit = defineEmits(["saveUser", "updateUser"]);
+
 const router = useRouter();
 const step = ref(1);
 const userId = ref(null);
 
-//form1
 const firstname = ref("");
 const lastname = ref("");
 const nickname = ref("");
 const dob = ref("");
 const career = ref("");
 const gender = ref("");
-
-//form2
 const address = ref("");
 const street = ref("");
 const city = ref("");
 const state = ref("");
 const country = ref("");
 const postCode = ref("");
-
-//form3
 const username = ref("");
 const password = ref("");
 const confirmPassword = ref("");
@@ -44,24 +36,18 @@ const email = ref("");
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
 
-//Validation states
 const errors = reactive({
-  //Form 1
   firstname: "",
   lastname: "",
   nickname: "",
   dob: "",
   career: "",
   gender: "",
-
-  //Form 2
   street: "",
   city: "",
   state: "",
   country: "",
   postCode: "",
-
-  //Form 3
   username: "",
   password: "",
   confirmPassword: "",
@@ -77,31 +63,34 @@ onMounted(async () => {
 });
 
 const fetchUserData = async () => {
+  if (!userId.value) return;
   try {
     const userData = await getDataById("users", userId.value);
-    firstname.value = userData.information.firstname || "";
-    lastname.value = userData.information.lastname || "";
-    nickname.value = userData.information.nickname || "";
-    dob.value = userData.information.dob || "";
-    career.value = userData.information.career || "";
-    gender.value = userData.information.gender || "";
+    if (userData && userData.information) {
+      firstname.value = userData.information.firstname || "";
+      lastname.value = userData.information.lastname || "";
+      nickname.value = userData.information.nickname || "";
+      dob.value = userData.information.dob || "";
+      career.value = userData.information.career || "";
+      gender.value = userData.information.gender || "";
 
-    street.value = userData.information.address.street || "";
-    city.value = userData.information.address.city || "";
-    state.value = userData.information.address.state || "";
-    country.value = userData.information.address.country || "";
-    postCode.value = userData.information.address.postCode || "";
+      street.value = userData.information.address.street || "";
+      city.value = userData.information.address.city || "";
+      state.value = userData.information.address.state || "";
+      country.value = userData.information.address.country || "";
+      postCode.value = userData.information.address.postCode || "";
 
-    username.value = userData.username || "";
-    telephone.value = userData.information.telephone || "";
-    email.value = userData.information.email || "";
+      username.value = userData.username || "";
+      telephone.value = userData.information.telephone || "";
+      email.value = userData.information.email || "";
 
-    if (userData.password) {
-      password.value = unhashPassword(userData.password);
-      confirmPassword.value = unhashPassword(userData.password);
-    } else {
-      password.value = "";
-      confirmPassword.value = "";
+      if (userData.password) {
+        password.value = unhashPassword(userData.password);
+        confirmPassword.value = unhashPassword(userData.password);
+      } else {
+        password.value = "";
+        confirmPassword.value = "";
+      }
     }
   } catch (error) {
     console.error("Error fetching user data:", error);
@@ -109,7 +98,6 @@ const fetchUserData = async () => {
 };
 
 const isFormValid = computed(() => {
-  // Form 1 validation
   if (step.value === 1) {
     return (
       firstname.value.trim() !== "" &&
@@ -121,7 +109,6 @@ const isFormValid = computed(() => {
     );
   }
 
-  // Form 2 validation
   if (step.value === 2) {
     return (
       street.value.trim() !== "" &&
@@ -132,7 +119,6 @@ const isFormValid = computed(() => {
     );
   }
 
-  // Form 3 validation
   if (step.value === 3) {
     if (props.isEditMode) {
       if (password.value.trim() !== "" || confirmPassword.value.trim() !== "") {
@@ -171,7 +157,6 @@ const validateForm = () => {
 
   let valid = true;
 
-  //Form 1 validation
   if (firstname.value.trim() === "") {
     errors.firstname = "First name is required";
     valid = false;
@@ -228,7 +213,6 @@ const validateForm = () => {
     valid = false;
   }
 
-  //Form 3 validation
   if (username.value.trim() === "") {
     errors.username = "Username is required";
     valid = false;
@@ -375,9 +359,7 @@ const saveUser = async () => {
         owned: [],
       },
     };
-    const result = await createData("users", userData);
-    console.log("User created:", result);
-    router.push({ name: "Login" });
+    emit("saveUser", userData);
   } catch (error) {
     console.error("Error creating user:", error);
   }
@@ -451,8 +433,7 @@ const updateUser = async () => {
     if (password.value.trim() !== "") {
       userData.password = hashPassword(password.value);
     }
-    await updateSomeData("users", userId.value, userData);
-    router.push(`/${username.value}/account`);
+    emit("updateUser", userId.value, userData);
   } catch (error) {
     console.error("Error updating user:", error);
   }
