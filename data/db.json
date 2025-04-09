@@ -24,7 +24,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["4675"]
+        "owned": [
+          "4675"
+        ]
       }
     },
     {
@@ -52,7 +54,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["qwe1"]
+        "owned": [
+          "qwe1"
+        ]
       }
     },
     {
@@ -80,7 +84,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["wsd2"]
+        "owned": [
+          "wsd2"
+        ]
       }
     },
     {
@@ -108,7 +114,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["asd3"]
+        "owned": [
+          "asd3"
+        ]
       }
     },
     {
