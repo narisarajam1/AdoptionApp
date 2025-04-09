@@ -1,7 +1,11 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
+<<<<<<< HEAD
 import { getDataById, getAllData } from "@/libs/api";
+=======
+import {getDataById,getAllData,} from "@/libs/api";
+>>>>>>> 9e7494fd3fe5c6dd8d9b0fa386bc35b66bdd0ee3
 import { hashPassword, unhashPassword } from "@/libs/app.js";
 
 const props = defineProps({
@@ -146,7 +150,6 @@ const isFormValid = computed(() => {
       );
     }
   }
-
   return false;
 });
 
