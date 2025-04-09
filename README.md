@@ -6,7 +6,7 @@
   <a href="https://github.com/user-attachments/files/19655304/Pet.Adoption.Web.pdf">คู่มือการใช้งานแอพลิเคชั่น</a><hr>
   <h3>ตัวอย่างข้อมูลเพื่อทดลองโปรแกรม</h3>
   <h6>[name: jane_smith , password: 12345678]</h6>
-  <h6>[name: PAVEEPAT , password: paveepat123</h6>
+  <h6>[name: PAVEEPAT , password: paveepat123]</h6>
   <hr>
 <h2>แผนภาพ Components</h2>
 <a href="https://shorturl.at/G7989">📌Components Diagram ( แบบละเอียด) </a>
