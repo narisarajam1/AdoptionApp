@@ -6,7 +6,10 @@
   <a href="https://github.com/user-attachments/files/19655304/Pet.Adoption.Web.pdf">คู่มือการใช้งานแอพลิเคชั่น</a>
   <br>
 <h2>รายการ feature & page ของ system</h2>
-<a href="https://shorturl.at/G7989">Components Diagram 📌 </a>
+<a href="https://shorturl.at/G7989">📌Components Diagram ( แบบละเอียด) </a>
+<hr>
+
+![Pet Adoption (1)](https://github.com/user-attachments/assets/9c1f7ddf-67c3-47bf-870a-d61378552eea)
 <hr>
 <h2>รายการ feature & page ของ system</h2>
 <h3>Components</h3>
