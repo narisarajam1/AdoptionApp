@@ -114,7 +114,7 @@ onMounted(() => isEditingPet());
               name="species"
               placeholder="Choose one"
             >
-              <option disabled selected>Choose one</option>
+              <option value="" disabled selected>Choose one</option>
               <option
                 v-for="species in speciesList"
                 :key="species"
@@ -137,7 +137,11 @@ onMounted(() => isEditingPet());
 
           <div>
             <label class="block font-medium">Gender:</label>
-            <select v-model="pet.gender" class="w-full border rounded p-2">
+            <select
+              v-model="pet.gender"
+              class="w-full border rounded p-2"
+              required
+            >
               <option value="" disabled selected>Choose one</option>
               <option
                 v-for="gender in genderList"
@@ -157,6 +161,7 @@ onMounted(() => isEditingPet());
               class="w-full border rounded p-2"
               rows="4"
               cols="50"
+              required
             />
           </div>
 
@@ -174,7 +179,7 @@ onMounted(() => isEditingPet());
                 required
                 class="w-1/2 border rounded p-2"
               >
-                <option disabled>Choose one</option>
+                <option value="" disabled selected>Choose one</option>
                 <option v-for="age in ageChoice" :key="age" :value="age">
                   {{ age }}
                 </option>
@@ -188,6 +193,7 @@ onMounted(() => isEditingPet());
               v-model="pet.training"
               placeholder="e.g., basic commands"
               class="w-full border rounded p-2"
+              required
             />
           </div>
 
@@ -197,6 +203,7 @@ onMounted(() => isEditingPet());
               v-model="pet.history.health"
               placeholder="e.g., minor skin allergy"
               class="w-full border rounded p-2"
+              required
             />
           </div>
 
@@ -206,6 +213,7 @@ onMounted(() => isEditingPet());
               v-model="pet.history.neutering"
               placeholder="e.g., no"
               class="w-full border rounded p-2"
+              required
             />
           </div>
 
@@ -214,6 +222,7 @@ onMounted(() => isEditingPet());
             <select
               v-model="pet.history.vaccination"
               class="w-full border rounded p-2"
+              required
             >
               <option value="" disabled selected>Choose one</option>
               <option
@@ -234,6 +243,7 @@ onMounted(() => isEditingPet());
               class="w-full border rounded p-2"
               rows="4"
               cols="50"
+              required
             />
           </div>
 
@@ -245,6 +255,7 @@ onMounted(() => isEditingPet());
               class="w-full border rounded p-2"
               rows="4"
               cols="50"
+              required
             />
           </div>
           <div class="flex justify-between">
