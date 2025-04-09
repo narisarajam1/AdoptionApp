@@ -15,7 +15,7 @@
         "email": "janesmith@gmail.com",
         "address": {
           "street": "456 Oak St",
-          "city": "Sanfan",
+          "city": "Sanfancisco",
           "state": "New York",
           "country": "USA",
           "postCode": "100011"
@@ -24,7 +24,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["4675"]
+        "owned": [
+          "4675"
+        ]
       }
     },
     {
@@ -52,7 +54,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["qwe1"]
+        "owned": [
+          "qwe1"
+        ]
       }
     },
     {
@@ -80,7 +84,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["wsd2"]
+        "owned": [
+          "wsd2"
+        ]
       }
     },
     {
@@ -108,7 +114,9 @@
       "pets": {
         "favorite": [],
         "adoption": [],
-        "owned": ["asd3"]
+        "owned": [
+          "asd3"
+        ]
       }
     },
     {
@@ -130,6 +138,60 @@
           "state": "asda",
           "country": "sdasd",
           "postCode": "77777"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
+    },
+    {
+      "id": "56b6",
+      "username": "Kaihong",
+      "password": "7k6a2i3h7o3n4g123",
+      "information": {
+        "firstname": "kai",
+        "lastname": "yang",
+        "nickname": "hai",
+        "dob": "2025-04-01",
+        "career": "util",
+        "gender": "Female",
+        "telephone": "80880808880",
+        "email": "paveepat.33@gmail.com",
+        "address": {
+          "street": "218/375 อาคารเจนีวา1",
+          "city": "ปากเกร็ด",
+          "state": "นนทบุรี",
+          "country": "ไทย",
+          "postCode": "11120"
+        }
+      },
+      "pets": {
+        "favorite": [],
+        "adoption": [],
+        "owned": []
+      }
+    },
+    {
+      "id": "d483",
+      "username": "PAVEEPAT",
+      "password": "5p6a4v5e5e5p6a1t123",
+      "information": {
+        "firstname": "Paveepat",
+        "lastname": "Thaitiemsing",
+        "nickname": "Baimon",
+        "dob": "2005-04-21",
+        "career": "student",
+        "gender": "Female",
+        "telephone": "0967394422",
+        "email": "paveepat.33@gmail.com",
+        "address": {
+          "street": "Bond",
+          "city": "MuangThong",
+          "state": "Bangkok",
+          "country": "Thailand",
+          "postCode": "11111"
         }
       },
       "pets": {

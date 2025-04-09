@@ -93,6 +93,33 @@ const deleteAccount = async (userId) => {
   }
 };
 
+const saveUser = async (userData) => {
+  try {
+    const result = await createData("users", userData);
+    console.log("User created:", result);
+    alert("User created successfully!");
+    await getAllUser();
+    return result;
+  } catch (error) {
+    console.error("Error creating user:", error);
+    throw error;
+  }
+};
+
+const updateUser = async (userId, userData) => {
+  try {
+    const result = await updateSomeData("users", userId, userData);
+    console.log("User updated:", result);
+    alert("User updated successfully!");
+    await getAllUser();
+    await getUser(userId);
+    return result;
+  } catch (error) {
+    console.error("Error updating user:", error);
+    throw error;
+  }
+};
+
 // Pet
 const getAllPet = async () => {
   try {
@@ -312,6 +339,8 @@ onMounted(() => {
         @deleteAccount="deleteAccount"
         @adoptPet="adoptPet"
         @toggleFavoritePet="toggleFavorite"
+        @saveUser="saveUser"
+        @updateUser="updateUser"
       />
     </RouterView>
   </div>

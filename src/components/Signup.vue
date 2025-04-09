@@ -2,9 +2,9 @@
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import {
-  createData,
+  // createData,
   getDataById,
-  updateSomeData,
+  // updateSomeData,
   getAllData,
 } from "@/libs/api";
 import { hashPassword, unhashPassword } from "@/libs/app.js";
@@ -13,6 +13,8 @@ const props = defineProps({
   user: Object,
   isEditMode: Boolean,
 });
+
+const emit = defineEmits(['saveUser', 'updateUser']);
 
 const router = useRouter();
 const step = ref(1);
@@ -70,13 +72,17 @@ const errors = reactive({
 });
 
 onMounted(async () => {
-  userId.value = props.user.id;
-  await fetchUserData();
+  if (props.isEditMode && props.user && props.user.id) {
+    userId.value = props.user.id;
+    await fetchUserData();
+  }
 });
 
 const fetchUserData = async () => {
+  if (!userId.value) return;
   try {
     const userData = await getDataById("users", userId.value);
+    if (userData && userData.information) {
     firstname.value = userData.information.firstname || "";
     lastname.value = userData.information.lastname || "";
     nickname.value = userData.information.nickname || "";
@@ -100,6 +106,7 @@ const fetchUserData = async () => {
     } else {
       password.value = "";
       confirmPassword.value = "";
+    }
     }
   } catch (error) {
     console.error("Error fetching user data:", error);
@@ -373,8 +380,7 @@ const saveUser = async () => {
         owned: [],
       },
     };
-    const result = await createData("users", userData);
-    console.log("User created:", result);
+    await emit('saveUser', userData);
     router.push({ name: "Login" });
   } catch (error) {
     console.error("Error creating user:", error);
@@ -448,8 +454,8 @@ const updateUser = async () => {
     if (password.value.trim() !== "") {
       userData.password = hashPassword(password.value);
     }
-    const result = await updateSomeData("users", userId.value, userData);
-    console.log("User updated:", result);
+    
+    await emit('updateUser', userId.value, userData);
     router.push(`/${username.value}/account`);
   } catch (error) {
     console.error("Error updating user:", error);
